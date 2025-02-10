@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-text',
@@ -7,6 +8,13 @@ import { Component } from '@angular/core';
   templateUrl: './text.component.html',
   styleUrl: './text.component.css'
 })
-export class TextComponent {
 
+export class TextComponent {
+  route: ActivatedRoute = inject(ActivatedRoute)
+
+  id = "";
+
+  constructor() {
+    this.id = String(this.route.snapshot.params['id']);
+  }
 }
