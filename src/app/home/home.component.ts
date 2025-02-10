@@ -10,5 +10,5 @@ import { RouterModule} from '@angular/router';
 })
 
 export class HomeComponent {
-
+  @Input() testTextId: string = "test123"
 }
