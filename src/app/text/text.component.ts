@@ -12,7 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 export class TextComponent {
   route: ActivatedRoute = inject(ActivatedRoute)
 
-  id = "";
+  id: string | undefined = undefined;
 
   constructor() {
     this.id = String(this.route.snapshot.params['id']);
