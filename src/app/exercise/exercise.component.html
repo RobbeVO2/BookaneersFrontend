@@ -1,4 +1,15 @@
 <div class="cloudy"></div>
 <button id="hint" class="hint-button">HINT</button>
-<label id="sentence" class="hint-sentence" style="display: none">{{testExercise.sentence}}</label>
+<label id="sentence" class="hint-sentence" style="display: none">{{ testExercise!.sentence }}</label>
+<img src="{{ testFlowerImg }}" alt="flower head" class="flower-img"/>
+<img src="/flower/soil.png" alt="soil" class="soil"/>
+
+<div class="word-container">
+  <div class="letter-container" *ngFor="let letter of testExercise?.word">
+    <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character }}</span>
+    <ng-template #underscore>
+      <span class="underscore">_</span>
+    </ng-template>
+  </div>
+</div>
 
