@@ -81,7 +81,7 @@
   top: 80%;
   left: 50%;
   transform: translateX(-50%);
-  gap: 50px;
+  gap: 150px;
   z-index: 3;
 }
 
@@ -95,9 +95,11 @@
 .letter {
   font-size: 100px;
   font-weight: bold;
+  transform: scaleX(1.5);
 }
 
 .underscore {
   font-size: 100px;
-  font-weight: bold
+  font-weight: bold;
+  transform: scaleX(2);
 }
