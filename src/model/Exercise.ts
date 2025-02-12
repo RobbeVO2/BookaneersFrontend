@@ -1,7 +1,7 @@
 import {Letter} from './Letter';
 
 export interface Exercise {
-  word: Letter[];
+  letters: Letter[];
   sentence: string;
   flowerStage: Stage;
   guessedLetters: string[];
