@@ -5,6 +5,7 @@ export interface Exercise {
   sentence: string;
   flowerStage: Stage;
   guessedLetters: string[];
+  synonyms: string;
 }
 
 export enum Stage {
