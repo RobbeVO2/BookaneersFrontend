@@ -9,7 +9,6 @@ import {ActivatedRoute} from '@angular/router';
   selector: 'app-exercise',
   standalone: true,
   imports: [
-    NgOptimizedImage,
     NgForOf,
     NgIf
   ],
@@ -37,7 +36,7 @@ export class ExerciseComponent implements OnInit {
       this.error = state.error;
 
       if (this.exercise != null && !this.isLoading && this.error == '')
-        this.testFlowerImg = "/flower/bloem_" + this.exercise.flowerStage.toString() + ".png"
+        this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png"
     });
 
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
