@@ -19,7 +19,7 @@ import {ActivatedRoute} from '@angular/router';
 
 export class ExerciseComponent implements OnInit {
   isLoading = true;
-  error = '';
+  error: string | null = null;
   exercise: Exercise | null = null;
   testFlowerImg : string | null = null;
   route: ActivatedRoute = inject(ActivatedRoute)
@@ -36,7 +36,7 @@ export class ExerciseComponent implements OnInit {
       this.exercise = state.data;
       this.error = state.error;
 
-      if (this.exercise != null && !this.isLoading && this.error != '')
+      if (this.exercise != null && !this.isLoading && this.error == '')
         this.testFlowerImg = "/flower/bloem_" + this.exercise.flowerStage.toString() + ".png"
     });
 
