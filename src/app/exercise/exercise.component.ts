@@ -1,9 +1,9 @@
-import {Component, OnInit} from '@angular/core';
-import {Exercise, Stage} from '../../model/Exercise';
+import {Component, inject, OnInit} from '@angular/core';
+import {Exercise} from '../../model/Exercise';
 import {ScriptLoaderService} from '../../services/ScriptLoaderService';
 import {NgForOf, NgIf, NgOptimizedImage} from '@angular/common';
 import {ApiService} from '../../services/ApiService';
-import {observable, Observable} from 'rxjs';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-exercise',
@@ -20,20 +20,24 @@ import {observable, Observable} from 'rxjs';
 export class ExerciseComponent implements OnInit {
   isLoading = true;
   error = '';
-  testExercise: Exercise | undefined = undefined;
-  testFlowerImg : string | undefined = undefined;
+  exercise: Exercise | null = null;
+  testFlowerImg : string | null = null;
+  route: ActivatedRoute = inject(ActivatedRoute)
+  id: string | null = null;
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService) {}
 
   ngOnInit(): void {
-    let sampleResult = this.apiService.getSampleExercise();
+    this.id = String(this.route.snapshot.params['id']);
+    let result = this.apiService.getExerciseById(this.id);
 
-    sampleResult.subscribe((state) => {
+    result.subscribe((state) => {
       this.isLoading = state.isLoading;
-      this.testExercise = state.data;
+      this.exercise = state.data;
       this.error = state.error;
 
-      if (this.testExercise && !this.isLoading) this.testFlowerImg = "/flower/bloem_" + this.testExercise.flowerStage.toString() + ".png"
+      if (this.exercise != null && !this.isLoading && this.error != '')
+        this.testFlowerImg = "/flower/bloem_" + this.exercise.flowerStage.toString() + ".png"
     });
 
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');

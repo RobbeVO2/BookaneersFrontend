@@ -11,7 +11,7 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
-  getSampleExercise() {
-    return processData(this.http.get<Exercise>(`${this.baseUrl}/api/exercises/sample`))
+  getExerciseById(id: string) {
+    return processData(this.http.get<Exercise>(`${this.baseUrl}/api/exercises/${id}`))
   }
 }
