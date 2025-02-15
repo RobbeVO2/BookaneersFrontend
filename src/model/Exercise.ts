@@ -11,8 +11,12 @@ export interface Exercise {
 export enum Stage {
   EMPTY = "EMPTY",
   STEM = "STEM",
-  LEAVES = "LEAVES",
+  LEAVE1 = "LEAVE1",
+  LEAVE2 = "LEAVE2",
+  LEAVE3 = "LEAVE3",
+  LEAVE4 = "LEAVE4",
   HEAD = "HEAD",
+  CENTER = "CENTER",
   PETAL1 = "PETAL1",
   PETAL2 = "PETAL2",
   PETAL3 = "PETAL3",
