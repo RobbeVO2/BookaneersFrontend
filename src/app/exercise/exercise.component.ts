@@ -23,7 +23,7 @@ export class ExerciseComponent implements OnInit {
   testFlowerImg : string | null = null;
   route: ActivatedRoute = inject(ActivatedRoute)
   id: string | null = null;
-  word: string | null = null;
+  word: string = '';
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService) {}
 
@@ -38,13 +38,19 @@ export class ExerciseComponent implements OnInit {
 
       if (this.exercise != null && !this.isLoading && this.error == '') {
         this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png"
-
-        this.exercise.letters.forEach(letter => {
-          this.word += letter.character;
-        })
       }
     });
 
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
+  }
+
+  convertText() {
+    if (this.exercise != null && !this.isLoading && this.error == '') {
+      this.word = '';
+      this.exercise.letters.forEach(letter => {
+        this.word += letter.character;
+      })
+      this.apiService.playSpeech(this.word)
+    }
   }
 }

@@ -15,17 +15,22 @@ export class ApiService {
     return processData(this.http.get<Exercise>(`${this.baseUrl}/api/exercises/${id}`))
   }
 
-  getSpeech(text: string) {
-    return processData(this.http.get<Blob>(`${this.baseUrl}/api/tts?text=${text}`));
+  getSpeech(text: string | null) {
+    if (text != null) {
+      return processData(this.http.get(`${this.baseUrl}/api/tts?text=${text}`, { responseType: 'blob' }));
+    }
+    return null;
   }
 
-  playSpeech(text: string) {
-    this.getSpeech(text).subscribe(state => {
-      if (state.isLoading) return;
-      if (state.error != null || state.error != '') alert(state.error);
-      const audioUrl = URL.createObjectURL(state.data);
-      const audio = new Audio(audioUrl);
-      audio.play();
-    });
+  playSpeech(text: string | null) {
+    if (text != null) {
+      this.getSpeech(text)!.subscribe(state => {
+        if (state.isLoading) return;
+        if (state.data == null && (state.error != null || state.error != '')) alert(state.error);
+        const audioUrl = URL.createObjectURL(state.data);
+        const audio = new Audio(audioUrl);
+        audio.play();
+      });
+    }
   }
 }

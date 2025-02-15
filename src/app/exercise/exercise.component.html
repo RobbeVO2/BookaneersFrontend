@@ -8,8 +8,11 @@
 
 <ng-template #dataTemplate>
   <div class="cloudy"></div>
-  <button id="hint" class="hint-button">HINT</button>
-  <label id="word" style="display: none">{{word}}</label>
+  <div class="hints">
+    <button id="zin" class="hint-button">ZIN</button>
+    <button id="synoniemen" class="hint-button">SYNONIEM</button>
+    <button (click)="convertText()" class="hint-button">SPREEK</button>
+  </div>
   <label id="sentence" class="hint-label" style="display: none">{{ exercise!.sentence }}</label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
   <img src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>

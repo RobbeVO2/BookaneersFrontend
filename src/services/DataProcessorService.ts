@@ -6,7 +6,7 @@ export function processData(observable: Observable<any>) {
     startWith({ isLoading: true, data: null, error: "" }),
     map((data) => ({ isLoading: false, data, error: "" })),
     catchError((error) => {
-      const errorMessage : string = error?.error?.message || error?.message || error.toString();
+      const errorMessage : string = error?.error?.message || error?.message;
       return of({ isLoading: false, data: null, error: errorMessage });
     })
   );
