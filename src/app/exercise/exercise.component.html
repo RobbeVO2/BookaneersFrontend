@@ -9,9 +9,10 @@
 <ng-template #dataTemplate>
   <div class="cloudy"></div>
   <button id="hint" class="hint-button">HINT</button>
+  <label id="word" style="display: none">{{word}}</label>
   <label id="sentence" class="hint-label" style="display: none">{{ exercise!.sentence }}</label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
-  <img src="{{ testFlowerImg }}" alt="flower {{exercise!.flowerStage}}" class="flower-img"/>
+  <img src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>
 
   <div class="word-container">
