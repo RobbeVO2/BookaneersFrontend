@@ -5,7 +5,7 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.css'
+  styleUrls: ['./navbar.component.css', 'node_modules/bootstrap-icons/font/bootstrap-icons.min.css']
 })
 export class NavbarComponent {
 

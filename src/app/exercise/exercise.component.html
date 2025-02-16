@@ -1,1 +1,30 @@
-<p>oefening werkt!</p>
+<div *ngIf="isLoading; else content">
+  <p>Loading...</p>
+</div>
+
+<ng-template #content>
+  <p *ngIf="error; else dataTemplate">Error: {{ error }}</p>
+</ng-template>
+
+<ng-template #dataTemplate>
+  <div class="cloudy"></div>
+  <div class="hints">
+    <button id="zin" class="hint-button">ZIN</button>
+    <button id="synoniemen" class="hint-button">SYNONIEM</button>
+    <button (click)="convertText(word)" class="hint-button">SPREEK</button>
+  </div>
+  <label id="sentence" class="hint-label" style="display: none"><i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace(' _', ''))"></i> {{ exercise!.sentence }}</label>
+  <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
+  <img src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
+  <img src="/flower/soil.png" alt="soil" class="soil"/>
+
+  <div class="word-container">
+    <div class="letter-container" *ngFor="let letter of exercise?.letters">
+      <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character }}</span>
+      <ng-template #underscore>
+        <span class="underscore">_</span>
+      </ng-template>
+    </div>
+  </div>
+</ng-template>
+
