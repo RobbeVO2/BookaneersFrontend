@@ -11,9 +11,9 @@
   <div class="hints">
     <button id="zin" class="hint-button">ZIN</button>
     <button id="synoniemen" class="hint-button">SYNONIEM</button>
-    <button (click)="convertText()" class="hint-button">SPREEK</button>
+    <button (click)="convertText(word)" class="hint-button">SPREEK</button>
   </div>
-  <label id="sentence" class="hint-label" style="display: none">{{ exercise!.sentence }}</label>
+  <label id="sentence" class="hint-label" style="display: none"><i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace(' _', ''))"></i> {{ exercise!.sentence }}</label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
   <img src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>

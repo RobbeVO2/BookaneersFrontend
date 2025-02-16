@@ -38,19 +38,20 @@ export class ExerciseComponent implements OnInit {
 
       if (this.exercise != null && !this.isLoading && this.error == '') {
         this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png"
+
+        this.word = '';
+        this.exercise.letters.forEach(letter => {
+          this.word += letter.character;
+        })
       }
     });
 
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
   }
 
-  convertText() {
-    if (this.exercise != null && !this.isLoading && this.error == '') {
-      this.word = '';
-      this.exercise.letters.forEach(letter => {
-        this.word += letter.character;
-      })
-      this.apiService.playSpeech(this.word)
+  convertText(text: string) {
+    if (this.exercise != null && !this.isLoading && this.error == '' && text.length > 0) {
+      this.apiService.playSpeech(text)
     }
   }
 }
