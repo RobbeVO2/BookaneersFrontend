@@ -1,12 +1,57 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
+import {Exercise} from '../../model/Exercise';
+import {ScriptLoaderService} from '../../services/ScriptLoaderService';
+import {NgForOf, NgIf, NgOptimizedImage} from '@angular/common';
+import {ApiService} from '../../services/ApiService';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-exercise',
   standalone: true,
-  imports: [],
+  imports: [
+    NgForOf,
+    NgIf
+  ],
   templateUrl: './exercise.component.html',
-  styleUrl: './exercise.component.css'
+  styleUrl: './exercise.component.scss',
 })
-export class ExerciseComponent {
 
+export class ExerciseComponent implements OnInit {
+  isLoading = true;
+  error: string | null = null;
+  exercise: Exercise | null = null;
+  testFlowerImg : string | null = null;
+  route: ActivatedRoute = inject(ActivatedRoute)
+  id: string | null = null;
+  word: string = '';
+
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService) {}
+
+  ngOnInit(): void {
+    this.id = String(this.route.snapshot.params['id']);
+    let result = this.apiService.getExerciseById(this.id);
+
+    result.subscribe((state) => {
+      this.isLoading = state.isLoading;
+      this.exercise = state.data;
+      this.error = state.error;
+
+      if (this.exercise != null && !this.isLoading && this.error == '') {
+        this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png"
+
+        this.word = '';
+        this.exercise.letters.forEach(letter => {
+          this.word += letter.character;
+        })
+      }
+    });
+
+    this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
+  }
+
+  convertText(text: string) {
+    if (this.exercise != null && !this.isLoading && this.error == '' && text.length > 0) {
+      this.apiService.playSpeech(text)
+    }
+  }
 }
