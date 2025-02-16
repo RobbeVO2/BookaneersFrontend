@@ -1,23 +1,62 @@
-import {Component, inject, Input} from '@angular/core';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ApiService } from '../../services/ApiService';
+import { Text } from '../../model/Text';
+import {CommonModule} from '@angular/common';
 
 @Component({
   selector: 'app-text',
   standalone: true,
-  imports: [
-    RouterLink
-  ],
+  imports: [CommonModule],
   templateUrl: './text.component.html',
   styleUrl: './text.component.css'
 })
+export class TextComponent implements OnInit {
+  private route: ActivatedRoute = inject(ActivatedRoute);
+  private apiService: ApiService = inject(ApiService);
+  private router: Router = inject(Router);
 
-export class TextComponent {
-  route: ActivatedRoute = inject(ActivatedRoute)
+  id: string | null = null;
+  textData: Text | null = null;
+  selectedWord: string | null = null;
+  isLoading: boolean = false;
+  error: string | null = null;
 
-  id: string | undefined = undefined;
-  @Input() testExerciseId: string = "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  ngOnInit(): void {
+    this.id = this.route.snapshot.paramMap.get('id');
 
-  constructor() {
-    this.id = String(this.route.snapshot.params['id']);
+    if (this.id) {
+      this.apiService.getTextById(this.id).subscribe({
+        next: (state) => {
+          this.isLoading = state.isLoading;
+          if (!state.isLoading && state.data) {
+            this.textData = state.data;
+          } else if (state.error) {
+            this.error = state.error;
+          }
+        },
+        error: (err) => console.error('Error fetching text:', err),
+      });
+    }
+  }
+
+  selectWord(): void {
+    const selection = window.getSelection();
+    if (selection && selection.toString().trim().length > 0) {
+      this.selectedWord = selection.toString().trim();
+    }
+  }
+
+  createExercise(): void {
+    if (this.selectedWord && this.id) {
+      this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe({
+        next: (response) => {
+          console.log('Exercise created successfully!', response);
+          this.router.navigate([`/text/${this.id}/exercise/${response.id}`])
+            .catch(err => console.error('Navigation Error:', err));
+        },
+        error: (err) => console.error('Error creating exercise:', err),
+      });
+    }
   }
 }
