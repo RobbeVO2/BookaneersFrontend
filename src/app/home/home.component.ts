@@ -9,5 +9,5 @@ import { RouterModule } from '@angular/router';
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
-  @Input() testTextId: string = "55380647-4f2a-463a-bbec-1c55d59b8189";
+  @Input() testTextId: string = "6836ad5e-978b-4256-844a-e0162e81d84c";
 }
