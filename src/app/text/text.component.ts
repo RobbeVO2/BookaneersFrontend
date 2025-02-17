@@ -51,11 +51,10 @@ export class TextComponent implements OnInit {
     if (this.selectedWord && this.id) {
       this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe({
         next: (response) => {
-          console.log('Exercise created successfully!', response);
           this.router.navigate([`/text/${this.id}/exercise/${response.id}`])
-            .catch(err => console.error('Navigation Error:', err));
+            .catch((err : Error) => alert('Navigation Error:' + err.message));
         },
-        error: (err) => console.error('Error creating exercise:', err),
+        error: (err : Error) => alert('Navigation Error:' + err.message),
       });
     }
   }
