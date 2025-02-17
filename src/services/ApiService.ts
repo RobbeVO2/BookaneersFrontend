@@ -2,10 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { processData } from './DataProcessorService';
 import {Exercise} from '../model/Exercise';
-<<<<<<< HEAD
 import {Observable} from 'rxjs';
-=======
->>>>>>> main
 
 @Injectable({
   providedIn: 'root',
@@ -37,7 +34,7 @@ export class ApiService {
       });
     }
   }
-<<<<<<< HEAD
+
   getTextById(id: string) {
     return processData(this.http.get<Text>(`${this.baseUrl}/api/texts/${id}`));
   }
@@ -46,7 +43,4 @@ export class ApiService {
     const requestBody = { word, textId };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/exercises/create`, requestBody);
   }
-
-=======
->>>>>>> main
 }
