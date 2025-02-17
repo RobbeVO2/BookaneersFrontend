@@ -13,7 +13,9 @@
 
   <p (mouseup)="selectWord()">{{ textData?.content }}</p>
 
-  <p *ngIf="selectedWord">Selected word: <strong>{{ selectedWord }}</strong></p>
+  <p *ngIf="selectedWord">Gekozen woord: <strong>{{ selectedWord }}</strong></p>
+  <p *ngIf="selectedWord === null">Gelieve 1 woord te selecteren zonder spaties.</p>
 
-  <button (click)="createExercise()" [disabled]="!selectedWord">Send Word</button>
+  <button (click)="createExercise()" [disabled]="!selectedWord">Maak oefening</button>
+
 </ng-template>
