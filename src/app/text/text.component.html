@@ -11,6 +11,8 @@
 <ng-template #dataTemplate>
   <h1>{{ textData?.title }}</h1>
 
+  <i (click)="selectDifficultWord()" class="bi bi-dice-6"></i>
+
   <p (mouseup)="selectWord()">{{ textData?.content }}</p>
 
   <p *ngIf="selectedWord">Gekozen woord: <strong>{{ selectedWord }}</strong></p>

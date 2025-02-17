@@ -46,9 +46,20 @@ export class TextComponent implements OnInit {
       const selectedText = selection.toString().trim();
 
       if (selectedText.split(/\s+/).length === 1) {
-        this.selectedWord = selectedText;
+        this.selectedWord = selectedText.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "");
       } else {
         this.selectedWord = null;
+      }
+    }
+  }
+
+  selectDifficultWord(): void {
+    const content = this.textData?.content;
+    if (content) {
+      let difficultWords = content.split(/\s+/).filter(word => word.length >= 5);
+      if (difficultWords.length > 0) {
+        this.selectedWord = difficultWords[Math.floor(Math.random() * difficultWords.length)];
+        this.selectedWord = this.selectedWord.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "");
       }
     }
   }
