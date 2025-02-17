@@ -42,10 +42,17 @@ export class TextComponent implements OnInit {
 
   selectWord(): void {
     const selection = window.getSelection();
-    if (selection && selection.toString().trim().length > 0) {
-      this.selectedWord = selection.toString().trim();
+    if (selection) {
+      const selectedText = selection.toString().trim();
+
+      if (selectedText.split(/\s+/).length === 1) {
+        this.selectedWord = selectedText;
+      } else {
+        this.selectedWord = null;
+      }
     }
   }
+
 
   createExercise(): void {
     if (this.selectedWord && this.id) {
