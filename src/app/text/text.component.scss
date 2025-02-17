@@ -19,82 +19,87 @@ html, body {
   width: 100%;
 }
 
-.card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-width: 1400px;
-  padding: 4rem;
-  border-radius: 12px;
-  background-color: #f8f9fa;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.text-content {
+  cursor: pointer;
+  font-size: 2rem;
+  max-width: 90%;
+  margin: 0 auto;
+  min-height: 300px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 2rem;
+}
+
+.bi-dice-6 {
+  font-size: 4rem;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  transition: 0.3s;
+
+  &:hover {
+    color: #f39c12;
+    transform: scale(1.3);
+  }
+}
+
+button {
+  font-size: 1.5rem;
+  padding: 1.5rem 2rem;
+  margin-top: 3rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+
+  &:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+  }
+}
+
+p {
+  font-size: 1.5rem;
+}
+
+.d-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+.text-center {
   text-align: center;
+}
 
-  h1 {
-    font-size: 4rem;
-    font-weight: bold;
-    margin-bottom: 2rem;
-  }
+.alert-danger {
+  max-width: 800px;
+  width: 100%;
+  margin: 10px auto;
+}
 
-  .text-content {
-    cursor: pointer;
-    background-color: white;
-    font-size: 2rem;
-    transition: 0.3s ease-in-out;
-    max-width: 90%;
-    margin: 0 auto;
-    min-height: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
+.w-100 {
+  width: 100%;
+}
 
-    &:hover {
-      background-color: #e9ecef;
-    }
-  }
-
-  .bi-dice-6 {
-    font-size: 4rem;
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    transition: 0.3s;
-
-    &:hover {
-      color: #f39c12;
-      transform: scale(1.3);
-    }
-  }
-
-  button {
-    font-size: 1.5rem;
-    padding: 1.5rem 2rem;
-    margin-top: 3rem;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-
-    &:hover {
-      background-color: #0056b3;
-    }
-
-    &:disabled {
-      background-color: #6c757d;
-      cursor: not-allowed;
-    }
-  }
-
-  p {
-    font-size: 1.5rem;
-  }
+.position-absolute {
+  position: absolute;
 }
 
 .cats {

@@ -1,41 +1,39 @@
-<div class="d-flex justify-content-center align-items-center vh-100">
-  <div class="card shadow-lg p-4">
-    <!-- Loading Indicator -->
-    <div *ngIf="isLoading; else content" class="text-center">
-      <div class="spinner-border text-primary" role="status">
-        <span class="visually-hidden">Loading...</span>
-      </div>
+<div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+  <!-- Loading Indicator -->
+  <div *ngIf="isLoading; else content" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <ng-template #content>
+    <div *ngIf="error; else dataTemplate" class="alert alert-danger text-center">
+      <p>Error: {{ error }}</p>
+    </div>
+  </ng-template>
+
+  <ng-template #dataTemplate>
+    <div class="cats"></div>
+    <h1 class="text-primary display-3">{{ textData?.title }}</h1>
+
+    <div class="position-absolute top-0 start-0 p-3">
+      <i (click)="selectDifficultWord()" class="bi bi-dice-6 text-warning cursor-pointer" title="Select difficult word"></i>
     </div>
 
-    <ng-template #content>
-      <div *ngIf="error; else dataTemplate" class="alert alert-danger text-center">
-        <p>Error: {{ error }}</p>
-      </div>
-    </ng-template>
+    <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
+      {{ textData?.content }}
+    </p>
 
-    <ng-template #dataTemplate>
-      <div class="cats"></div>
-      <h1 class="text-center text-primary display-3">{{ textData?.title }}</h1>
+    <p *ngIf="selectedWord" class="text-success text-center">
+      <strong>Gekozen woord:</strong> {{ selectedWord }}
+    </p>
+    <p *ngIf="!selectedWord" class="text-warning text-center">
+      Gelieve 1 woord te selecteren zonder spaties.
+    </p>
 
-      <div class="position-absolute top-0 start-0 p-3">
-        <i (click)="selectDifficultWord()" class="bi bi-dice-6 text-warning cursor-pointer" title="Select difficult word"></i>
-      </div>
-
-      <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
-        {{ textData?.content }}
-      </p>
-
-      <p *ngIf="selectedWord" class="text-success text-center">
-        <strong>Gekozen woord:</strong> {{ selectedWord }}
-      </p>
-      <p *ngIf="!selectedWord" class="text-warning text-center">
-        Gelieve 1 woord te selecteren zonder spaties.
-      </p>
-
-      <button (click)="createExercise()" [disabled]="!selectedWord"
-              class="btn btn-primary w-100 mt-4">
-        Maak oefening
-      </button>
-    </ng-template>
-  </div>
+    <button (click)="createExercise()" [disabled]="!selectedWord"
+            class="btn btn-primary w-100 mt-4">
+      Maak oefening
+    </button>
+  </ng-template>
 </div>
