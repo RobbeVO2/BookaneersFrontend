@@ -7,7 +7,7 @@ import { NavbarComponent} from "./navbar/navbar.component";
   imports: [RouterOutlet, NavbarComponent, RouterModule],
   templateUrl: './app.component.html',
   standalone: true,
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.scss'
 })
 export class AppComponent {
   title = 'angular-frontend';

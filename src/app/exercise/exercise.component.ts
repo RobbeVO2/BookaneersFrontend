@@ -13,7 +13,7 @@ import {ActivatedRoute} from '@angular/router';
     NgIf
   ],
   templateUrl: './exercise.component.html',
-  styleUrl: './exercise.component.scss',
+  styleUrls: ['./exercise.component.scss', '../app.component.scss'],
 })
 
 export class ExerciseComponent implements OnInit {

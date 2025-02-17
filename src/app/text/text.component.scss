@@ -1,3 +1,5 @@
+@import "../app.component.scss";
+
 html, body {
   background: url('https://img.freepik.com/free-vector/hand-drawn-international-cat-day-background-with-cats_23-2149454620.jpg?semt=ais_hybrid') no-repeat center center fixed !important;
   background-size: cover !important;
@@ -93,4 +95,8 @@ html, body {
   p {
     font-size: 1.5rem;
   }
+}
+
+.cats {
+  @include background-image("/background/cats_background_very_cute.png");
 }

@@ -9,7 +9,7 @@ import {CommonModule} from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './text.component.html',
-  styleUrl: './text.component.scss'
+  styleUrls: ['./text.component.scss', '../app.component.scss']
 })
 export class TextComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);

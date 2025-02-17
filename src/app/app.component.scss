@@ -1,0 +1,19 @@
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+@mixin background-image($image-url) {
+  background-image: url(#{$image-url});
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+

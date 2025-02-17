@@ -1,3 +1,5 @@
+@import "../app.component.scss";
+
 .hint-button {
   background-color: white;
   border: 3px solid black;
@@ -41,16 +43,7 @@
 }
 
 .cloudy {
-  background-image: url("https://img.freepik.com/free-vector/sky-background-video-conferencing_23-2148625271.jpg?semt=ais_hybrid");
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: -1;
+  @include background-image("https://img.freepik.com/free-vector/sky-background-video-conferencing_23-2148625271.jpg?semt=ais_hybrid");
 }
 
 .soil {
