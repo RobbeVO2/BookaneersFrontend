@@ -1,2 +1,21 @@
-<p>tekst {{id}} werkt!</p>
-<a [routerLink]="['exercise', testExerciseId]">klik op deze link om naar een oefening te gaan</a>
+<div *ngIf="isLoading; else content">
+  <p>Loading...</p>
+</div>
+
+<ng-template #content>
+  <div *ngIf="error; else dataTemplate">
+    <p>Error: {{ error }}</p>
+  </div>
+</ng-template>
+
+<ng-template #dataTemplate>
+  <h1>{{ textData?.title }}</h1>
+
+  <p (mouseup)="selectWord()">{{ textData?.content }}</p>
+
+  <p *ngIf="selectedWord">Gekozen woord: <strong>{{ selectedWord }}</strong></p>
+  <p *ngIf="selectedWord === null">Gelieve 1 woord te selecteren zonder spaties.</p>
+
+  <button (click)="createExercise()" [disabled]="!selectedWord">Maak oefening</button>
+
+</ng-template>

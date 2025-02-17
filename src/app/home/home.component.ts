@@ -1,5 +1,5 @@
-import {Component, Input} from '@angular/core';
-import { RouterModule} from '@angular/router';
+import { Component, Input } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -8,7 +8,6 @@ import { RouterModule} from '@angular/router';
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-
 export class HomeComponent {
-  @Input() testTextId: string = "test123"
+  @Input() testTextId: string = "96087baa-f797-4bff-b07c-06046164ea0c";
 }
