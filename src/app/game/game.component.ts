@@ -3,21 +3,22 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/ApiService';
 import { Text } from '../../model/Text';
 import {CommonModule} from '@angular/common';
+import {Game} from '../../model/Game';
 
 @Component({
-  selector: 'app-text',
+  selector: 'app-game',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './text.component.html',
-  styleUrls: ['./text.component.scss', '../app.component.scss']
+  templateUrl: './game.component.html',
+  styleUrls: ['./game.component.scss', '../app.component.scss']
 })
-export class TextComponent implements OnInit {
+export class GameComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);
   private apiService: ApiService = inject(ApiService);
   private router: Router = inject(Router);
 
   id: string | null = null;
-  textData: Text | null = null;
+  gameData: Game | null = null;
   selectedWord: string | null = null;
   isLoading: boolean = false;
   error: string | null = null;
@@ -26,16 +27,16 @@ export class TextComponent implements OnInit {
     this.id = this.route.snapshot.paramMap.get('id');
 
     if (this.id) {
-      this.apiService.getTextById(this.id).subscribe({
+      this.apiService.getGameById(this.id).subscribe({
         next: (state) => {
           this.isLoading = state.isLoading;
           if (!state.isLoading && state.data) {
-            this.textData = state.data;
+            this.gameData = state.data;
           } else if (state.error) {
             this.error = state.error;
           }
         },
-        error: (err) => console.error('Error fetching text:', err),
+        error: (err) => console.error('Error fetching game:', err),
       });
     }
   }
@@ -54,7 +55,7 @@ export class TextComponent implements OnInit {
   }
 
   selectDifficultWord(): void {
-    const content = this.textData?.content;
+    const content = this.gameData?.text.content;
     if (content) {
       let difficultWords = content.split(/\s+/).filter(word => word.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "").length >= 5);
       if (difficultWords.length > 0) {
@@ -70,7 +71,7 @@ export class TextComponent implements OnInit {
       this.isLoading = true;
       this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe({
         next: (response) => {
-          this.router.navigate([`/text/${this.id}/exercise/${response.id}`])
+          this.router.navigate([`/game/${this.id}/exercise/${response.id}`])
             .catch((err : Error) => alert('Navigation Error:' + err.message));
         },
         error: (err : Error) => alert('Navigation Error:' + err.message),
