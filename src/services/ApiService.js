@@ -57,7 +57,7 @@ var ApiService = function () {
             return (0, DataProcessorService_1.processData)(this.http.get("".concat(this.baseUrl, "/api/exercises/").concat(id)));
         };
         ApiService_1.prototype.getSpeech = function (text) {
-            return (0, DataProcessorService_1.processData)(this.http.get("".concat(this.baseUrl, "/api/tts?text=").concat(text)));
+            return (0, DataProcessorService_1.processData)(this.http.get("".concat(this.baseUrl, "/api/tts?game=").concat(text)));
         };
         ApiService_1.prototype.playSpeech = function (text) {
             this.getSpeech(text).subscribe(function (state) {
