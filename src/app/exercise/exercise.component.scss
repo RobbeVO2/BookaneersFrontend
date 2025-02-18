@@ -106,3 +106,40 @@
   width: fit-content;
   gap: 30px;
 }
+.guess-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.guess-input {
+  font-size: 1.5rem;
+  text-align: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid #007bff;
+  border-radius: 5px;
+  outline: none;
+}
+
+.guess-input:focus {
+  border-color: #0056b3;
+}
+
+.guess-button {
+  font-size: 1.2rem;
+  padding: 10px 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.guess-button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
