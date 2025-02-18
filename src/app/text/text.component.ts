@@ -56,7 +56,7 @@ export class TextComponent implements OnInit {
   selectDifficultWord(): void {
     const content = this.textData?.content;
     if (content) {
-      let difficultWords = content.split(/\s+/).filter(word => word.length >= 5);
+      let difficultWords = content.split(/\s+/).filter(word => word.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "").length >= 5);
       if (difficultWords.length > 0) {
         this.selectedWord = difficultWords[Math.floor(Math.random() * difficultWords.length)];
         this.selectedWord = this.selectedWord.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "");
@@ -67,6 +67,7 @@ export class TextComponent implements OnInit {
 
   createExercise(): void {
     if (this.selectedWord && this.id) {
+      this.isLoading = true;
       this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe({
         next: (response) => {
           this.router.navigate([`/text/${this.id}/exercise/${response.id}`])
