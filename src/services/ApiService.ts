@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { processData } from './DataProcessorService';
 import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
+import {Game} from '../model/Game';
 
 @Injectable({
   providedIn: 'root',
@@ -35,12 +36,12 @@ export class ApiService {
     }
   }
 
-  getTextById(id: string) {
-    return processData(this.http.get<Text>(`${this.baseUrl}/api/texts/${id}`));
+  getGameById(id: string) {
+    return processData(this.http.get<Game>(`${this.baseUrl}/api/games/${id}`));
   }
 
-  createExerciseFromWord(word: string, textId: string): Observable<{ id: string }> {
-    const requestBody = { word, textId };
+  createExerciseFromWord(word: string, gameId: string): Observable<{ id: string }> {
+    const requestBody = { word, gameId };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/exercises/create`, requestBody);
   }
 }
