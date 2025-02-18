@@ -55,6 +55,13 @@ h1 {
   left: 0;
 }
 
+.read-text {
+  position: fixed;
+  top: 170px;
+  left: 20px;
+  font-size: 64px;
+}
+
 .selected-word {
   background: rgba(255, 255, 255, 0.7);
   border-radius: 10px;

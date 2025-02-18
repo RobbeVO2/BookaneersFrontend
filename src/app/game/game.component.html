@@ -14,14 +14,18 @@
 
   <ng-template #dataTemplate>
     <div class="cats"></div>
-    <h1 class="text-primary display-3 title">{{ gameData?.text?.title }}</h1>
+    <h1 class="text-primary display-3 title">{{ gameData!.text!.title }}</h1>
 
     <div class="random-word">
-      <i (click)="selectDifficultWord()" class="bi bi-dice-6 text-warning cursor-pointer" title="Select difficult word"></i>
+      <i (click)="selectDifficultWord()" class="bi bi-dice-6 text-warning" title="Select difficult word"></i>
+    </div>
+
+    <div class="read-text">
+      <i (click)="convertText(gameData!.text!.content)" class="bi bi-volume-up-fill text-warning" title="read text"></i>
     </div>
 
     <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
-      {{ gameData?.text?.content }}
+      {{ gameData!.text!.content }}
     </p>
 
     <div class="selected-word">

@@ -21,7 +21,7 @@ export class GameComponent implements OnInit {
   gameData: Game | null = null;
   selectedWord: string | null = null;
   isLoading: boolean = false;
-  error: string | null = null;
+  error: string = '';
 
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
@@ -76,6 +76,12 @@ export class GameComponent implements OnInit {
         },
         error: (err : Error) => alert('Navigation Error:' + err.message),
       });
+    }
+  }
+
+  convertText(text: string) {
+    if (this.gameData != null && !this.isLoading && this.error == '' && text.length > 0) {
+      this.apiService.playSpeech(text)
     }
   }
 }
