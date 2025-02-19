@@ -1,0 +1,24 @@
+.select-text-card {
+  width: 450px;
+  height: 325px;
+  padding: 16px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
+  margin: auto;
+
+  h2 {
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  p {
+    text-align: left;
+    font-size: 14px;
+    color: #333;
+  }
+}

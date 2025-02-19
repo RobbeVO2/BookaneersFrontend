@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/ApiService';
-import { Text } from '../../model/Text';
 import {CommonModule} from '@angular/common';
 import {Game} from '../../model/Game';
 
@@ -14,14 +13,15 @@ import {Game} from '../../model/Game';
 })
 export class GameComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);
-  private apiService: ApiService = inject(ApiService);
   private router: Router = inject(Router);
 
   id: string | null = null;
   gameData: Game | null = null;
   selectedWord: string | null = null;
-  isLoading: boolean = false;
+  isLoading: boolean = true;
   error: string = '';
+
+  constructor(private apiService: ApiService) {}
 
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
