@@ -15,7 +15,10 @@
   <ng-template #dataTemplate>
     <div *ngIf="gameData?.text">
       <div class="cats"></div>
-      <h1 class="text-primary display-3 title">{{ gameData!.text!.title }}</h1>
+      <div class="d-flex">
+        <h1 class="display-3 title">{{ gameData!.text!.title }}</h1>
+        <h1 class="display-3 title">{{ gameData!.code }}</h1>
+      </div>
 
       <div class="random-word">
         <i (click)="selectDifficultWord()" class="bi bi-dice-6" title="Select difficult word"></i>
@@ -39,7 +42,7 @@
       </div>
 
       <button *ngIf="!isLoading" (click)="createExercise()" [disabled]="!selectedWord"
-              class="btn btn-primary w-100 mt-4">
+              class="btn btn-primary w-100 mt-4 create-exercise-btn">
         Maak oefening
       </button>
     </div>
