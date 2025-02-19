@@ -23,12 +23,18 @@ export class ExerciseComponent implements OnInit {
   id: string | null = null;
   word: string = '';
   guessedLetter: string = '';
+  guessedLetters: string[] = [];
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService) {}
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
     let result = this.apiService.getExerciseById(this.id);
+    result.subscribe((state) => {
+      if (this.exercise) {
+        this.guessedLetters = this.exercise.guessedLetters || [];
+      }
+    });
 
     result.subscribe((state) => {
       this.isLoading = state.isLoading;
@@ -61,6 +67,14 @@ export class ExerciseComponent implements OnInit {
 
   makeGuess() {
     if (!this.guessedLetter || this.guessedLetter.length !== 1) return;
+
+    if (this.guessedLetters.includes(this.guessedLetter)) {
+      alert("Je hebt deze letter al geraden!");
+      this.guessedLetter = '';
+      return;
+    }
+
+    this.guessedLetters.push(this.guessedLetter);
 
     this.apiService.guessLetter(this.id!, this.guessedLetter)
       .subscribe({

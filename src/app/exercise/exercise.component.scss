@@ -107,39 +107,69 @@
   gap: 30px;
 }
 .guess-container {
-  margin-top: 20px;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
 }
 
 .guess-input {
-  font-size: 1.5rem;
+  font-size: 2rem;
   text-align: center;
-  width: 50px;
-  height: 50px;
-  border: 2px solid #007bff;
-  border-radius: 5px;
+  width: 80px;
+  height: 80px;
+  border: 3px solid black;
+  border-radius: 25px;
   outline: none;
-}
-
-.guess-input:focus {
-  border-color: #0056b3;
+  text-transform: uppercase;
 }
 
 .guess-button {
-  font-size: 1.2rem;
-  padding: 10px 15px;
-  background-color: #28a745;
-  color: white;
-  border: none;
-  border-radius: 5px;
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 25px;
+  text-transform: uppercase;
+  background-color: white;
+  border: 3px solid black;
   cursor: pointer;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .guess-button:disabled {
   background-color: #6c757d;
   cursor: not-allowed;
+}
+
+.guessed-letters {
+  margin-top: 35px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  background-color: #fbe7c6;
+  color: #3a86ff;
+  padding: 10px;
+  border-radius: 20px;
+  display: inline-block;
+  width: fit-content;
+  max-width: 500px;
+  margin-left: 20px;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.guessed-letters {
+  font-size: 1.2rem;
+  color: #333;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.guessed-letters span {
+  color: #28a745;
+  font-weight: normal;
 }
 

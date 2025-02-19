@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/ApiService';
-import { Text } from '../../model/Text';
 import {CommonModule} from '@angular/common';
 import {Game} from '../../model/Game';
 

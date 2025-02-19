@@ -31,7 +31,6 @@
     </div>
   </div>
 
-  <!-- Letter Input and Guess Button -->
   <div class="guess-container">
     <input
       type="text"
@@ -46,9 +45,14 @@
     <button
       (click)="makeGuess()"
       [disabled]="!guessedLetter || guessedLetter.length !== 1"
-      class="guess-button">
+      class="guess-button hint-button">
       Doe een gok!
     </button>
   </div>
+
+  <div class="guessed-letters">
+    <p>Geraden letters: <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(', ') }}</span></p>
+  </div>
+
 
 </ng-template>
