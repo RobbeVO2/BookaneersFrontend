@@ -146,7 +146,9 @@
 }
 
 .guessed-letters {
-  margin-top: 35px;
+  position: absolute;
+  top: 120px;
+  right: 20px;
   text-align: center;
   font-size: 24px;
   font-weight: bold;
@@ -154,12 +156,11 @@
   color: #3a86ff;
   padding: 10px;
   border-radius: 20px;
-  display: inline-block;
   width: fit-content;
   max-width: 500px;
-  margin-left: 20px;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
 }
+
 
 .guessed-letters {
   font-size: 1.2rem;
