@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/ApiService';
 import {CommonModule} from '@angular/common';
 import {Game, GameType} from '../../model/Game';
+import {WebsocketService} from '../../services/WebsocketService';
 
 @Component({
   selector: 'app-game',
@@ -21,7 +22,7 @@ export class GameComponent implements OnInit {
   isLoading: boolean = true;
   error: string = '';
 
-  constructor(private apiService: ApiService) {}
+  constructor(private apiService: ApiService, private wsService: WebsocketService) {}
 
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
@@ -71,8 +72,7 @@ export class GameComponent implements OnInit {
       this.isLoading = true;
       this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe({
         next: (response) => {
-          this.router.navigate([`/game/${this.id}/exercise/${response.id}`])
-            .catch((err : Error) => alert('Navigation Error:' + err.message));
+          this.wsService.emitNavigation(`/game/${this.id}`, `/game/${this.id}/exercise/${response.id}`);
         },
         error: (err : Error) => alert('Navigation Error:' + err.message),
       });
