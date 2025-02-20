@@ -54,4 +54,8 @@ export class ApiService {
     const requestBody = { textId, gameType };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/games`, requestBody);
   }
+
+  joinGame(code: string): Observable<{ id: string }> {
+    return this.http.put<{ id: string }>(`${this.baseUrl}/api/games/join/${code}`, null);
+  }
 }
