@@ -45,6 +45,9 @@ export class ApiService {
     const requestBody = { word, gameId };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/exercises/create`, requestBody);
   }
+  guessLetter(exerciseId: string, letter: string) {
+    return this.http.post<Exercise>(`http://localhost:8080/api/exercises/${exerciseId}/guess?letter=${letter}`, {});
+  }
 
   getTexts() {
     return processData(this.http.get<Text[]>(`${this.baseUrl}/api/texts`));
