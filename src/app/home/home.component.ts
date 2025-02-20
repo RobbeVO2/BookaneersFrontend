@@ -16,7 +16,6 @@ import {FormsModule} from '@angular/forms';
 export class HomeComponent {
   private router: Router = inject(Router);
   private selectedTextId: string | null = null;
-  testGameId: string = "e1bd0ff9-6d42-498e-b0e8-233141a5aa4c";
 
   texts: Text[] = [];
   isLoading: boolean = true;
