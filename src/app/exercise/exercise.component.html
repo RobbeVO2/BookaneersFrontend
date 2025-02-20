@@ -39,8 +39,13 @@
       class="guess-input"
       (input)="validateInput()"
       (keyup.enter)="makeGuess()"
-      placeholder="Voer een letter in..."
-      #letterInput/>
+      placeholder="Letter"
+      #letterInput
+      [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
+      [disabled]="isWordGuessed"
+    />
+
+
 
     <button
       (click)="makeGuess()"

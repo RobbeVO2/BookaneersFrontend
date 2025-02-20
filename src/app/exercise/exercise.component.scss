@@ -174,3 +174,22 @@
   font-weight: normal;
 }
 
+.correct-guess {
+  background-color: #28a745 !important;
+  color: white;
+  border: 3px solid #218838;
+}
+
+.incorrect-guess {
+  background-color: #dc3545 !important;
+  color: white;
+  border: 3px solid #c82333;
+}
+
+.guess-input::placeholder {
+  font-size: 1.2rem;
+  color: rgba(0, 0, 0, 0.5);
+  font-style: italic;
+}
+
+
