@@ -1,2 +1,29 @@
-<p>Home works!</p>
-<a [routerLink]="['/game', testGameId]">Go to Text</a>
+<div *ngIf="isLoading; else content">
+  <p>Loading...</p>
+</div>
+
+<ng-template #content>
+  <p *ngIf="error; else dataTemplate">Error: {{ error }}</p>
+</ng-template>
+
+<ng-template #dataTemplate>
+  <div class="join-game-container">
+    <input type="text" [(ngModel)]="joinGameCode" placeholder="speel mee: geef code" class="join-game-input" />
+    <button (click)="joinGame(joinGameCode)" class="join-game-button">Join Game</button>
+  </div>
+
+  <div class="row card-container">
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" *ngFor="let text of texts" (dblclick)="openMenu(text.id)">
+      <app-game-select-card [text]="text"/>
+    </div>
+  </div>
+
+  <div *ngIf="isMenuOpen" class="menu-overlay">
+    <div class="menu-content">
+      <h2>Kies een optie</h2>
+      <button class="menu-button" (click)="createGame('SINGLE_PLAYER')">Alleen</button>
+      <button class="menu-button" (click)="createGame('MULTIPLAYER')">Samen</button>
+      <button class="close-button" (click)="closeMenu()">X</button>
+    </div>
+  </div>
+</ng-template>

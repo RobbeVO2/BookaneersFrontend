@@ -29,7 +29,7 @@ export class ExerciseComponent implements OnInit {
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
-    let result = this.apiService.getExerciseById(this.id);
+    const result = this.apiService.getExerciseById(this.id);
     result.subscribe((state) => {
       if (this.exercise) {
         this.guessedLetters = this.exercise.guessedLetters || [];
