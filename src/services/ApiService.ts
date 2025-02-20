@@ -4,6 +4,7 @@ import { processData } from './DataProcessorService';
 import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
+import {Text} from '../model/Text';
 
 @Injectable({
   providedIn: 'root',
@@ -43,5 +44,18 @@ export class ApiService {
   createExerciseFromWord(word: string, gameId: string): Observable<{ id: string }> {
     const requestBody = { word, gameId };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/exercises/create`, requestBody);
+  }
+
+  getTexts() {
+    return processData(this.http.get<Text[]>(`${this.baseUrl}/api/texts`));
+  }
+
+  createGame(textId: string, gameType: string): Observable<{ id: string }> {
+    const requestBody = { textId, gameType };
+    return this.http.post<{ id: string }>(`${this.baseUrl}/api/games`, requestBody);
+  }
+
+  joinGame(code: string): Observable<{ id: string }> {
+    return this.http.put<{ id: string }>(`${this.baseUrl}/api/games/join/${code}`, null);
   }
 }
