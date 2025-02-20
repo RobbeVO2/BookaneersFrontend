@@ -75,7 +75,7 @@ export class HomeComponent {
         },
       })
     } else {
-      alert('Please enter a valid game code');
+      alert('geef een geldige code aub');
     }
   }
 }
