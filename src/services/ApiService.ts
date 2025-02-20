@@ -45,6 +45,9 @@ export class ApiService {
     const requestBody = { word, gameId };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/exercises/create`, requestBody);
   }
+  guessLetter(exerciseId: string, letter: string) {
+    return this.http.post<Exercise>(`http://localhost:8080/api/exercises/${exerciseId}/guess?letter=${letter}`, {});
+  }
 
   getTexts() {
     return processData(this.http.get<Text[]>(`${this.baseUrl}/api/texts`));
@@ -53,5 +56,9 @@ export class ApiService {
   createGame(textId: string, gameType: string): Observable<{ id: string }> {
     const requestBody = { textId, gameType };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/games`, requestBody);
+  }
+
+  joinGame(code: string): Observable<{ id: string }> {
+    return this.http.put<{ id: string }>(`${this.baseUrl}/api/games/join/${code}`, null);
   }
 }

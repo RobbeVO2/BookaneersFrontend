@@ -13,8 +13,12 @@
     <button id="synoniemen" class="hint-button">SYNONIEM</button>
     <button (click)="convertText(word)" class="hint-button">SPREEK</button>
   </div>
-  <label id="sentence" class="hint-label" style="display: none"><i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...'))"></i> {{ exercise!.sentence }}</label>
+  <label id="sentence" class="hint-label" style="display: none">
+    <i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...'))"></i>
+    {{ exercise!.sentence }}
+  </label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
+
   <img *ngIf="testFlowerImg=='/flower/flower_EMTPY.png'" src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>
 
@@ -26,5 +30,34 @@
       </ng-template>
     </div>
   </div>
-</ng-template>
 
+  <div class="guess-container">
+    <input
+      type="text"
+      [(ngModel)]="guessedLetter"
+      maxlength="1"
+      class="guess-input"
+      (input)="validateInput()"
+      (keyup.enter)="makeGuess()"
+      placeholder="Letter"
+      #letterInput
+      [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
+      [disabled]="isWordGuessed"
+    />
+
+
+
+    <button
+      (click)="makeGuess()"
+      [disabled]="!guessedLetter || guessedLetter.length !== 1"
+      class="guess-button hint-button">
+      Doe een gok!
+    </button>
+  </div>
+
+  <div class="guessed-letters">
+    <p>Geraden letters: <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(', ') }}</span></p>
+  </div>
+
+
+</ng-template>

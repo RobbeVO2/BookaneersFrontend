@@ -4,23 +4,24 @@ import {ApiService} from '../../services/ApiService';
 import {NgIf, NgFor} from '@angular/common';
 import {Text} from '../../model/Text';
 import {TextSelectCardComponent} from '../text-select-card/text-select-card.component';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule, NgIf, NgFor, TextSelectCardComponent],
+  imports: [RouterModule, NgIf, NgFor, TextSelectCardComponent, FormsModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss', "../app.component.scss"]
 })
 export class HomeComponent {
   private router: Router = inject(Router);
   private selectedTextId: string | null = null;
-  testGameId: string = "e1bd0ff9-6d42-498e-b0e8-233141a5aa4c";
 
   texts: Text[] = [];
   isLoading: boolean = true;
   error: string = "";
   isMenuOpen: boolean = false;
+  joinGameCode: string = "";
 
   constructor(private apiService: ApiService) {}
 
@@ -57,6 +58,23 @@ export class HomeComponent {
           alert('Navigation Error:' + err.message)
         },
       });
+    }
+  }
+
+  joinGame(code: string) {
+    if (code) {
+      this.apiService.joinGame(code).subscribe({
+        next: (response) => {
+          this.router.navigate([`/game/${response}`])
+            .catch((err : Error) => alert('Navigation Error:' + err.message));
+        },
+        error: (err : Error) => {
+          this.isLoading = false
+          alert('Navigation Error:' + err.message)
+        },
+      })
+    } else {
+      alert('geef een geldige code aub');
     }
   }
 }
