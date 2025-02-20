@@ -16,7 +16,7 @@
     <div *ngIf="gameData?.text">
       <div class="cats"></div>
       <div class="d-flex">
-        <h1 class="display-3 title">{{ gameData!.code }}</h1>
+        <h1 *ngIf="gameData?.type === GameType.MULTIPLAYER" class="display-3 title">{{ gameData!.code }}</h1>
         <h1 class="display-3 title">{{ gameData!.text!.title }}</h1>
       </div>
 
