@@ -6,6 +6,7 @@ export interface Exercise {
   flowerStage: Stage;
   guessedLetters: string[];
   synonyms: string;
+  updateFlowerStage(): void;
 }
 
 export enum Stage {

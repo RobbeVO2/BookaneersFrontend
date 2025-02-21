@@ -61,4 +61,7 @@ export class ApiService {
   joinGame(code: string): Observable<{ id: string }> {
     return this.http.put<{ id: string }>(`${this.baseUrl}/api/games/join/${code}`, null);
   }
+  updateFlowerStage(exerciseId: string, stage: string): Observable<Exercise> {
+    return this.http.put<Exercise>(`${this.baseUrl}/api/exercises/${exerciseId}/flowerStage`, { stage });
+  }
 }
