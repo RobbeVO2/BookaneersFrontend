@@ -1,5 +1,5 @@
 // src/app/exercise/exercise.component.ts
-import {Component, inject, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {Exercise} from '../../model/Exercise';
 import {ScriptLoaderService} from '../../services/ScriptLoaderService';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
@@ -28,7 +28,7 @@ export class ExerciseComponent implements OnInit {
   isWordGuessed: boolean = false;
   gameId: string | null = null;
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router) {}
+  constructor(private cdr: ChangeDetectorRef,private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router) {}
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
@@ -117,18 +117,32 @@ export class ExerciseComponent implements OnInit {
       'HEAD', 'CENTER', 'PETAL1', 'PETAL2', 'PETAL3', 'PETAL4'
     ];
     const currentStageIndex = stages.indexOf(this.exercise!.flowerStage);
+
     if (currentStageIndex < stages.length - 1) {
-      const nextStage = stages[currentStageIndex + 1];
-      this.apiService.updateFlowerStage(this.id!, nextStage).subscribe({
+
+      this.apiService.updateFlowerStage(this.id!).subscribe({
         next: (updatedExercise) => {
-          this.exercise = updatedExercise;
-          this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png";
+
+          this.exercise = { ...updatedExercise };
+          this.testFlowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
+          this.cdr.detectChanges();
+
+          if (this.exercise.flowerStage === 'PETAL4') {
+            setTimeout(() => {
+              this.router.navigate([`/game/${this.gameId}`]);
+            }, 2000);
+          }
+
         },
         error: (err) => {
-          console.error("Error while updating flower stage:", err);
-          this.error = "Er is een fout opgetreden bij het updaten van de bloem.";
+          console.error("API error:", err);
+          this.error = "Fout bij het updaten van de bloem.";
         }
       });
+    } else {
+      console.log("No update needed, already at last stage.");
     }
   }
+
+
 }

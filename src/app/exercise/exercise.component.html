@@ -19,7 +19,7 @@
   </label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
 
-  <img *ngIf="testFlowerImg=='/flower/flower_EMTPY.png'" src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
+  <img *ngIf="testFlowerImg!='/flower/flower_EMTPY.png'" src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>
 
   <div class="word-container">
