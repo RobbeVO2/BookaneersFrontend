@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {Exercise} from '../../model/Exercise';
 import {ScriptLoaderService} from '../../services/ScriptLoaderService';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
@@ -28,7 +28,7 @@ export class ExerciseComponent implements OnInit {
   isWordGuessed: boolean = false;
   gameId: string | null = null;
 
-  constructor(private cdr: ChangeDetectorRef,private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router , private wsService: WebsocketService) {
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router , private wsService: WebsocketService) {
   }
 
   ngOnInit(): void {
@@ -124,7 +124,6 @@ export class ExerciseComponent implements OnInit {
 
           this.exercise = { ...updatedExercise };
           this.testFlowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
-          this.cdr.detectChanges();
 
           if (this.exercise.flowerStage === 'PETAL4') {
             setTimeout(() => {
