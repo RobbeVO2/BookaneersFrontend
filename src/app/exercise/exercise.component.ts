@@ -41,7 +41,7 @@ export class ExerciseComponent implements OnInit {
       this.error = state.error;
 
       if (this.exercise) {
-        this.guessedLetters = this.exercise.guessedLetters || [];
+        this.guessedLetters = Array.isArray(this.exercise.guessedLetters) ? this.exercise.guessedLetters : [this.exercise.guessedLetters];
       }
 
       if (this.exercise != null && !this.isLoading && this.error == '') {
