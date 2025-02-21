@@ -10,7 +10,6 @@ wss.on('connection', (ws: WebSocket) => {
     console.log('Received:', data);
 
     if (data.type === 'navigate') {
-      // Broadcast message to all clients
       wss.clients.forEach(client => {
         if (client.readyState === WebSocket.OPEN) {
           client.send(JSON.stringify(data));
