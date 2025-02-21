@@ -111,14 +111,6 @@ export class ExerciseComponent implements OnInit {
   }
 
   updateFlowerStage() {
-    const stages = [
-      'EMPTY', 'STEM', 'LEAVE1', 'LEAVE2', 'LEAVE3', 'LEAVE4',
-      'HEAD', 'CENTER', 'PETAL1', 'PETAL2', 'PETAL3', 'PETAL4'
-    ];
-    const currentStageIndex = stages.indexOf(this.exercise!.flowerStage);
-
-    if (currentStageIndex < stages.length - 1) {
-
       this.apiService.updateFlowerStage(this.id!).subscribe({
         next: (updatedExercise) => {
 
@@ -136,10 +128,5 @@ export class ExerciseComponent implements OnInit {
           this.error = "Fout bij het updaten van de bloem.";
         }
       });
-    } else {
-      console.log("No update needed, already at last stage.");
-    }
   }
-
-
 }
