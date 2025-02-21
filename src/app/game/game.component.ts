@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/ApiService';
 import {CommonModule} from '@angular/common';
 import {Game, GameType} from '../../model/Game';
-import {WebsocketService} from '../../services/WebsocketService';
+import {WebsocketService} from '../../websockets/WebsocketService';
 
 @Component({
   selector: 'app-game',
@@ -70,11 +70,8 @@ export class GameComponent implements OnInit {
   createExercise(): void {
     if (this.selectedWord && this.id) {
       this.isLoading = true;
-      this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe({
-        next: (response) => {
-          this.wsService.emitNavigation(`/game/${this.id}`, `/game/${this.id}/exercise/${response.id}`);
-        },
-        error: (err : Error) => alert('Navigation Error:' + err.message),
+      this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe((response: {id: string}) => {
+        this.wsService.emitNavigation(`/game/${this.id}`, `/game/${this.id}/exercise/${response.id}`)
       });
     }
   }
