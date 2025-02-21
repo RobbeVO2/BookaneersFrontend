@@ -5,6 +5,7 @@ import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {ApiService} from '../../services/ApiService';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
+import {WebsocketService} from '../../websockets/WebsocketService';
 
 @Component({
   selector: 'app-exercise',
@@ -28,22 +29,22 @@ export class ExerciseComponent implements OnInit {
   gameId: string | null = null;
 
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService,private router: Router) {
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService,private router: Router
+              , private wsService: WebsocketService) {
   }
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
     const result = this.apiService.getExerciseById(this.id);
-    result.subscribe((state) => {
-      if (this.exercise) {
-        this.guessedLetters = this.exercise.guessedLetters || [];
-      }
-    });
 
     result.subscribe((state) => {
       this.isLoading = state.isLoading;
       this.exercise = state.data;
       this.error = state.error;
+
+      if (this.exercise) {
+        this.guessedLetters = this.exercise.guessedLetters || [];
+      }
 
       if (this.exercise != null && !this.isLoading && this.error == '') {
         this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png";
@@ -98,8 +99,7 @@ export class ExerciseComponent implements OnInit {
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
           setTimeout(() => {
-            this.router.navigate([`/game/${this.gameId}`]);
-          }, 20000);
+            this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`,`/game/${this.gameId}`)}, 20000);
         }
       },
       error: (err) => {
