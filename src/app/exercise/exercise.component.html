@@ -59,8 +59,13 @@
   </div>
 
   <div class="guessed-letters">
-    <p>Geraden letters: <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(', ') }}</span></p>
+    <p *ngIf="guessedLetters.length > 0">Geraden letters:
+      <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(' ') }}</span>
+    </p>
+    <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
   </div>
+
+
 
 
 </ng-template>
