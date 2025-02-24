@@ -19,7 +19,10 @@
   </label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
 
-  <img *ngIf="testFlowerImg=='/flower/flower_EMTPY.png'" src="{{ testFlowerImg }}" alt="flower" class="flower-img"/>
+  <img *ngIf="testFlowerImg && testFlowerImg !== '/flower/flower_EMTPY.png'"
+       [src]="testFlowerImg"
+       alt=""
+       class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>
 
   <div class="word-container">
@@ -42,22 +45,27 @@
       placeholder="Letter"
       #letterInput
       [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
-      [disabled]="isWordGuessed"
+      [disabled]="isWordGuessed || exercise?.flowerStage === 'PETAL4'"
     />
 
 
 
     <button
       (click)="makeGuess()"
-      [disabled]="!guessedLetter || guessedLetter.length !== 1"
+      [disabled]="!guessedLetter || guessedLetter.length !== 1 || exercise?.flowerStage === 'PETAL4'"
       class="guess-button hint-button">
       Doe een gok!
     </button>
   </div>
 
   <div class="guessed-letters">
-    <p>Geraden letters: <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(', ') }}</span></p>
+    <p *ngIf="guessedLetters.length > 0">Geraden letters:
+      <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(' ') }}</span>
+    </p>
+    <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
   </div>
+
+
 
 
 </ng-template>
