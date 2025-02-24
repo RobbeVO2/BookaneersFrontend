@@ -6,6 +6,8 @@ import {ApiService} from '../../services/ApiService';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {WebsocketService} from '../../websockets/WebsocketService';
+import confetti from 'canvas-confetti';
+
 
 @Component({
   selector: 'app-exercise',
@@ -101,6 +103,7 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
+          this.triggerConfetti()
           setTimeout(() => {
             this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`,`/game/${this.gameId}`)}, 20000);
         }
@@ -131,4 +134,32 @@ export class ExerciseComponent implements OnInit {
         }
       });
   }
+  triggerConfetti() {
+    const duration = 3 * 1000;
+    const animationEnd = Date.now() + duration;
+    const colors = ["#bb0000", "#ffffff", "#FFD700"];
+
+    (function frame() {
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: colors,
+      });
+
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: colors,
+      });
+
+      if (Date.now() < animationEnd) {
+        requestAnimationFrame(frame);
+      }
+    })();
+  }
+
 }
