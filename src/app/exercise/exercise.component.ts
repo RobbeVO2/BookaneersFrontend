@@ -28,9 +28,7 @@ export class ExerciseComponent implements OnInit {
   isWordGuessed: boolean = false;
   gameId: string | null = null;
 
-
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService,private router: Router
-              , private wsService: WebsocketService) {
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router , private wsService: WebsocketService) {
   }
 
   ngOnInit(): void {
@@ -43,7 +41,9 @@ export class ExerciseComponent implements OnInit {
       this.error = state.error;
 
       if (this.exercise) {
-        this.guessedLetters = this.exercise.guessedLetters || [];
+        const guessedLettersData: string = this.exercise.guessedLetters as string;
+
+        this.guessedLetters = guessedLettersData ? guessedLettersData.split('') : [];
       }
 
       if (this.exercise != null && !this.isLoading && this.error == '') {
@@ -56,7 +56,7 @@ export class ExerciseComponent implements OnInit {
     });
 
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
-    this.gameId=this.route.snapshot.paramMap.get('gameId');
+    this.gameId = this.route.snapshot.paramMap.get('gameId');
   }
 
   convertText(text: string) {
@@ -76,21 +76,24 @@ export class ExerciseComponent implements OnInit {
   makeGuess() {
     if (!this.guessedLetter || this.guessedLetter.length !== 1) return;
 
-    if (this.guessedLetters.includes(this.guessedLetter)) {
+    const normalizedGuessedLetter = this.guessedLetter.toLowerCase();
+
+    if (this.guessedLetters.includes(normalizedGuessedLetter)) {
       alert("Je hebt deze letter al geraden!");
       this.guessedLetter = '';
       return;
     }
 
-    this.apiService.guessLetter(this.id!, this.guessedLetter).subscribe({
+    this.apiService.guessLetter(this.id!, normalizedGuessedLetter).subscribe({
       next: (updatedExercise) => {
         this.exercise = updatedExercise;
-        this.guessedLetters.push(this.guessedLetter);
+        this.guessedLetters.push(normalizedGuessedLetter);
 
-        if (this.word.includes(this.guessedLetter)) {
+        if (this.word.toLowerCase().includes(normalizedGuessedLetter)) {
           this.guessResult = 'correct';
         } else {
           this.guessResult = 'incorrect';
+          this.updateFlowerStage();
         }
 
         setTimeout(() => (this.guessResult = 'none'), 1000);
@@ -107,5 +110,25 @@ export class ExerciseComponent implements OnInit {
         this.error = "Er is een fout opgetreden bij het raden.";
       }
     });
+  }
+
+  updateFlowerStage() {
+      this.apiService.updateFlowerStage(this.id!).subscribe({
+        next: (updatedExercise) => {
+
+          this.exercise = { ...updatedExercise };
+          this.testFlowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
+
+          if (this.exercise.flowerStage === 'PETAL4') {
+            setTimeout(() => {
+              this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`,`/game/${this.gameId}`)}, 20000);
+          }
+
+        },
+        error: (err) => {
+          console.error("API error:", err);
+          this.error = "Fout bij het updaten van de bloem.";
+        }
+      });
   }
 }
