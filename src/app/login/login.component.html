@@ -1,0 +1,24 @@
+<div *ngIf="isLoading; else content" class="text-center">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<ng-template #content>
+  <div *ngIf="error; else dataTemplate" class="alert alert-danger text-center">
+    <p>Error: {{ error }}</p>
+  </div>
+</ng-template>
+
+<ng-template #dataTemplate>
+  <div>
+    <input type="text" placeholder="naam" [(ngModel)]="name"/>
+    <input type="text" placeholder="wachtwoord" [(ngModel)]="password"/>
+    <button (click)="login()">log in</button>
+  </div>
+
+  <!--<strong>
+    no account yet?:
+    <a [routerLink]="'/register'">register here</a>
+  </strong>-->
+</ng-template>

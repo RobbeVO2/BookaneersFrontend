@@ -5,6 +5,7 @@ import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
 import {Text} from '../model/Text';
+import {Account} from '../model/Account';
 
 @Injectable({
   providedIn: 'root',
@@ -63,5 +64,9 @@ export class ApiService {
   }
   updateFlowerStage(exerciseId: string): Observable<Exercise> {
     return this.http.put<Exercise>(`${this.baseUrl}/api/exercises/${exerciseId}/flowerStage`, null);
+  }
+
+  getAccount(name: string, password: string) {
+    return processData(this.http.get<Account>(`${this.baseUrl}/api/accounts/${name}?password=${password}`));
   }
 }

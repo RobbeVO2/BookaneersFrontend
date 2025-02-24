@@ -1,5 +1,13 @@
 <div class="home-button">
-  <a href="http://localhost:4200/">
+  <a [routerLink]="'/'">
     <i class="bi bi-house-door-fill home-icon"></i>
   </a>
 </div>
+<div>
+  <button *ngIf="!account; else welcome" [routerLink]="'/login'">log in</button>
+</div>
+
+<ng-template #welcome>
+  <p *ngIf="account && account.name">Welkom {{account.name.split(' ')[0]}}</p>
+  <button (click)="logout()">logout</button>
+</ng-template>

@@ -3,11 +3,13 @@ import {NgModule} from '@angular/core';
 import {HomeComponent} from "./home/home.component";
 import {GameComponent} from "./game/game.component";
 import {ExerciseComponent} from "./exercise/exercise.component";
+import {LoginComponent} from './login/login.component';
 
 export const routes: Routes = [
     {path: "", component: HomeComponent},
     {path: "game/:id", component: GameComponent},
-    {path: "game/:gameId/exercise/:id", component: ExerciseComponent}
+    {path: "game/:gameId/exercise/:id", component: ExerciseComponent},
+    {path: "login", component: LoginComponent},
 ];
 
 @NgModule({
