@@ -4,8 +4,9 @@ export interface Exercise {
   letters: Letter[];
   sentence: string;
   flowerStage: Stage;
-  guessedLetters: string[];
+  guessedLetters: string;
   synonyms: string;
+  updateFlowerStage(): void;
 }
 
 export enum Stage {
