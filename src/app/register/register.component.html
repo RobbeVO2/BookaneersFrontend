@@ -1,0 +1,10 @@
+<div>
+  <input type="text" placeholder="naam" [(ngModel)]="name"/>
+  <input type="text" placeholder="password" [(ngModel)]="password"/>
+  <select [(ngModel)]="role">
+    <option [value]="null" disabled selected>kies rol</option>
+    <option [value]="UserRole.VOLUNTEER">vrijwilliger</option>
+    <option [value]="UserRole.ADMIN">admin</option>
+  </select>
+  <button (click)="register()">registreer</button>
+</div>
