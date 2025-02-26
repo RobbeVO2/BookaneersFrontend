@@ -1,13 +1,13 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {Exercise} from '../../model/Exercise';
-import {ScriptLoaderService} from '../../services/ScriptLoaderService';
-import {NgClass, NgForOf, NgIf} from '@angular/common';
-import {ApiService} from '../../services/ApiService';
-import {ActivatedRoute, Router} from '@angular/router';
-import {FormsModule} from '@angular/forms';
-import {WebsocketService} from '../../websockets/WebsocketService';
+import { Component, inject, OnInit } from '@angular/core';
+import { Exercise } from '../../model/Exercise';
+import { ScriptLoaderService } from '../../services/ScriptLoaderService';
+import { NgClass, NgForOf, NgIf } from '@angular/common';
+import { ApiService } from '../../services/ApiService';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { WebsocketService } from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
-
+import {timeout} from 'rxjs';
 
 @Component({
   selector: 'app-exercise',
@@ -16,7 +16,6 @@ import confetti from 'canvas-confetti';
   templateUrl: './exercise.component.html',
   styleUrls: ['./exercise.component.scss', '../app.component.scss'],
 })
-
 export class ExerciseComponent implements OnInit {
   isLoading = true;
   error: string | null = null;
@@ -29,9 +28,10 @@ export class ExerciseComponent implements OnInit {
   guessedLetters: string[] = [];
   isWordGuessed: boolean = false;
   gameId: string | null = null;
+  isDropdownOpen: boolean = false;
+  showPopup: boolean = false;
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router , private wsService: WebsocketService) {
-  }
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router, private wsService: WebsocketService) {}
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
@@ -103,9 +103,8 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
-          this.triggerConfetti()
-          setTimeout(() => {
-            this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`,`/game/${this.gameId}`)}, 20000);
+          this.triggerConfetti();
+          this.showPopup = true;
         }
       },
       error: (err) => {
@@ -116,24 +115,26 @@ export class ExerciseComponent implements OnInit {
   }
 
   updateFlowerStage() {
-      this.apiService.updateFlowerStage(this.id!).subscribe({
-        next: (updatedExercise) => {
+    this.apiService.updateFlowerStage(this.id!).subscribe({
+      next: (updatedExercise) => {
+        this.exercise = { ...updatedExercise };
+        this.testFlowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
 
-          this.exercise = { ...updatedExercise };
-          this.testFlowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
-
-          if (this.exercise.flowerStage === 'PETAL4') {
-            setTimeout(() => {
-              this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`,`/game/${this.gameId}`)}, 20000);
-          }
-
-        },
-        error: (err) => {
-          console.error("API error:", err);
-          this.error = "Fout bij het updaten van de bloem.";
+        if (this.exercise.flowerStage === 'PETAL4') {
+          this.showPopup = true;
         }
-      });
+      },
+      error: (err) => {
+        console.error("API error:", err);
+        this.error = "Fout bij het updaten van de bloem.";
+      }
+    });
   }
+
+  goBackToGame() {
+    this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`, `/game/${this.gameId}`);
+  }
+
   triggerConfetti() {
     const duration = 3 * 1000;
     const animationEnd = Date.now() + duration;
@@ -162,4 +163,7 @@ export class ExerciseComponent implements OnInit {
     })();
   }
 
+  toggleDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
 }
