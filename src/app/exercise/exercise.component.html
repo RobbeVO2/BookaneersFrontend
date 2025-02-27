@@ -57,7 +57,7 @@
       {{ guessedLetters.join(' ').toUpperCase() }}
     </p>
     <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
-  </div>
+    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </div>
 
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">

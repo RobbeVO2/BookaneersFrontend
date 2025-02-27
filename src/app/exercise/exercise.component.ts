@@ -30,6 +30,8 @@ export class ExerciseComponent implements OnInit {
   gameId: string | null = null;
   isDropdownOpen: boolean = false;
   showPopup: boolean = false;
+  remainingSteps: number = 11;
+
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router, private wsService: WebsocketService) {}
 
@@ -122,6 +124,10 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise.flowerStage === 'PETAL4') {
           this.showPopup = true;
+        }
+
+        if (this.remainingSteps > 0) {
+          this.remainingSteps--;
         }
       },
       error: (err) => {
