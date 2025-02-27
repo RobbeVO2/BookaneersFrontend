@@ -83,4 +83,8 @@ export class ApiService {
   checkSession() {
     return this.http.get<string>(`${this.baseUrl}/api/sessions`);
   }
+
+  restorePassword(name: string, password: string) {
+    return processData(this.http.put<Account>(`${this.baseUrl}/api/accounts/${name}`, password));
+  }
 }

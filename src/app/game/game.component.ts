@@ -4,6 +4,7 @@ import { ApiService } from '../../services/ApiService';
 import {CommonModule} from '@angular/common';
 import {Game, GameType} from '../../model/Game';
 import {WebsocketService} from '../../websockets/WebsocketService';
+import {ThemeService} from '../../services/theme.service';
 
 @Component({
   selector: 'app-game',
@@ -14,17 +15,21 @@ import {WebsocketService} from '../../websockets/WebsocketService';
 })
 export class GameComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);
-  private router: Router = inject(Router);
 
   id: string | null = null;
   gameData: Game | null = null;
   selectedWord: string | null = null;
   isLoading: boolean = true;
   error: string = '';
+  theme: string = 'neutral';
 
-  constructor(private apiService: ApiService, private wsService: WebsocketService) {}
+  constructor(private apiService: ApiService, private wsService: WebsocketService, private themeService: ThemeService) {}
 
   ngOnInit(): void {
+    this.themeService.theme$.subscribe(theme => {
+      this.theme = theme;
+    })
+
     this.id = this.route.snapshot.paramMap.get('id');
 
     if (this.id) {

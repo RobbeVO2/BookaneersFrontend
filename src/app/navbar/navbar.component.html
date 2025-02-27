@@ -1,14 +1,24 @@
 <div class="nav-bar">
-  <div class="home-button">
+  <div class="nav-button">
     <a [routerLink]="'/'">
-      <i class="bi bi-house-door-fill home-icon"></i>
+      <i class="bi bi-house-door-fill nav-icon"></i>
     </a>
   </div>
-  <div class="auth-container">
-    <button *ngIf="!account; else welcome" class="auth-button" [routerLink]="'/login'">Log in</button>
+  <div class="auth-container" *ngIf="!account; else welcome">
+    <button class="auth-button" [routerLink]="'/login'">Log in</button>
+  </div>
+  <div class="nav-button">
+    <a [routerLink]="'/settings'">
+      <i class="bi bi-gear-fill nav-icon"></i>
+    </a>
   </div>
 </div>
 
 <ng-template #welcome>
-  <button class="auth-button logout" (click)="logout()">Logout</button>
+  <div class="auth-container">
+    <button class="auth-button logout" (click)="logout()">Logout</button>
+  </div>
+  <div *ngIf="account && account.role == UserRole.ADMIN" class="auth-container">
+    <button class="auth-button" [routerLink]="'/register'">Registreer</button>
+  </div>
 </ng-template>

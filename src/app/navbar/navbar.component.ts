@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {AccountService} from '../../services/account.service';
-import {Account} from '../../model/Account';
+import {Account, UserRole} from '../../model/Account';
 import {NgIf} from '@angular/common';
 
 @Component({
@@ -28,4 +28,6 @@ export class NavbarComponent {
   public logout() {
     this.accountService.logout();
   }
+
+  protected readonly UserRole = UserRole;
 }

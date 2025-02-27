@@ -4,12 +4,13 @@
     <div class="form-group">
       <input type="text" placeholder="Naam" [(ngModel)]="name" class="input-field"/>
       <input type="password" placeholder="Wachtwoord" [(ngModel)]="password" class="input-field"/>
-      <select [(ngModel)]="role" class="input-field">
+      <select *ngIf="account && account.role == UserRole.ADMIN" [(ngModel)]="role" class="input-field">
         <option [value]="null" disabled selected>Kies rol</option>
         <option [value]="UserRole.VOLUNTEER">Vrijwilliger</option>
         <option [value]="UserRole.ADMIN">Admin</option>
       </select>
-      <button (click)="register()" class="register-button">Registreer</button>
+      <button *ngIf="account && account.role == UserRole.ADMIN" (click)="register()" class="register-button">Registreer</button>
+      <button *ngIf="!account" (click)="restorePassword()" class="register-button">Herstel wachtwoord</button>
     </div>
 
     <p class="login-text">
