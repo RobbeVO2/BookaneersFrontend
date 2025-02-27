@@ -5,3 +5,44 @@
 .home-icon {
   font-size: 50px;
 }
+
+.nav-bar {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-container {
+  margin-top: 30px;
+}
+
+.auth-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+}
+
+.auth-button:hover {
+  background-color: #0056b3;
+}
+
+.logout {
+  background-color: #dc3545;
+}
+
+.logout:hover {
+  background-color: #a71d2a;
+}
+
+.welcome-container {
+  display: flex;
+  align-items: center;
+}

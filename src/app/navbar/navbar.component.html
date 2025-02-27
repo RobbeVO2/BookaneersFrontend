@@ -1,13 +1,14 @@
-<div class="home-button">
-  <a [routerLink]="'/'">
-    <i class="bi bi-house-door-fill home-icon"></i>
-  </a>
-</div>
-<div>
-  <button *ngIf="!account; else welcome" [routerLink]="'/login'">log in</button>
+<div class="nav-bar">
+  <div class="home-button">
+    <a [routerLink]="'/'">
+      <i class="bi bi-house-door-fill home-icon"></i>
+    </a>
+  </div>
+  <div class="auth-container">
+    <button *ngIf="!account; else welcome" class="auth-button" [routerLink]="'/login'">Log in</button>
+  </div>
 </div>
 
 <ng-template #welcome>
-  <p *ngIf="account && account.name">Welkom {{account.name.split(' ')[0]}}</p>
-  <button (click)="logout()">logout</button>
+  <button class="auth-button logout" (click)="logout()">Logout</button>
 </ng-template>

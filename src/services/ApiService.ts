@@ -79,4 +79,8 @@ export class ApiService {
       role,
     }));
   }
+
+  checkSession() {
+    return this.http.get<string>(`${this.baseUrl}/api/sessions`);
+  }
 }

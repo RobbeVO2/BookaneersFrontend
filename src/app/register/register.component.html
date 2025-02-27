@@ -1,10 +1,20 @@
-<div>
-  <input type="text" placeholder="naam" [(ngModel)]="name"/>
-  <input type="text" placeholder="password" [(ngModel)]="password"/>
-  <select [(ngModel)]="role">
-    <option [value]="null" disabled selected>kies rol</option>
-    <option [value]="UserRole.VOLUNTEER">vrijwilliger</option>
-    <option [value]="UserRole.ADMIN">admin</option>
-  </select>
-  <button (click)="register()">registreer</button>
+<div class="container">
+  <div class="register-box">
+    <h2>Registreer</h2>
+    <div class="form-group">
+      <input type="text" placeholder="Naam" [(ngModel)]="name" class="input-field"/>
+      <input type="password" placeholder="Wachtwoord" [(ngModel)]="password" class="input-field"/>
+      <select [(ngModel)]="role" class="input-field">
+        <option [value]="null" disabled selected>Kies rol</option>
+        <option [value]="UserRole.VOLUNTEER">Vrijwilliger</option>
+        <option [value]="UserRole.ADMIN">Admin</option>
+      </select>
+      <button (click)="register()" class="register-button">Registreer</button>
+    </div>
+
+    <p class="login-text">
+      Al een account?
+      <a [routerLink]="'/login'" class="login-link">Log hier in</a>
+    </p>
+  </div>
 </div>

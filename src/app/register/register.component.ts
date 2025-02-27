@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import {UserRole} from '../../model/Account';
 import {AccountService} from '../../services/account.service';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
 import {FormsModule} from '@angular/forms';
 
@@ -9,7 +9,8 @@ import {FormsModule} from '@angular/forms';
   selector: 'app-register',
   standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    RouterLink
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
