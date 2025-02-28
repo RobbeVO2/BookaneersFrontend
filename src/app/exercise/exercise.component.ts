@@ -107,7 +107,6 @@ export class ExerciseComponent implements OnInit {
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
           this.triggerConfetti(3000);
-          this.triggerFireworks();
           this.showPopup = true;
         }
       },
@@ -172,36 +171,5 @@ export class ExerciseComponent implements OnInit {
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
-  }
-
-  triggerFireworks() {
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    container.style.position = 'fixed';
-    container.style.top = '0';
-    container.style.left = '0';
-    container.style.width = '100vw';
-    container.style.height = '100vh';
-    container.style.pointerEvents = 'none';
-
-    const fireworks = new Fireworks(container, {
-      autoresize: true,
-      opacity: 1,
-      acceleration: 1.02,
-      friction: 0.98,
-      gravity: 1.5,
-      particles: 100,
-      traceLength: 5,
-      traceSpeed: 10,
-      explosion: 10,
-      intensity: 30,
-      flickering: 50,
-    });
-    fireworks.start();
-
-    setTimeout(() => {
-      fireworks.stop();
-      document.body.removeChild(container);
-    }, 8000);
   }
 }
