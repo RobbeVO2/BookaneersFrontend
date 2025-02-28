@@ -5,6 +5,7 @@ import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
 import {Text} from '../model/Text';
+import {Account, UserRole} from '../model/Account';
 
 @Injectable({
   providedIn: 'root',
@@ -45,6 +46,7 @@ export class ApiService {
     const requestBody = { word, gameId };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/exercises/create`, requestBody);
   }
+
   guessLetter(exerciseId: string, letter: string) {
     return this.http.post<Exercise>(`http://localhost:8080/api/exercises/${exerciseId}/guess?letter=${letter}`, {});
   }
@@ -61,7 +63,28 @@ export class ApiService {
   joinGame(code: string): Observable<{ id: string }> {
     return this.http.put<{ id: string }>(`${this.baseUrl}/api/games/join/${code}`, null);
   }
+
   updateFlowerStage(exerciseId: string): Observable<Exercise> {
     return this.http.put<Exercise>(`${this.baseUrl}/api/exercises/${exerciseId}/flowerStage`, null);
+  }
+
+  getAccount(name: string, password: string) {
+    return processData(this.http.get<Account>(`${this.baseUrl}/api/accounts/${name}?password=${password}`));
+  }
+
+  registerAccount(name: string, password: string, role: UserRole) {
+    return processData(this.http.put<Account>(`${this.baseUrl}/api/accounts`, {
+      name,
+      password,
+      role,
+    }));
+  }
+
+  checkSession() {
+    return this.http.get<string>(`${this.baseUrl}/api/sessions`);
+  }
+
+  restorePassword(name: string, password: string) {
+    return processData(this.http.put<Account>(`${this.baseUrl}/api/accounts/${name}`, password));
   }
 }

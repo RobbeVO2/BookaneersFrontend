@@ -1,0 +1,42 @@
+import {Component, Input} from '@angular/core';
+import {AccountService} from '../../services/account.service';
+import {Account} from '../../model/Account';
+import {ApiService} from '../../services/ApiService';
+import {Router, RouterLink} from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {NgIf} from '@angular/common';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [
+    FormsModule,
+    RouterLink,
+    NgIf
+  ],
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.scss'
+})
+export class LoginComponent {
+  name: string = "";
+  password: string = "";
+  error: string = "";
+  isLoading = false;
+
+  constructor(private accountService: AccountService, private apiService: ApiService, private router: Router) {}
+
+  login() {
+    if (this.name != "" && this.password != "") {
+      this.apiService.getAccount(this.name, this.password).subscribe((state) => {
+        this.error = state.error;
+        this.isLoading = state.isLoading;
+        const account : Account = state.data;
+
+        if (!this.isLoading && this.error == "" && account) {
+          this.accountService.setAccount(account);
+          this.router.navigate(['/']);
+        }
+      })
+    }
+  }
+}
