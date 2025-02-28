@@ -1,21 +1,24 @@
 <div class="container">
-  <div class="register-box">
-    <h2>Registreer</h2>
-    <div class="form-group">
-      <input type="text" placeholder="Naam" [(ngModel)]="name" class="input-field"/>
-      <input type="password" placeholder="Wachtwoord" [(ngModel)]="password" class="input-field"/>
-      <select *ngIf="account && account.role == UserRole.ADMIN" [(ngModel)]="role" class="input-field">
-        <option [value]="null" disabled selected>Kies rol</option>
-        <option [value]="UserRole.VOLUNTEER">Vrijwilliger</option>
-        <option [value]="UserRole.ADMIN">Admin</option>
-      </select>
-      <button *ngIf="account && account.role == UserRole.ADMIN" (click)="register()" class="register-button">Registreer</button>
-      <button *ngIf="!account" (click)="restorePassword()" class="register-button">Herstel wachtwoord</button>
-    </div>
+    <div class="register-box">
+        <h2 *ngIf="account && account.role == UserRole.ADMIN">Registreer</h2>
+        <h2 *ngIf="!account">Herstel wachtwoord</h2>
+        <div class="form-group">
+            <input type="text" placeholder="Naam" [(ngModel)]="name" class="input-field"/>
+            <input type="password" placeholder="Wachtwoord" [(ngModel)]="password" class="input-field"/>
+            <select *ngIf="account && account.role == UserRole.ADMIN" [(ngModel)]="role" class="input-field">
+                <option [value]="null" disabled selected>Kies rol</option>
+                <option [value]="UserRole.VOLUNTEER">Vrijwilliger</option>
+                <option [value]="UserRole.ADMIN">Admin</option>
+            </select>
+            <button *ngIf="account && account.role == UserRole.ADMIN" (click)="register()" class="register-button">
+                Registreer
+            </button>
+            <button *ngIf="!account" (click)="restorePassword()" class="register-button">Herstel wachtwoord</button>
+        </div>
 
-    <p class="login-text">
-      Al een account?
-      <a [routerLink]="'/login'" class="login-link">Log hier in</a>
-    </p>
-  </div>
+        <p class="login-text">
+            Al een account?
+            <a [routerLink]="'/login'" class="login-link">Log hier in</a>
+        </p>
+    </div>
 </div>
