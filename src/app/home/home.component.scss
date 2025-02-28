@@ -1,12 +1,15 @@
 .card-container {
-  gap: 16rem;
-  margin-left: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 7rem;
 }
 
 .card-wrapper {
-  width: 250px;
-  height: 150px;
   display: flex;
+  justify-content: center;
+  align-items: center;
 
   :hover {
     transform: scale(1.1);
