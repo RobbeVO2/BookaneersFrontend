@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {AccountService} from '../../services/account.service';
 import {Account, UserRole} from '../../model/Account';
@@ -12,14 +12,15 @@ import {NgIf} from '@angular/common';
     NgIf
   ],
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss', 'node_modules/bootstrap-icons/font/bootstrap-icons.min.css']
+  styleUrls: ['./navbar.component.scss', 'node_modules/bootstrap-icons/font/bootstrap-icons.min.css', '../app.component.scss']
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   account: Account | null = null;
 
   constructor(private accountService: AccountService) {}
 
   ngOnInit() {
+    this.accountService.init();
     this.accountService.account$.subscribe((account: Account | null) => {
       this.account = account;
     });

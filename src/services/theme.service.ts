@@ -11,6 +11,9 @@ export class ThemeService {
   theme$: Observable<string> = this.themeSubject.asObservable();
 
   constructor(private apiService: ApiService) {
+  }
+
+  init() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
       this.themeSubject.next(savedTheme);

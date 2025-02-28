@@ -87,4 +87,10 @@ export class ApiService {
   restorePassword(name: string, password: string) {
     return processData(this.http.put<Account>(`${this.baseUrl}/api/accounts/${name}`, password));
   }
+
+  createText(title: string, content: string) {
+    return this.http.post(`${this.baseUrl}/api/texts`, { title, content }, {
+      responseType: 'text'
+    });
+  }
 }

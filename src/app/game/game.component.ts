@@ -26,6 +26,7 @@ export class GameComponent implements OnInit {
   constructor(private apiService: ApiService, private wsService: WebsocketService, private themeService: ThemeService) {}
 
   ngOnInit(): void {
+    this.themeService.init();
     this.themeService.theme$.subscribe(theme => {
       this.theme = theme;
     })

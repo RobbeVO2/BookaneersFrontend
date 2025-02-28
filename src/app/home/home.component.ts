@@ -1,10 +1,12 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {Router, RouterModule} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
 import {NgIf, NgFor} from '@angular/common';
 import {Text} from '../../model/Text';
 import {TextSelectCardComponent} from '../text-select-card/text-select-card.component';
 import {FormsModule} from '@angular/forms';
+import {Account, UserRole} from '../../model/Account';
+import {AccountService} from '../../services/account.service';
 
 @Component({
   selector: 'app-home',
@@ -13,7 +15,7 @@ import {FormsModule} from '@angular/forms';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss', "../app.component.scss"]
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   private router: Router = inject(Router);
   private selectedTextId: string | null = null;
 
@@ -22,16 +24,22 @@ export class HomeComponent {
   error: string = "";
   isMenuOpen: boolean = false;
   joinGameCode: string = "";
+  account: Account | null = null;
 
-  constructor(private apiService: ApiService) {}
+  constructor(private apiService: ApiService, private accountService: AccountService) {}
 
   ngOnInit() {
+    this.accountService.init();
     const result = this.apiService.getTexts()
 
     result.subscribe((state) => {
       this.error = state.error;
       this.texts = Array.isArray(state.data) ? state.data : [];
       this.isLoading = state.isLoading;
+    })
+
+    this.accountService.account$.subscribe((account) => {
+      this.account = account;
     })
   }
 
@@ -77,4 +85,6 @@ export class HomeComponent {
       alert('geef een geldige code aub');
     }
   }
+
+  protected readonly UserRole = UserRole;
 }

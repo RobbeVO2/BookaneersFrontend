@@ -32,7 +32,7 @@ export class ExerciseComponent implements OnInit {
   remainingSteps: number = 11;
 
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router, private wsService: WebsocketService) {}
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {}
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
