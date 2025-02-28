@@ -7,7 +7,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
-import { Fireworks } from 'fireworks-js';
 
 @Component({
   selector: 'app-exercise',
