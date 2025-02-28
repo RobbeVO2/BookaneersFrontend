@@ -62,7 +62,8 @@
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">
       <h2>{{ isWordGuessed ? 'Bravo!' : 'Helaas!' }}</h2>
-      <p>Het woord was: <strong>{{ word }}</strong></p>
+      <p>Het woord was:
+      <p class="popup-word"> <strong>{{ word }}</strong></p>
       <button (click)="goBackToGame()">Terug naar de tekst</button>
     </div>
   </div>

@@ -7,7 +7,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
-import {timeout} from 'rxjs';
+import { Fireworks } from 'fireworks-js';
 
 @Component({
   selector: 'app-exercise',
@@ -95,6 +95,7 @@ export class ExerciseComponent implements OnInit {
 
         if (this.word.toLowerCase().includes(normalizedGuessedLetter)) {
           this.guessResult = 'correct';
+          this.triggerConfetti(500);
         } else {
           this.guessResult = 'incorrect';
           this.updateFlowerStage();
@@ -105,7 +106,8 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
-          this.triggerConfetti();
+          this.triggerConfetti(3000);
+          this.triggerFireworks();
           this.showPopup = true;
         }
       },
@@ -141,14 +143,13 @@ export class ExerciseComponent implements OnInit {
     this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`, `/game/${this.gameId}`);
   }
 
-  triggerConfetti() {
-    const duration = 3 * 1000;
+  triggerConfetti(duration: number) {
     const animationEnd = Date.now() + duration;
     const colors = ["#bb0000", "#ffffff", "#FFD700"];
 
     (function frame() {
       confetti({
-        particleCount: 5,
+        particleCount: 3,
         angle: 60,
         spread: 55,
         origin: { x: 0 },
@@ -156,7 +157,7 @@ export class ExerciseComponent implements OnInit {
       });
 
       confetti({
-        particleCount: 5,
+        particleCount: 3,
         angle: 120,
         spread: 55,
         origin: { x: 1 },
@@ -171,5 +172,36 @@ export class ExerciseComponent implements OnInit {
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+  triggerFireworks() {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    container.style.position = 'fixed';
+    container.style.top = '0';
+    container.style.left = '0';
+    container.style.width = '100vw';
+    container.style.height = '100vh';
+    container.style.pointerEvents = 'none';
+
+    const fireworks = new Fireworks(container, {
+      autoresize: true,
+      opacity: 1,
+      acceleration: 1.02,
+      friction: 0.98,
+      gravity: 1.5,
+      particles: 100,
+      traceLength: 5,
+      traceSpeed: 10,
+      explosion: 10,
+      intensity: 30,
+      flickering: 50,
+    });
+    fireworks.start();
+
+    setTimeout(() => {
+      fireworks.stop();
+      document.body.removeChild(container);
+    }, 8000);
   }
 }
