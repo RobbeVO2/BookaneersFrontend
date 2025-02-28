@@ -32,6 +32,13 @@
         {{ gameData!.text!.content }}
       </p>
 
+      <div class="team-info position-absolute">
+        <div *ngFor="let team of gameData?.teams">
+          <h3 class="team-role">{{ team.role }}</h3>
+          <p class="team-score">Points: {{ team.score }}</p>
+        </div>
+      </div>
+
       <div class="selected-word">
         <p *ngIf="selectedWord" class="text-success text-center">
           <strong>Gekozen woord:</strong> {{ selectedWord }}
