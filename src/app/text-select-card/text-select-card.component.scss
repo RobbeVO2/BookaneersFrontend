@@ -1,5 +1,12 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
 .select-text-card {
-  width: 190%;
+  width: 450px;
   height: 325px;
   padding: 16px;
   border: 1px solid #555;
