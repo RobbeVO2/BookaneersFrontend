@@ -9,9 +9,12 @@
 <ng-template #dataTemplate>
   <div class="cloudy"></div>
   <div class="hints">
-    <button id="zin" class="hint-button">ZIN</button>
-    <button id="synoniemen" class="hint-button">SYNONIEM</button>
-    <button (click)="convertText(word)" class="hint-button">SPREEK</button>
+    <button class="dropdown-button" (click)="toggleDropdown()">Hints</button>
+    <div class="dropdown-content" [ngClass]="{'show': isDropdownOpen}">
+      <button id="zin" class="hint-button">ZIN</button>
+      <button id="synoniemen" class="hint-button">SYNONIEM</button>
+      <button (click)="convertText(word)" class="hint-button">SPREEK</button>
+    </div>
   </div>
   <label id="sentence" class="hint-label" style="display: none">
     <i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...'))"></i>
@@ -47,25 +50,21 @@
       [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
       [disabled]="isWordGuessed || exercise?.flowerStage === 'PETAL4'"
     />
-
-
-
-    <button
-      (click)="makeGuess()"
-      [disabled]="!guessedLetter || guessedLetter.length !== 1 || exercise?.flowerStage === 'PETAL4'"
-      class="guess-button hint-button">
-      Doe een gok!
-    </button>
   </div>
 
   <div class="guessed-letters">
-    <p *ngIf="guessedLetters.length > 0">Geraden letters:
-      <span *ngIf="guessedLetters.length > 0">{{ guessedLetters.join(' ') }}</span>
+    <p *ngIf="guessedLetters.length > 0">
+      {{ guessedLetters.join(' ').toUpperCase() }}
     </p>
     <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
+    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </div>
+
+  <div *ngIf="showPopup" class="popup-overlay">
+    <div class="popup">
+      <h2>{{ isWordGuessed ? 'Bravo!' : 'Helaas!' }}</h2>
+      <p>Het woord was:
+      <p class="popup-word"> <strong>{{ word }}</strong></p>
+      <button (click)="goBackToGame()">Terug naar de tekst</button>
+    </div>
   </div>
-
-
-
-
 </ng-template>
