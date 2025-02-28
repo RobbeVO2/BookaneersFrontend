@@ -131,8 +131,16 @@ p {
   position: absolute;
 }
 
-.cats {
+.neutral {
   @include background-image("/background/cat_background_text.jpg");
+}
+
+.boys {
+  @include background-image("/background/football.png");
+}
+
+.girls {
+  @include background-image("/background/pony.jpg");
 }
 
 .create-exercise-btn {
