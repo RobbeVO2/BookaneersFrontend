@@ -16,11 +16,24 @@
     <button class="add-text-button" [routerLink]="'/text/add'"><i class="bi bi-plus-circle-fill"></i> Voeg tekst toe</button>
   </div>
 
-  <div class="row card-container">
-    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" *ngFor="let text of texts" (dblclick)="openMenu(text.id)">
-      <app-game-select-card [text]="text"/>
+  <div class="row card-container" [class.blur]="deletingText">
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" *ngFor="let text of texts">
+      <app-text-select-card [text]="text" [isAdmin]="account && account.role == UserRole.ADMIN"
+                            (deleteRequested)="openDeleteModal(text)">
+      </app-text-select-card>
     </div>
   </div>
+
+  <div *ngIf="deletingText" class="body-overlay"></div>
+
+  <div *ngIf="deletingText" class="delete-modal">
+    <div class="modal-content">
+      <p>Ben je zeker dat je deze tekst wil verwijderen?</p>
+      <button (click)="deleteText()" class="btn btn-danger">VERWIJDER TEKST</button>
+      <button (click)="closeDeleteModal()" class="btn btn-secondary">ANNULEER</button>
+    </div>
+  </div>
+
 
   <div *ngIf="isMenuOpen" class="menu-overlay">
     <div class="menu-content">

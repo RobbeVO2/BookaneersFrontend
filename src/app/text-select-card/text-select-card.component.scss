@@ -12,6 +12,15 @@
   overflow: hidden; /* Prevents content from overflowing */
 }
 
+.button-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  margin-top: auto;
+  gap: 5px;
+}
+
 h2 {
   font-size: 18px;
   font-weight: bold;

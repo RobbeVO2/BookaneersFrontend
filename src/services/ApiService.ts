@@ -103,4 +103,10 @@ export class ApiService {
   getText(id: string) {
     return processData(this.http.get<TextData>(`${this.baseUrl}/api/texts/${id}`))
   }
+
+  deleteText(id: string) {
+    return this.http.delete(`${this.baseUrl}/api/texts/${id}`, {
+      responseType: 'text'
+    });
+  }
 }

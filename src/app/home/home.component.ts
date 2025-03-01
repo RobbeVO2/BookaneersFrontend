@@ -25,6 +25,7 @@ export class HomeComponent implements OnInit {
   isMenuOpen: boolean = false;
   joinGameCode: string = "";
   account: Account | null = null;
+  deletingText: Text | null = null;
 
   constructor(private apiService: ApiService, private accountService: AccountService) {}
 
@@ -41,6 +42,28 @@ export class HomeComponent implements OnInit {
     this.accountService.account$.subscribe((account) => {
       this.account = account;
     })
+  }
+
+  openDeleteModal(text: Text) {
+    this.deletingText = text;
+  }
+
+  closeDeleteModal() {
+    this.deletingText = null;
+  }
+
+  deleteText() {
+    if (this.deletingText) {
+      this.apiService.deleteText(this.deletingText.id).subscribe({
+        next: () => {
+          this.texts = this.texts.filter(t => t.id !== this.deletingText!.id);
+          this.closeDeleteModal();
+        },
+        error: (err: any) => {
+          alert('Request Error:' + err.message);
+        },
+      });
+    }
   }
 
   openMenu(textId: string) {

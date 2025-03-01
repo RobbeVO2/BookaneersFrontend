@@ -146,3 +146,46 @@
   }
 }
 
+.card-container.blur {
+  filter: blur(5px);
+  pointer-events: none; // Prevents clicks on blurred elements
+}
+
+/* Full-screen blur overlay */
+.body-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+/* Centered delete confirmation modal */
+.delete-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 11;
+}
+
+.modal-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  margin: 5px;
+  padding: 10px 15px;
+  border-radius: 4px;
+}
+
+
