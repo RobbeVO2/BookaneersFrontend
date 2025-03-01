@@ -6,6 +6,7 @@ import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
 import {Text} from '../model/Text';
 import {Account, UserRole} from '../model/Account';
+import {Team} from '../model/Team';
 
 @Injectable({
   providedIn: 'root',
@@ -86,5 +87,9 @@ export class ApiService {
 
   restorePassword(name: string, password: string) {
     return processData(this.http.put<Account>(`${this.baseUrl}/api/accounts/${name}`, password));
+  }
+
+  updateGameScore(gameId: string | null, wordGuessed: boolean): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/api/games/${gameId}/update-score`, wordGuessed);
   }
 }

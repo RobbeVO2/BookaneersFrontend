@@ -6,7 +6,9 @@ import { ApiService } from '../../services/ApiService';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../websockets/WebsocketService';
+import { Team } from '../../model/Team';
 import confetti from 'canvas-confetti';
+import {Game} from '../../model/Game';
 
 @Component({
   selector: 'app-exercise',
@@ -107,6 +109,7 @@ export class ExerciseComponent implements OnInit {
           this.isWordGuessed = true;
           this.triggerConfetti(3000);
           this.showPopup = true;
+          this.updateScore(true);
         }
       },
       error: (err) => {
@@ -124,6 +127,7 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise.flowerStage === 'PETAL4') {
           this.showPopup = true;
+          this.updateScore(false);
         }
 
         if (this.remainingSteps > 0) {
@@ -170,5 +174,23 @@ export class ExerciseComponent implements OnInit {
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+
+  updateScore(wordGuessed: boolean) {
+    if (!this.gameId) return;
+
+    this.apiService.getGameById(this.gameId).subscribe({
+      next: (response) => {
+        const game = response.data as Game;
+
+
+        this.apiService.updateGameScore(this.gameId, wordGuessed).subscribe({
+          next: () => console.log('Score updated successfully'),
+          error: (err) => console.error("Failed to update score:", err),
+        });
+      },
+      error: (err) => console.error("Failed to fetch game:", err),
+    });
   }
 }
