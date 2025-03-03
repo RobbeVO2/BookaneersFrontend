@@ -24,7 +24,7 @@
 
   <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
        [src]="flowerImg"
-       alt=""
+       alt="Flower"
        class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>
 
@@ -57,7 +57,14 @@
       {{ guessedLetters.join(' ').toUpperCase() }}
     </p>
     <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
-    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </div>
+    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </p>
+  </div>
+
+  <div class="avatars-container" *ngIf="playerCount">
+    <div *ngFor="let avatar of avatars | slice:0:playerCount" class="avatar">
+      <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
+    </div>
+  </div>
 
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">

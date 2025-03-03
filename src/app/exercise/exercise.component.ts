@@ -1,17 +1,19 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Exercise } from '../../model/Exercise';
 import { ScriptLoaderService } from '../../services/ScriptLoaderService';
-import { NgClass, NgForOf, NgIf } from '@angular/common';
+import { NgClass, NgForOf, NgIf, SlicePipe } from '@angular/common';  // Import SlicePipe
 import { ApiService } from '../../services/ApiService';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
+import {Game} from '../../model/Game';
+import {teamRole} from '../../model/Team';
 
 @Component({
   selector: 'app-exercise',
   standalone: true,
-  imports: [NgForOf, NgIf, FormsModule, NgClass],
+  imports: [NgForOf, NgIf, FormsModule, NgClass, SlicePipe],
   templateUrl: './exercise.component.html',
   styleUrls: ['./exercise.component.scss', '../app.component.scss'],
 })
@@ -30,22 +32,22 @@ export class ExerciseComponent implements OnInit {
   isDropdownOpen: boolean = false;
   showPopup: boolean = false;
   remainingSteps: number = 11;
-
+  playerCount: number = 0 ;
+  avatars: string[] = ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png', 'avatar5.png'];
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {}
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
-    const result = this.apiService.getExerciseById(this.id);
+    this.gameId = this.route.snapshot.paramMap.get('gameId');
 
-    result.subscribe((state) => {
+    this.apiService.getExerciseById(this.id).subscribe((state) => {
       this.isLoading = state.isLoading;
       this.exercise = state.data;
       this.error = state.error;
 
       if (this.exercise) {
         const guessedLettersData: string = this.exercise.guessedLetters as string;
-
         this.guessedLetters = guessedLettersData ? guessedLettersData.split('') : [];
       }
 
@@ -58,9 +60,38 @@ export class ExerciseComponent implements OnInit {
       }
     });
 
+    if (this.gameId) {
+      const result = this.apiService.getGameById(this.gameId);
+
+      result.subscribe((state) => {
+        console.log("API Response:", state);
+
+        if (!state || !state.data) {
+          console.error("Game data is undefined");
+          return;
+        }
+
+        const game: Game = state.data;
+
+        if (!game.teams || !Array.isArray(game.teams)) {
+          console.error("Teams are undefined or not an array in game data", game);
+          return;
+        }
+
+        const leesroversTeam = game.teams.find(team => team.role === "LEESROVERS");
+
+        if (leesroversTeam) {
+          this.playerCount = leesroversTeam.playerCount;
+          console.log("Player count for LEESROVERS:", this.playerCount);
+        } else {
+          console.warn("No LEESROVERS team found", game.teams);
+        }
+      });
+
+    }
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
-    this.gameId = this.route.snapshot.paramMap.get('gameId');
   }
+
 
   convertText(text: string) {
     if (this.exercise != null && !this.isLoading && this.error == '' && text.length > 0) {
