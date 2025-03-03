@@ -17,7 +17,7 @@
   </div>
 
   <div class="row card-container" [class.blur]="deletingText">
-    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" *ngFor="let text of texts">
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of texts">
       <app-text-select-card [text]="text" [isAdmin]="account && account.role == UserRole.ADMIN"
                             (deleteRequested)="openDeleteModal(text)">
       </app-text-select-card>
