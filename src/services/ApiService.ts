@@ -4,7 +4,7 @@ import { processData } from './DataProcessorService';
 import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
-import {Text} from '../model/Text';
+import {Text, TextData} from '../model/Text';
 import {Account, UserRole} from '../model/Account';
 
 @Injectable({
@@ -86,5 +86,27 @@ export class ApiService {
 
   restorePassword(name: string, password: string) {
     return processData(this.http.put<Account>(`${this.baseUrl}/api/accounts/${name}`, password));
+  }
+
+  createText(title: string, content: string) {
+    return this.http.post(`${this.baseUrl}/api/texts`, { title, content }, {
+      responseType: 'text'
+    });
+  }
+
+  editText(id: string, title: string, content: string) {
+    return this.http.put(`${this.baseUrl}/api/texts/${id}`, { title, content }, {
+      responseType: 'text'
+    });
+  }
+
+  getText(id: string) {
+    return processData(this.http.get<TextData>(`${this.baseUrl}/api/texts/${id}`))
+  }
+
+  deleteText(id: string) {
+    return this.http.delete(`${this.baseUrl}/api/texts/${id}`, {
+      responseType: 'text'
+    });
   }
 }

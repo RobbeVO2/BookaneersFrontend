@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {AccountService} from '../../services/account.service';
 import {Account} from '../../model/Account';
 import {ApiService} from '../../services/ApiService';
@@ -15,15 +15,19 @@ import {NgIf} from '@angular/common';
     NgIf
   ],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss'
+  styleUrls: ['./login.component.scss', '../app.component.scss']
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   name: string = "";
   password: string = "";
   error: string = "";
   isLoading = false;
 
   constructor(private accountService: AccountService, private apiService: ApiService, private router: Router) {}
+
+  ngOnInit() {
+    this.accountService.init();
+  }
 
   login() {
     if (this.name != "" && this.password != "") {

@@ -6,7 +6,7 @@
   background-color: #f3f4f6;
 }
 
-.login-box, .register-box {
+.register-box {
   width: 100%;
   max-width: 400px;
   padding: 2rem;
@@ -52,7 +52,7 @@ h2 {
   }
 }
 
-.login-button, .register-button {
+.register-button {
   width: 100%;
   padding: 0.75rem;
   background: #3b82f6;
@@ -67,12 +67,12 @@ h2 {
   }
 }
 
-.register-text, .login-text {
+.login-text {
   margin-top: 1rem;
   color: #555;
 }
 
-.register-link, .login-link {
+.login-link {
   color: #3b82f6;
   text-decoration: none;
   &:hover {
