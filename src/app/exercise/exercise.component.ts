@@ -78,26 +78,27 @@ export class ExerciseComponent implements OnInit {
 
   guessResult: 'correct' | 'incorrect' | 'none' = 'none';
 
+  private isGuessProcessing: boolean = false;
+
   makeGuess() {
-    if (!this.guessedLetter || this.guessedLetter.length !== 1) return;
+    if (!this.guessedLetter || this.guessedLetter.length !== 1 || this.isGuessProcessing) return;
+    console.log("makeGuess() TRIGGERED with letter:", this.guessedLetter, "at", new Date().toISOString());
 
-    const normalizedGuessedLetter = this.guessedLetter.toLowerCase();
 
-    if (this.guessedLetters.includes(normalizedGuessedLetter)) {
-      alert("Je hebt deze letter al geraden!");
-      this.guessedLetter = '';
-      return;
-    }
+    this.isGuessProcessing = true;
+    console.log("makeGuess() called with letter:", this.guessedLetter);
 
-    this.apiService.guessLetter(this.id!, normalizedGuessedLetter).subscribe({
+    this.apiService.guessLetter(this.id!, this.guessedLetter.toLowerCase()).subscribe({
       next: (updatedExercise) => {
         this.exercise = updatedExercise;
-        this.guessedLetters.push(normalizedGuessedLetter);
+        this.guessedLetters.push(this.guessedLetter.toLowerCase());
 
-        if (this.word.toLowerCase().includes(normalizedGuessedLetter)) {
+        if (this.word.toLowerCase().includes(this.guessedLetter.toLowerCase())) {
+          console.log("Correct guess!");
           this.guessResult = 'correct';
           this.triggerConfetti(500);
         } else {
+          console.log("Incorrect guess, updating flower stage...");
           this.guessResult = 'incorrect';
           this.updateFlowerStage();
         }
@@ -106,6 +107,7 @@ export class ExerciseComponent implements OnInit {
         this.guessedLetter = '';
 
         if (this.exercise!.letters.every(letter => letter.found)) {
+          console.log("Word guessed correctly! Updating score...");
           this.isWordGuessed = true;
           this.triggerConfetti(3000);
           this.showPopup = true;
@@ -114,10 +116,13 @@ export class ExerciseComponent implements OnInit {
       },
       error: (err) => {
         console.error("Error while guessing:", err);
-        this.error = "Er is een fout opgetreden bij het raden.";
+      },
+      complete: () => {
+        this.isGuessProcessing = false; // Reset flag when done
       }
     });
   }
+
 
   updateFlowerStage() {
     this.apiService.updateFlowerStage(this.id!).subscribe({
@@ -177,20 +182,46 @@ export class ExerciseComponent implements OnInit {
   }
 
 
+  private lastScoreUpdateTime: number = 0;
+  private isScoreUpdating: boolean = false;
+
   updateScore(wordGuessed: boolean) {
-    if (!this.gameId) return;
+    const now = Date.now();
+
+    console.log(`🟢 updateScore(${wordGuessed}) CALLED at`, new Date().toISOString());
+
+    if (!this.gameId) {
+      return;
+    }
+
+    if (this.isScoreUpdating || (now - this.lastScoreUpdateTime < 5000)) {
+      return;
+    }
+
+    this.isScoreUpdating = true;
+    this.lastScoreUpdateTime = now;
 
     this.apiService.getGameById(this.gameId).subscribe({
       next: (response) => {
-        const game = response.data as Game;
-
 
         this.apiService.updateGameScore(this.gameId, wordGuessed).subscribe({
-          next: () => console.log('Score updated successfully'),
-          error: (err) => console.error("Failed to update score:", err),
+          next: () => {
+            console.log('✅✅ Score updated successfully at', new Date().toISOString());
+          },
+          error: (err) => {
+            console.error("❌ Failed to update score:", err);
+          },
+          complete: () => {
+            this.isScoreUpdating = false;
+          }
         });
       },
-      error: (err) => console.error("Failed to fetch game:", err),
+      error: (err) => {
+        console.error("❌ Failed to fetch game:", err);
+        this.isScoreUpdating = false;
+      },
     });
   }
+
+
 }
