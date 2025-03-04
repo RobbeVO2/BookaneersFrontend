@@ -32,7 +32,7 @@ export class HomeComponent implements OnInit {
   paginatedTexts: Text[] = [];
 
 
-  constructor(private apiService: ApiService, private accountService: AccountService, private cdr: ChangeDetectorRef) {}
+  constructor(private apiService: ApiService, private accountService: AccountService) {}
 
   ngOnInit() {
     this.accountService.init();
@@ -140,11 +140,11 @@ export class HomeComponent implements OnInit {
   updatePaginatedTexts() {
     const screenWidth = window.innerWidth;
 
-    if (screenWidth < 768) {
+    if (screenWidth <= 768) {
       this.textsPerPage = 2;
-    } else if (screenWidth < 1200) {
+    } else if (screenWidth <= 1200) {
       this.textsPerPage = 4
-    } else if (screenWidth < 1800) {
+    } else if (screenWidth <= 2100) {
       this.textsPerPage = 6;
     } else {
       this.textsPerPage = 8;
@@ -154,7 +154,6 @@ export class HomeComponent implements OnInit {
 
     const startIndex = (this.currentPage! - 1) * this.textsPerPage!;
     this.paginatedTexts = this.texts.slice(startIndex, startIndex + this.textsPerPage!);
-    this.cdr.detectChanges();
   }
 
 
