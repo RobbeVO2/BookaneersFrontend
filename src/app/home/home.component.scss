@@ -117,18 +117,18 @@
   background-color: #0056b3;
 }
 
-.add-text-container {
+.admin-buttons-container {
   display: flex;
   justify-content: flex-end;
-  position: absolute;
-  top: 10px;
+  flex-direction: row;
+  position: relative;
+  top: -100px;
   right: 10px;
+  gap: 20px;
+  margin-bottom: -90px;
 }
 
 .add-text-button {
-  position: absolute;
-  top: 15px;
-  right: 10px;
   width: 90px;
   background-color: goldenrod;
   color: white;
@@ -146,12 +146,15 @@
   }
 }
 
-.card-container.blur {
-  filter: blur(5px);
-  pointer-events: none; // Prevents clicks on blurred elements
+.admin-panel-button {
+  width: 100px;
 }
 
-/* Full-screen blur overlay */
+.card-container.blur {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
 .body-overlay {
   position: fixed;
   top: 0;
@@ -193,6 +196,7 @@
   justify-content: center;
   align-items: center;
   margin-top: 10px;
+  margin-bottom: 10px;
   gap: 10px;
 
   button {
