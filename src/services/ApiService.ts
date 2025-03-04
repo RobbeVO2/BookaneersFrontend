@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { processData } from './DataProcessorService';
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {processData} from './DataProcessorService';
 import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
 import {Game} from '../model/Game';

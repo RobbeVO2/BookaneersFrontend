@@ -1,11 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Exercise } from '../../model/Exercise';
-import { ScriptLoaderService } from '../../services/ScriptLoaderService';
-import { NgClass, NgForOf, NgIf } from '@angular/common';
-import { ApiService } from '../../services/ApiService';
-import { ActivatedRoute, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { WebsocketService } from '../../websockets/WebsocketService';
+import {Component, inject, OnInit} from '@angular/core';
+import {Exercise} from '../../model/Exercise';
+import {ScriptLoaderService} from '../../services/ScriptLoaderService';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {ApiService} from '../../services/ApiService';
+import {ActivatedRoute} from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {WebsocketService} from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
 
 @Component({

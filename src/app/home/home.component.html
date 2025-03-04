@@ -13,7 +13,7 @@
   </div>
 
   <div class="admin-buttons-container" *ngIf="account && account.role == UserRole.ADMIN">
-    <button class="btn btn-success admin-panel-button"><i class="bi bi-eye"></i> admin paneel</button>
+    <button class="btn btn-success admin-panel-button" [routerLink]="'/admin'"><i class="bi bi-eye"></i> admin paneel</button>
     <button class="add-text-button" [routerLink]="'/text/add'"><i class="bi bi-plus-circle-fill"></i> Voeg tekst toe</button>
   </div>
 

@@ -1,7 +1,7 @@
-import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {Router, RouterModule} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
-import {NgIf, NgFor} from '@angular/common';
+import {NgFor, NgIf} from '@angular/common';
 import {Text} from '../../model/Text';
 import {TextSelectCardComponent} from '../text-select-card/text-select-card.component';
 import {FormsModule} from '@angular/forms';

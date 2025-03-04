@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {ApiService} from '../../../services/ApiService';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
-import {Text, TextData} from '../../../model/Text';
 import {NgIf} from '@angular/common';
 
 @Component({

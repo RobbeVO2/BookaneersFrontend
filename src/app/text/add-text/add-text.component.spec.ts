@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { AddTextComponent } from './add-text.component';
+import {AddTextComponent} from './add-text.component';
 
 describe('AddTextComponent', () => {
   let component: AddTextComponent;

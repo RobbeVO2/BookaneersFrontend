@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ApiService } from '../../services/ApiService';
+import {Component, inject, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+import {ApiService} from '../../services/ApiService';
 import {CommonModule} from '@angular/common';
 import {Game, GameType} from '../../model/Game';
 import {WebsocketService} from '../../websockets/WebsocketService';

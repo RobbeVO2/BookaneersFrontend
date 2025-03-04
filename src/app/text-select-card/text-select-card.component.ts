@@ -1,8 +1,7 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Text } from '../../model/Text';
-import { RouterLink } from '@angular/router';
-import { NgIf } from '@angular/common';
-import { ApiService } from '../../services/ApiService';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Text} from '../../model/Text';
+import {RouterLink} from '@angular/router';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-text-select-card',

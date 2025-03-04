@@ -1,6 +1,5 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable} from 'rxjs';
-import {Account} from '../model/Account';
 import {ApiService} from './ApiService';
 
 @Injectable({
@@ -16,7 +15,7 @@ export class ThemeService {
   init() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
-      this.themeSubject.next(savedTheme);
+      this.themeSubject.next(savedTheme.replace(/^"|"$/g, '')); // Remove any accidental extra quotes
     }
 
     this.apiService.checkSession().subscribe(sessionID => {
@@ -30,7 +29,7 @@ export class ThemeService {
   }
 
   setTheme(theme: string) {
-    localStorage.setItem('theme', JSON.stringify(theme));
+    localStorage.setItem('theme', theme);
     this.themeSubject.next(theme);
   }
 }
