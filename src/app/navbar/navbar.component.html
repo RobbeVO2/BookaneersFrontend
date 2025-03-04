@@ -16,7 +16,7 @@
 
 <ng-template #welcome>
   <div class="auth-container">
-    <button class="auth-button logout" (click)="logout()">Logout</button>
+    <button class="auth-button logout" (click)="logout()">Log uit</button>
   </div>
   <div *ngIf="account && account.role == UserRole.ADMIN" class="auth-container">
     <button class="auth-button" [routerLink]="'/register'">Registreer</button>
