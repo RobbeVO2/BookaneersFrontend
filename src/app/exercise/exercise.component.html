@@ -22,8 +22,8 @@
   </label>
   <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
 
-  <img *ngIf="testFlowerImg && testFlowerImg !== '/flower/flower_EMTPY.png'"
-       [src]="testFlowerImg"
+  <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
+       [src]="flowerImg"
        alt=""
        class="flower-img"/>
   <img src="/flower/soil.png" alt="soil" class="soil"/>

@@ -21,7 +21,7 @@ export class ExerciseComponent implements OnInit {
   isLoading = true;
   error: string | null = null;
   exercise: Exercise | null = null;
-  testFlowerImg: string | null = null;
+  flowerImg: string | null = null;
   route: ActivatedRoute = inject(ActivatedRoute);
   id: string | null = null;
   word: string = '';
@@ -34,7 +34,7 @@ export class ExerciseComponent implements OnInit {
   remainingSteps: number = 11;
 
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router, private wsService: WebsocketService) {}
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {}
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
@@ -52,7 +52,7 @@ export class ExerciseComponent implements OnInit {
       }
 
       if (this.exercise != null && !this.isLoading && this.error == '') {
-        this.testFlowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png";
+        this.flowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png";
         this.word = '';
         this.exercise.letters.forEach(letter => {
           this.word += letter.character;
@@ -128,7 +128,7 @@ export class ExerciseComponent implements OnInit {
     this.apiService.updateFlowerStage(this.id!).subscribe({
       next: (updatedExercise) => {
         this.exercise = { ...updatedExercise };
-        this.testFlowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
+        this.flowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
 
         if (this.exercise.flowerStage === 'PETAL4') {
           this.showPopup = true;

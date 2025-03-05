@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Account, UserRole} from '../../model/Account';
 import {AccountService} from '../../services/account.service';
 import {Router, RouterLink} from '@angular/router';
@@ -15,9 +15,9 @@ import {NgIf} from '@angular/common';
     NgIf
   ],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
+  styleUrls: ['./register.component.scss', '../app.component.scss']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   name: string = "";
   password: string = "";
   role: UserRole | null = null;
@@ -28,6 +28,7 @@ export class RegisterComponent {
   constructor(private accountService: AccountService, private router: Router, private apiService: ApiService) {}
 
   ngOnInit() {
+    this.accountService.init();
     this.accountService.account$.subscribe((account) => {
       this.account = account;
     })

@@ -10,7 +10,9 @@ export class AccountService {
   private accountSubject = new BehaviorSubject<Account | null>(null);
   account$: Observable<Account | null> = this.accountSubject.asObservable();
 
-  constructor(private apiService: ApiService) {
+  constructor(private apiService: ApiService) {}
+
+  init() {
     const savedAccount = localStorage.getItem('account');
     if (savedAccount) {
       this.accountSubject.next(JSON.parse(savedAccount));
