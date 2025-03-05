@@ -113,4 +113,8 @@ export class ApiService {
   getExercisesByWord(word: string) {
     return processData(this.http.get<Exercise[]>(`${this.baseUrl}/api/exercises/search?word=${word}`));
   }
+
+  endExercise(id: string, isWordGuessed: boolean) {
+    return this.http.put(`${this.baseUrl}/api/exercises/end/${id}`, isWordGuessed);
+  }
 }

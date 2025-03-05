@@ -105,6 +105,7 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
+          this.endExercise();
           this.triggerConfetti(3000);
           this.showPopup = true;
         }
@@ -114,6 +115,10 @@ export class ExerciseComponent implements OnInit {
         this.error = "Er is een fout opgetreden bij het raden.";
       }
     });
+  }
+
+  endExercise() {
+    this.apiService.endExercise(String(this.id), this.isWordGuessed).subscribe({});
   }
 
   updateFlowerStage() {

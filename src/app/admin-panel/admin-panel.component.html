@@ -3,6 +3,10 @@
   <button (click)="searchExercises()" class="search-button">Zoek</button>
 
   <div *ngIf="exercises.length > 0" class="result">
-    Aantal oefeningen gevonden: {{ exercises.length }}
+    <div *ngFor="let exercise of exercises; let i = index" class="mb-3">
+      Oefening {{i + 1}}:<br>
+      Geraden: {{exercise.isWordGuessed}}<br>
+      Aantal foute gokken: {{exercise.wrongGuesses}}<br>
+    </div>
   </div>
 </div>
