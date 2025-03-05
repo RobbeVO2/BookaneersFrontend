@@ -188,12 +188,24 @@
   border-radius: 4px;
 }
 
-.avatar-image {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease-in-out;
+.avatars-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 avatars per row */
+  gap: 10px;
+  justify-content: center;
 }
+
+.avatar {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 
 

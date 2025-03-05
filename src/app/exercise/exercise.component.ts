@@ -8,7 +8,6 @@ import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
 import {Game} from '../../model/Game';
-import {teamRole} from '../../model/Team';
 
 @Component({
   selector: 'app-exercise',
@@ -34,6 +33,8 @@ export class ExerciseComponent implements OnInit {
   remainingSteps: number = 11;
   playerCount: number = 0 ;
   avatars: string[] = ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png', 'avatar5.png'];
+  currentTurn: number = 0;
+
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {}
 
@@ -139,6 +140,7 @@ export class ExerciseComponent implements OnInit {
           this.triggerConfetti(3000);
           this.showPopup = true;
         }
+        this.currentTurn = (this.currentTurn + 1) % this.playerCount;
       },
       error: (err) => {
         console.error("Error while guessing:", err);
@@ -201,5 +203,8 @@ export class ExerciseComponent implements OnInit {
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
+  }
+  getAvatarClass(index: number): string {
+    return index === this.currentTurn ? 'active-turn' : '';
   }
 }

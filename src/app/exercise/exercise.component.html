@@ -61,10 +61,12 @@
   </div>
 
   <div class="avatars-container" *ngIf="playerCount">
-    <div *ngFor="let avatar of avatars | slice:0:playerCount" class="avatar">
+    <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
+         class="avatar" [ngClass]="getAvatarClass(i)">
       <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
     </div>
   </div>
+
 
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">
