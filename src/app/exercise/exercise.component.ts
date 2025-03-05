@@ -1,12 +1,12 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Exercise } from '../../model/Exercise';
-import { ScriptLoaderService } from '../../services/ScriptLoaderService';
-import { NgClass, NgForOf, NgIf } from '@angular/common';
-import { ApiService } from '../../services/ApiService';
-import { ActivatedRoute, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { WebsocketService } from '../../websockets/WebsocketService';
-import { Team } from '../../model/Team';
+import {Component, inject, OnInit} from '@angular/core';
+import {Exercise} from '../../model/Exercise';
+import {ScriptLoaderService} from '../../services/ScriptLoaderService';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {ApiService} from '../../services/ApiService';
+import {ActivatedRoute, Router} from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {WebsocketService} from '../../websockets/WebsocketService';
+import {Team} from '../../model/Team';
 import confetti from 'canvas-confetti';
 import {Game} from '../../model/Game';
 
@@ -34,7 +34,8 @@ export class ExerciseComponent implements OnInit {
   remainingSteps: number = 11;
 
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {}
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {
+  }
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
@@ -127,7 +128,7 @@ export class ExerciseComponent implements OnInit {
   updateFlowerStage() {
     this.apiService.updateFlowerStage(this.id!).subscribe({
       next: (updatedExercise) => {
-        this.exercise = { ...updatedExercise };
+        this.exercise = {...updatedExercise};
         this.flowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
 
         if (this.exercise.flowerStage === 'PETAL4') {
@@ -159,7 +160,7 @@ export class ExerciseComponent implements OnInit {
         particleCount: 3,
         angle: 60,
         spread: 55,
-        origin: { x: 0 },
+        origin: {x: 0},
         colors: colors,
       });
 
@@ -167,7 +168,7 @@ export class ExerciseComponent implements OnInit {
         particleCount: 3,
         angle: 120,
         spread: 55,
-        origin: { x: 1 },
+        origin: {x: 1},
         colors: colors,
       });
 
@@ -181,47 +182,11 @@ export class ExerciseComponent implements OnInit {
     this.isDropdownOpen = !this.isDropdownOpen;
   }
 
-
-  private lastScoreUpdateTime: number = 0;
-  private isScoreUpdating: boolean = false;
-
   updateScore(wordGuessed: boolean) {
-    const now = Date.now();
-
-    console.log(`🟢 updateScore(${wordGuessed}) CALLED at`, new Date().toISOString());
-
-    if (!this.gameId) {
-      return;
-    }
-
-    if (this.isScoreUpdating || (now - this.lastScoreUpdateTime < 5000)) {
-      return;
-    }
-
-    this.isScoreUpdating = true;
-    this.lastScoreUpdateTime = now;
-
-    this.apiService.getGameById(this.gameId).subscribe({
-      next: (response) => {
-
-        this.apiService.updateGameScore(this.gameId, wordGuessed).subscribe({
-          next: () => {
-            console.log('✅✅ Score updated successfully at', new Date().toISOString());
-          },
-          error: (err) => {
-            console.error("❌ Failed to update score:", err);
-          },
-          complete: () => {
-            this.isScoreUpdating = false;
-          }
-        });
-      },
+    this.apiService.updateGameScore(this.gameId, wordGuessed).subscribe({
       error: (err) => {
-        console.error("❌ Failed to fetch game:", err);
-        this.isScoreUpdating = false;
-      },
+        console.error("❌ Failed to update score:", err);
+      }
     });
   }
-
-
 }

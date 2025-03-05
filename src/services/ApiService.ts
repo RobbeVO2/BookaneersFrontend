@@ -111,7 +111,7 @@ export class ApiService {
     });
   }
 
-  updateGameScore(gameId: string | null, wordGuessed: boolean): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/api/games/${gameId}/update-score`, wordGuessed);
+  updateGameScore(gameId: string | null, wordGuessed: boolean) {
+    return this.http.put(`${this.baseUrl}/api/games/${gameId}/update-score`, wordGuessed);
   }
 }
