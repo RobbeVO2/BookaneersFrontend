@@ -1,1 +1,8 @@
-<p>admin-panel works!</p>
+<div class="search-container">
+  <input type="text" [(ngModel)]="word" placeholder="Zoek oefeningen van woord" class="search-input">
+  <button (click)="searchExercises()" class="search-button">Zoek</button>
+
+  <div *ngIf="exercises.length > 0" class="result">
+    Aantal oefeningen gevonden: {{ exercises.length }}
+  </div>
+</div>

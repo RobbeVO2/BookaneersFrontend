@@ -109,4 +109,8 @@ export class ApiService {
       responseType: 'text'
     });
   }
+
+  getExercisesByWord(word: string) {
+    return processData(this.http.get<Exercise[]>(`${this.baseUrl}/api/exercises/search?word=${word}`));
+  }
 }
