@@ -1,9 +1,8 @@
-import {Component} from '@angular/core';
-import {Exercise, ExerciseStats} from '../../model/Exercise';
-import {ApiService} from '../../services/ApiService';
-import {FormsModule} from '@angular/forms';
-import {NgForOf, NgIf} from '@angular/common';
-import {Letter} from '../../model/Letter';
+import { Component } from '@angular/core';
+import {ExerciseStats} from '../../model/Exercise';
+import { ApiService } from '../../services/ApiService';
+import { FormsModule } from '@angular/forms';
+import {KeyValuePipe, NgForOf, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-admin-panel',
@@ -11,7 +10,8 @@ import {Letter} from '../../model/Letter';
   imports: [
     FormsModule,
     NgIf,
-    NgForOf
+    NgForOf,
+    KeyValuePipe
   ],
   templateUrl: './admin-panel.component.html',
   styleUrl: './admin-panel.component.scss'
@@ -21,6 +21,7 @@ export class AdminPanelComponent {
   isLoading: boolean = false;
   exercises: ExerciseStats[] = [];
   word: string = "";
+  wrongGuessesPercentage: { [key: number]: number } = {};
 
   constructor(private apiService: ApiService) {}
 
@@ -32,8 +33,32 @@ export class AdminPanelComponent {
 
         if (!this.isLoading && this.error === "") {
           this.exercises = Array.isArray(state.data) ? state.data : [];
+          this.calculateWrongGuessesPercentage();
         }
       });
     }
   }
+
+  calculateWrongGuessesPercentage() {
+    const wrongGuessesCount: { [wrongGuesses: number]: number } = {};
+
+    this.exercises.forEach(exercise => {
+      const wrongGuesses = exercise.wrongGuesses;
+      if (wrongGuessesCount[wrongGuesses]) {
+        wrongGuessesCount[wrongGuesses]++;
+      } else {
+        wrongGuessesCount[wrongGuesses] = 1;
+      }
+    });
+
+    const totalExercises = this.exercises.length;
+
+    for (const wrongGuesses in wrongGuessesCount) {
+      const count = wrongGuessesCount[wrongGuesses];
+      const percentage = (count / totalExercises) * 100;
+      this.wrongGuessesPercentage[wrongGuesses] = parseFloat(percentage.toFixed(2));
+    }
+  }
+
+  protected readonly Object = Object;
 }
