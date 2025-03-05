@@ -6,8 +6,9 @@
     <div *ngIf="Object.keys(wrongGuessesPercentage).length > 0">
       <h3>Percentage van beëindigde oefeningen met aantal foute gokken:</h3>
       <div *ngFor="let wrongGuess of (wrongGuessesPercentage | keyvalue)">
-        Aantal foute gokken: {{wrongGuess.key}} - {{wrongGuess.value}}%
+        Aantal foute gokken verhouding: {{wrongGuess.key}} - {{wrongGuess.value}}%
       </div>
+      <div>percentage woord gevonden: {{wordFoundPercentage}}%</div>
     </div>
   </div>
 </div>

@@ -22,6 +22,7 @@ export class AdminPanelComponent {
   exercises: ExerciseStats[] = [];
   word: string = "";
   wrongGuessesPercentage: { [key: number]: number } = {};
+  wordFoundPercentage: number = 0;
 
   constructor(private apiService: ApiService) {}
 
@@ -34,6 +35,7 @@ export class AdminPanelComponent {
         if (!this.isLoading && this.error === "") {
           this.exercises = Array.isArray(state.data) ? state.data : [];
           this.calculateWrongGuessesPercentage();
+          this.calculateWordFoundPercentage();
         }
       });
     }
@@ -58,6 +60,11 @@ export class AdminPanelComponent {
       const percentage = (count / totalExercises) * 100;
       this.wrongGuessesPercentage[wrongGuesses] = parseFloat(percentage.toFixed(2));
     }
+  }
+
+  calculateWordFoundPercentage() {
+    const successfulExercises = this.exercises.filter(exercise => exercise.isWordGuessed);
+    this.wordFoundPercentage = parseFloat(((successfulExercises.length/this.exercises.length) * 100).toFixed(2))
   }
 
   protected readonly Object = Object;
