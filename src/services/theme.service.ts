@@ -7,7 +7,7 @@ import {ApiService} from './ApiService';
   providedIn: 'root',
 })
 export class ThemeService {
-  private themeSubject = new BehaviorSubject<string>('neutral');
+  private themeSubject = new BehaviorSubject<string>('Neutraal');
   theme$: Observable<string> = this.themeSubject.asObservable();
 
   constructor(private apiService: ApiService) {

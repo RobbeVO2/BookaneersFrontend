@@ -30,7 +30,7 @@ export class SettingsComponent implements OnInit {
 }
 
 const themeLabels: Record<string, string> = {
-  boys: "jongens",
-  neutral: "neutraal",
-  girls: "meisjes"
+  boys: "Jongens",
+  neutral: "Neutraal",
+  girls: "Meisjes"
 };

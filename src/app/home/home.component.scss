@@ -209,3 +209,21 @@
     }
   }
 }
+.avatars-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  justify-content: center;
+}
+
+.avatar {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+}
