@@ -5,6 +5,6 @@ export interface Team {
 }
 
 enum teamRole {
-  BOOKANEERS,
-  TEACHER
+  LEESROVERS = "LEESROVERS",
+  LEERKRACHT = "LEERKRACHT"
 }
