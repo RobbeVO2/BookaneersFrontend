@@ -25,4 +25,12 @@ export class SettingsComponent implements OnInit {
     this.themeService.setTheme(theme);
     this.router.navigate(['/'])
   }
+
+  protected readonly themeLabels = themeLabels;
 }
+
+const themeLabels: Record<string, string> = {
+  boys: "jongens",
+  neutral: "neutraal",
+  girls: "meisjes"
+};
