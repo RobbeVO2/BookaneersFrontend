@@ -6,9 +6,7 @@ import {ApiService} from '../../services/ApiService';
 import {ActivatedRoute} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {WebsocketService} from '../../websockets/WebsocketService';
-import {Team} from '../../model/Team';
 import confetti from 'canvas-confetti';
-import {Game} from '../../model/Game';
 
 @Component({
   selector: 'app-exercise',

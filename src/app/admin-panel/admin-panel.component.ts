@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
-import { ExerciseStats } from '../../model/Exercise';
-import { ApiService } from '../../services/ApiService';
-import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
+import {Component} from '@angular/core';
+import {ExerciseStats} from '../../model/Exercise';
+import {ApiService} from '../../services/ApiService';
+import {FormsModule} from '@angular/forms';
+import {NgIf} from '@angular/common';
 import {ChartData} from 'chart.js/auto';
-import { BaseChartDirective } from 'ng2-charts';
+import {BaseChartDirective} from 'ng2-charts';
 
 @Component({
   selector: 'app-admin-panel',
