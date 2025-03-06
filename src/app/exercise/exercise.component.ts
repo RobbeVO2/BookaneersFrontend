@@ -83,23 +83,17 @@ export class ExerciseComponent implements OnInit {
 
   makeGuess() {
     if (!this.guessedLetter || this.guessedLetter.length !== 1 || this.isGuessProcessing) return;
-    console.log("makeGuess() TRIGGERED with letter:", this.guessedLetter, "at", new Date().toISOString());
-
 
     this.isGuessProcessing = true;
-    console.log("makeGuess() called with letter:", this.guessedLetter);
-
     this.apiService.guessLetter(this.id!, this.guessedLetter.toLowerCase()).subscribe({
       next: (updatedExercise) => {
         this.exercise = updatedExercise;
         this.guessedLetters.push(this.guessedLetter.toLowerCase());
 
         if (this.word.toLowerCase().includes(this.guessedLetter.toLowerCase())) {
-          console.log("Correct guess!");
           this.guessResult = 'correct';
           this.triggerConfetti(500);
         } else {
-          console.log("Incorrect guess, updating flower stage...");
           this.guessResult = 'incorrect';
           this.updateFlowerStage();
         }
@@ -108,7 +102,6 @@ export class ExerciseComponent implements OnInit {
         this.guessedLetter = '';
 
         if (this.exercise!.letters.every(letter => letter.found)) {
-          console.log("Word guessed correctly! Updating score...");
           this.isWordGuessed = true;
           this.triggerConfetti(3000);
           this.showPopup = true;
