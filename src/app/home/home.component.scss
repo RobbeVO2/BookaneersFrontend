@@ -188,6 +188,27 @@
   border-radius: 4px;
 }
 
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+
+  button {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+
+    &:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}
 .avatars-container {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* 2 avatars per row */
@@ -206,6 +227,3 @@
   object-fit: cover;
   border-radius: 50%;
 }
-
-
-

@@ -4,7 +4,7 @@ export interface Team {
   score: number;
 }
 
-export enum teamRole {
-  LEERKRACHT = "LEERKRACHT",
-  LEESROVERS = "LEESROVERS"
+enum teamRole {
+  LEESROVERS = "LEESROVERS",
+  LEERKRACHT = "LEERKRACHT"
 }
