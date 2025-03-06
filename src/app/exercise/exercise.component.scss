@@ -296,15 +296,23 @@
 }
 .avatars-container {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
   gap: 10px;
   position: absolute;
-  top: 70%;
+  top: 80%;
   left: 1%;
   transform: translateY(-50%);
   z-index: 5;
+  max-width: 30vw;
 }
+
+.avatar {
+  flex: 1 1 140px;
+  max-width: 140px;
+}
+
 
 .avatar-image {
   width: 140px;
