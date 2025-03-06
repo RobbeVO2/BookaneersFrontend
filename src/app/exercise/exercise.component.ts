@@ -32,7 +32,7 @@ export class ExerciseComponent implements OnInit {
   isDropdownOpen: boolean = false;
   showPopup: boolean = false;
   remainingSteps: number = 11;
-
+  guessResult: 'correct' | 'incorrect' | 'none' = 'none';
 
   constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {
   }
@@ -77,14 +77,9 @@ export class ExerciseComponent implements OnInit {
     }
   }
 
-  guessResult: 'correct' | 'incorrect' | 'none' = 'none';
-
-  private isGuessProcessing: boolean = false;
-
   makeGuess() {
-    if (!this.guessedLetter || this.guessedLetter.length !== 1 || this.isGuessProcessing) return;
+    if (!this.guessedLetter || this.guessedLetter.length !== 1) return;
 
-    this.isGuessProcessing = true;
     this.apiService.guessLetter(this.id!, this.guessedLetter.toLowerCase()).subscribe({
       next: (updatedExercise) => {
         this.exercise = updatedExercise;
@@ -110,9 +105,6 @@ export class ExerciseComponent implements OnInit {
       },
       error: (err) => {
         console.error("Error while guessing:", err);
-      },
-      complete: () => {
-        this.isGuessProcessing = false; // Reset flag when done
       }
     });
   }
