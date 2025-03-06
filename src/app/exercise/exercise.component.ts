@@ -1,12 +1,14 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Exercise } from '../../model/Exercise';
-import { ScriptLoaderService } from '../../services/ScriptLoaderService';
-import { NgClass, NgForOf, NgIf } from '@angular/common';
-import { ApiService } from '../../services/ApiService';
-import { ActivatedRoute, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { WebsocketService } from '../../websockets/WebsocketService';
+import {Component, inject, OnInit} from '@angular/core';
+import {Exercise} from '../../model/Exercise';
+import {ScriptLoaderService} from '../../services/ScriptLoaderService';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {ApiService} from '../../services/ApiService';
+import {ActivatedRoute, Router} from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {WebsocketService} from '../../websockets/WebsocketService';
+import {Team} from '../../model/Team';
 import confetti from 'canvas-confetti';
+import {Game} from '../../model/Game';
 
 @Component({
   selector: 'app-exercise',
@@ -30,9 +32,10 @@ export class ExerciseComponent implements OnInit {
   isDropdownOpen: boolean = false;
   showPopup: boolean = false;
   remainingSteps: number = 11;
+  guessResult: 'correct' | 'incorrect' | 'none' = 'none';
 
-
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {}
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {
+  }
 
   ngOnInit(): void {
     this.id = String(this.route.snapshot.params['id']);
@@ -74,25 +77,15 @@ export class ExerciseComponent implements OnInit {
     }
   }
 
-  guessResult: 'correct' | 'incorrect' | 'none' = 'none';
-
   makeGuess() {
     if (!this.guessedLetter || this.guessedLetter.length !== 1) return;
 
-    const normalizedGuessedLetter = this.guessedLetter.toLowerCase();
-
-    if (this.guessedLetters.includes(normalizedGuessedLetter)) {
-      alert("Je hebt deze letter al geraden!");
-      this.guessedLetter = '';
-      return;
-    }
-
-    this.apiService.guessLetter(this.id!, normalizedGuessedLetter).subscribe({
+    this.apiService.guessLetter(this.id!, this.guessedLetter.toLowerCase()).subscribe({
       next: (updatedExercise) => {
         this.exercise = updatedExercise;
-        this.guessedLetters.push(normalizedGuessedLetter);
+        this.guessedLetters.push(this.guessedLetter.toLowerCase());
 
-        if (this.word.toLowerCase().includes(normalizedGuessedLetter)) {
+        if (this.word.toLowerCase().includes(this.guessedLetter.toLowerCase())) {
           this.guessResult = 'correct';
           this.triggerConfetti(500);
         } else {
@@ -107,23 +100,25 @@ export class ExerciseComponent implements OnInit {
           this.isWordGuessed = true;
           this.triggerConfetti(3000);
           this.showPopup = true;
+          this.updateScore(true);
         }
       },
       error: (err) => {
         console.error("Error while guessing:", err);
-        this.error = "Er is een fout opgetreden bij het raden.";
       }
     });
   }
 
+
   updateFlowerStage() {
     this.apiService.updateFlowerStage(this.id!).subscribe({
       next: (updatedExercise) => {
-        this.exercise = { ...updatedExercise };
+        this.exercise = {...updatedExercise};
         this.flowerImg = `/flower/flower_${this.exercise.flowerStage.toString()}.png`;
 
         if (this.exercise.flowerStage === 'PETAL4') {
           this.showPopup = true;
+          this.updateScore(false);
         }
 
         if (this.remainingSteps > 0) {
@@ -150,7 +145,7 @@ export class ExerciseComponent implements OnInit {
         particleCount: 3,
         angle: 60,
         spread: 55,
-        origin: { x: 0 },
+        origin: {x: 0},
         colors: colors,
       });
 
@@ -158,7 +153,7 @@ export class ExerciseComponent implements OnInit {
         particleCount: 3,
         angle: 120,
         spread: 55,
-        origin: { x: 1 },
+        origin: {x: 1},
         colors: colors,
       });
 
@@ -170,5 +165,13 @@ export class ExerciseComponent implements OnInit {
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+  updateScore(wordGuessed: boolean) {
+    this.apiService.updateGameScore(this.gameId, wordGuessed).subscribe({
+      error: (err) => {
+        console.error("❌ Failed to update score:", err);
+      }
+    });
   }
 }
