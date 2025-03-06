@@ -211,7 +211,7 @@
 }
 .avatars-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 avatars per row */
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   justify-content: center;
 }

@@ -111,6 +111,12 @@ export class ExerciseComponent implements OnInit {
   makeGuess() {
     if (!this.guessedLetter || this.guessedLetter.length !== 1) return;
 
+    if (this.exercise?.guessedLetters.includes(this.guessedLetter)) {
+      alert("je hebt deze letter al geraden!");
+      this.guessedLetter = '';
+      return;
+    }
+
     this.apiService.guessLetter(this.id!, this.guessedLetter.toLowerCase()).subscribe({
       next: (updatedExercise) => {
         this.exercise = updatedExercise;
