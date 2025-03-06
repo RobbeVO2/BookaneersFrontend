@@ -67,7 +67,6 @@ export class ExerciseComponent implements OnInit {
       const result = this.apiService.getGameById(this.gameId);
 
       result.subscribe((state) => {
-        console.log("API Response:", state);
 
         if (!state || !state.data) {
           console.error("Game data is undefined");
@@ -85,7 +84,6 @@ export class ExerciseComponent implements OnInit {
 
         if (leesroversTeam) {
           this.playerCount = leesroversTeam.playerCount;
-          console.log("Player count for LEESROVERS:", this.playerCount);
         } else {
           console.warn("No LEESROVERS team found", game.teams);
         }
