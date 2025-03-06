@@ -6,6 +6,7 @@ import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
 import {Text, TextData} from '../model/Text';
 import {Account, UserRole} from '../model/Account';
+import {Team} from '../model/Team';
 
 @Injectable({
   providedIn: 'root',
@@ -116,5 +117,9 @@ export class ApiService {
 
   endExercise(id: string, isWordGuessed: boolean) {
     return this.http.put(`${this.baseUrl}/api/exercises/end/${id}`, isWordGuessed);
+  }
+
+  updateGameScore(gameId: string | null, wordGuessed: boolean) {
+    return this.http.put(`${this.baseUrl}/api/games/${gameId}/update-score`, wordGuessed);
   }
 }
