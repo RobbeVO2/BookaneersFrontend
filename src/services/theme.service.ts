@@ -16,7 +16,7 @@ export class ThemeService {
   init() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
-      this.themeSubject.next(savedTheme);
+      this.themeSubject.next(savedTheme.replace(/^"|"$/g, ''));
     }
 
     this.apiService.checkSession().subscribe(sessionID => {
