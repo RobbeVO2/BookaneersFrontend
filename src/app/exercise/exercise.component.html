@@ -57,7 +57,16 @@
       {{ guessedLetters.join(' ').toUpperCase() }}
     </p>
     <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
-    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </div>
+    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </p>
+  </div>
+
+  <div class="avatars-container" *ngIf="playerCount">
+    <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
+         class="avatar" [ngClass]="getAvatarClass(i)">
+      <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
+    </div>
+  </div>
+
 
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">

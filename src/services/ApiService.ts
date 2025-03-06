@@ -56,8 +56,8 @@ export class ApiService {
     return processData(this.http.get<Text[]>(`${this.baseUrl}/api/texts`));
   }
 
-  createGame(textId: string, gameType: string): Observable<{ id: string }> {
-    const requestBody = { textId, gameType };
+  createGame(textId: string, gameType: string, playerCount: number | null): Observable<{ id: string }> {
+    const requestBody = { textId, gameType, playerCount };
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/games`, requestBody);
   }
 
