@@ -7,6 +7,8 @@ import {ActivatedRoute} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {WebsocketService} from '../../websockets/WebsocketService';
 import confetti from 'canvas-confetti';
+import {Team} from '../../model/Team';
+import {Game} from '../../model/Game';
 
 @Component({
   selector: 'app-exercise',
@@ -78,7 +80,7 @@ export class ExerciseComponent implements OnInit {
           return;
         }
 
-        const leesroversTeam = game.teams.find(team => team.role === "LEESROVERS");
+        const leesroversTeam = game.teams.find((team : Team) => team.role === "LEESROVERS");
 
         if (leesroversTeam) {
           this.playerCount = leesroversTeam.playerCount;
