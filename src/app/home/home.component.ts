@@ -30,6 +30,13 @@ export class HomeComponent implements OnInit {
   totalPages: number | null = null;
   textsPerPage: number | null = null;
   paginatedTexts: Text[] = [];
+  playerCount: number | null = null;
+  avatars: string[] = [];
+  isMultiplayer: boolean = false;
+
+
+
+
 
 
   constructor(private apiService: ApiService, private accountService: AccountService) {}
@@ -52,6 +59,14 @@ export class HomeComponent implements OnInit {
     this.accountService.account$.subscribe((account) => {
       this.account = account;
     });
+    this.avatars = [
+      '/avatars/avatar1.png',
+      '/avatars/avatar2.png',
+      '/avatars/avatar3.png',
+      '/avatars/avatar4.png',
+      '/avatars/avatar5.png'
+    ];
+
 
     window.addEventListener('resize', () => this.updatePaginatedTexts());
   }
@@ -83,28 +98,52 @@ export class HomeComponent implements OnInit {
   openMenu(textId: string) {
     this.selectedTextId = textId;
     this.isMenuOpen = true;
+    this.isMultiplayer = false;
   }
 
   closeMenu() {
     this.isMenuOpen = false;
     this.selectedTextId = null;
+    this.isMultiplayer = false;
+    this.playerCount = null;
+    this.avatars = [];
+
   }
 
   createGame(gameType: string) {
-    if (gameType && this.selectedTextId) {
+    if (gameType === 'MULTIPLAYER') {
+      this.isMultiplayer = true;
+    } else {
+      this.startGame(gameType);
+    }
+  }
+
+  startGame(gameType: string) {
+    if (this.selectedTextId) {
       this.isLoading = true;
-      this.apiService.createGame(this.selectedTextId, gameType).subscribe({
+      this.apiService.createGame(this.selectedTextId, gameType, this.playerCount).subscribe({
         next: (response) => {
-          this.router.navigate([`/game/${response}`])
-            .catch((err : Error) => alert('Navigation Error:' + err.message));
+          this.router.navigate([`/game/${response}`]).catch((err: Error) => alert('Navigation Error: ' + err.message));
         },
-        error: (err : Error) => {
-          this.isLoading = false
-          alert('Navigation Error:' + err.message)
+        error: (err: Error) => {
+          this.isLoading = false;
+          alert('Error: ' + err.message);
         },
       });
     }
   }
+  selectPlayers(count: number) {
+    this.playerCount = count;
+    this.avatars = this.generateAvatars(count);
+  }
+  generateAvatars(count: number): string[] {
+    const availableAvatars = ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png', 'avatar5.png'];
+
+    const result = availableAvatars.slice(0, count);
+
+    return result;
+  }
+
 
   joinGame(code: string) {
     if (code) {
@@ -168,3 +207,4 @@ export class HomeComponent implements OnInit {
 
   protected readonly UserRole = UserRole;
 }
+

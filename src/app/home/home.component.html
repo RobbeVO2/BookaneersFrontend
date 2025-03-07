@@ -44,9 +44,30 @@
 
   <div *ngIf="isMenuOpen" class="menu-overlay">
     <div class="menu-content">
-      <h2>Kies een optie</h2>
-      <button class="menu-button" (click)="createGame('SINGLE_PLAYER')">Alleen</button>
-      <button class="menu-button" (click)="createGame('MULTIPLAYER')">Samen</button>
+      <h2 *ngIf="!isMultiplayer">Kies een optie</h2>
+      <button *ngIf="!isMultiplayer" class="menu-button" (click)="createGame('SINGLE_PLAYER')">Alleen</button>
+      <button *ngIf="!isMultiplayer" class="menu-button" (click)="createGame('MULTIPLAYER')">Samen</button>
+
+      <div *ngIf="isMultiplayer">
+        <h3>Hoeveel leesrovers?</h3>
+        <button class="menu-button" (click)="selectPlayers(1)">1 Leesrover</button>
+        <button class="menu-button" (click)="selectPlayers(2)">2 Leesrovers</button>
+        <button class="menu-button" (click)="selectPlayers(3)">3 Leesrovers</button>
+        <button class="menu-button" (click)="selectPlayers(4)">4 Leesrovers</button>
+        <button class="menu-button" (click)="selectPlayers(5)">5 Leesrovers</button>
+      </div>
+
+
+      <div *ngIf="playerCount">
+        <h3>Dit zijn jullie avatars, kies er één!</h3>
+        <div class="avatars-container">
+          <div *ngFor="let avatar of avatars" class="avatar">
+            <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
+          </div>
+        </div>
+        <button class="menu-button" (click)="startGame('MULTIPLAYER')">Speel!</button>
+      </div>
+
       <button class="close-button" (click)="closeMenu()">X</button>
     </div>
   </div>

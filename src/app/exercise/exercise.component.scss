@@ -294,4 +294,37 @@
 .popup button:hover {
   background: #0056b3;
 }
+.avatars-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: 80%;
+  left: 1%;
+  transform: translateY(-50%);
+  z-index: 5;
+  max-width: 40vw;
+}
+
+.avatar {
+  flex: 1 1 140px;
+  max-width: 140px;
+}
+
+
+.avatar-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+.active-turn {
+  box-shadow: 0 0 20px 10px rgba(0, 102, 204, 0.8);
+  transform: scale(1.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
 
