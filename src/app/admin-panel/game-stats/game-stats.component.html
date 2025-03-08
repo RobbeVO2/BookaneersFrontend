@@ -1,0 +1,19 @@
+<div class="search-container">
+  <input type="text" [(ngModel)]="code" placeholder="Zoek spel via code" class="search-input">
+  <button (click)="searchExercises()" class="search-button">Zoek</button>
+  <span>of bekijk statiestieken van oefeningen van <a [routerLink]="'/admin'">een woord</a></span>
+</div>
+
+<div *ngIf="gameStats.length > 0" class="result">
+  <div *ngIf="Object.keys(chartsData).length > 0">
+    <div *ngFor="let chart of chartsData" class="chart-container">
+      <h3>{{ chart?.word }}</h3>
+      <canvas
+        baseChart
+        [data]="chart?.data"
+        [type]="'doughnut'"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+  </div>
+</div>

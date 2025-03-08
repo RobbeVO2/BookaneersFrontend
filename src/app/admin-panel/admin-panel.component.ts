@@ -5,6 +5,7 @@ import {FormsModule} from '@angular/forms';
 import {NgIf} from '@angular/common';
 import {ChartData} from 'chart.js/auto';
 import {BaseChartDirective} from 'ng2-charts';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-admin-panel',
@@ -12,7 +13,8 @@ import {BaseChartDirective} from 'ng2-charts';
   imports: [
     FormsModule,
     NgIf,
-    BaseChartDirective
+    BaseChartDirective,
+    RouterLink
   ],
   templateUrl: './admin-panel.component.html',
   styleUrl: './admin-panel.component.scss'

@@ -1,12 +1,13 @@
 <div class="search-container">
   <input type="text" [(ngModel)]="word" placeholder="Zoek oefeningen van woord" class="search-input">
   <button (click)="searchExercises()" class="search-button">Zoek</button>
+  <span>of bekijk statiestieken van <a [routerLink]="'/admin/game'">een spel</a></span>
 </div>
 
 <div *ngIf="exercises.length > 0" class="result">
   <div *ngIf="Object.keys(wrongGuessesPercentage).length > 0">
     <h3>Percentage van beëindigde oefeningen met aantal foute gokken:</h3>
-    <div style="display: block;">
+    <div class="d-block">
       <canvas
         baseChart
         [data]="wrongGuessesChartData"
@@ -14,7 +15,7 @@
         [options]="{ responsive: true }">
       </canvas>
     </div>
-    <div style="display: block; margin-top: 20px;">
+    <div class="d-block mt-5">
       <canvas
         baseChart
         [data]="wordFoundChartData"
