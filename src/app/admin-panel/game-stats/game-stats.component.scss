@@ -48,9 +48,23 @@
   flex-direction: column;
   align-items: center;
   margin-bottom: 30px;
+  flex: 1 1 300px;
+  max-width: 400px;
+  text-align: center;
 }
 
 canvas {
   max-width: 400px;
   height: auto;
 }
+
+.player-container {
+  margin-bottom: 20px;
+}
+
+.chart-row {
+  display: flex;
+  flex-wrap: wrap; /* Wrap if too many charts */
+  gap: 20px; /* Space between charts */
+}
+

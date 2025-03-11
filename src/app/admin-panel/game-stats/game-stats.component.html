@@ -5,15 +5,19 @@
 </div>
 
 <div *ngIf="gameStats.length > 0" class="result">
-  <div *ngIf="Object.keys(chartsData).length > 0">
-    <div *ngFor="let chart of chartsData" class="chart-container">
-      <h3>{{ chart?.word }}</h3>
-      <canvas
-        baseChart
-        [data]="chart?.data"
-        [type]="'doughnut'"
-        [options]="chartOptions">
-      </canvas>
+  <div *ngFor="let player of chartsData" class="player-container">
+    <h2>Player {{ player.playerNr }}</h2>
+    <div class="chart-row">
+      <div *ngFor="let chart of player.charts" class="chart-container">
+        <h3>{{ chart.word }}</h3>
+        <canvas
+          baseChart
+          [data]="chart.data"
+          [type]="'doughnut'"
+          [options]="chartOptions">
+        </canvas>
+      </div>
     </div>
   </div>
 </div>
+

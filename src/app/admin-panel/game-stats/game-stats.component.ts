@@ -26,7 +26,7 @@ export class GameStatsComponent {
   error: string = "";
   gameStats: GamePlayerStats[] = [];
   isLoading = false;
-  chartsData: { word: string; data: ChartData<'doughnut'> }[] = [];
+  chartsData: { playerNr: number; charts: { word: string; data: ChartData<'doughnut'> }[] }[] = [];
 
   constructor(private apiService: ApiService) {}
 
@@ -50,29 +50,44 @@ export class GameStatsComponent {
 
   generateChartData(): void {
     if (this.gameStats.length > 0) {
-      this.chartsData = this.gameStats.flatMap(gamePlayerStats => {
+      const groupedCharts: { [key: number]: { word: string; data: ChartData<'doughnut'> }[] } = {};
+
+      this.gameStats.forEach((gamePlayerStats) => {
         if (Array.isArray(gamePlayerStats?.exercisePlayerStats) && gamePlayerStats.exercisePlayerStats.length > 0) {
-          return gamePlayerStats.exercisePlayerStats.map(exercise => ({
-            word: exercise.word,
-            data: {
-              labels: ['Correct Guesses', 'Incorrect Guesses'],
-              datasets: [
-                {
-                  data: [exercise.correctGuesses, exercise.turns - exercise.correctGuesses],
-                  backgroundColor: ['#36A2EB', '#FF6384'],
-                }
-              ]
-            }
-          }));
+          const playerNr = gamePlayerStats.playerNr;
+
+          if (!groupedCharts[playerNr]) {
+            groupedCharts[playerNr] = [];
+          }
+
+          gamePlayerStats.exercisePlayerStats.forEach((exercise) => {
+            groupedCharts[playerNr].push({
+              word: exercise.word,
+              data: {
+                labels: ['Correct Guesses', 'Incorrect Guesses'],
+                datasets: [
+                  {
+                    data: [exercise.correctGuesses, exercise.turns - exercise.correctGuesses],
+                    backgroundColor: ['#36A2EB', '#FF6384'],
+                  },
+                ],
+              },
+            });
+          });
         } else {
           console.warn('ExercisePlayerStats is missing or not an array:', gamePlayerStats);
-          return [];
         }
       });
-    }
 
-    console.log('Final chartsData:', this.chartsData);
+      this.chartsData = Object.entries(groupedCharts).map(([playerNr, charts]) => ({
+        playerNr: Number(playerNr),
+        charts,
+      }));
+
+      console.log('Grouped chartsData:', this.chartsData);
+    }
   }
+
 
 
 
