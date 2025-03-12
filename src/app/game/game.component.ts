@@ -1,9 +1,8 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
 import {CommonModule} from '@angular/common';
 import {Game, GameType} from '../../model/Game';
-import {WebsocketService} from '../../websockets/WebsocketService';
 import {ThemeService} from '../../services/theme.service';
 
 @Component({
@@ -23,7 +22,7 @@ export class GameComponent implements OnInit {
   error: string = '';
   theme: string = 'neutral';
 
-  constructor(private apiService: ApiService, private wsService: WebsocketService, private themeService: ThemeService) {}
+  constructor(private apiService: ApiService, private themeService: ThemeService, private router: Router) {}
 
   ngOnInit(): void {
     this.themeService.init();
@@ -68,6 +67,7 @@ export class GameComponent implements OnInit {
       if (difficultWords.length > 0) {
         this.selectedWord = difficultWords[Math.floor(Math.random() * difficultWords.length)];
         this.selectedWord = this.selectedWord.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "");
+        if (this.gameData?.type === GameType.SINGLE_PLAYER) this.createExercise();
       }
     }
   }
@@ -77,7 +77,7 @@ export class GameComponent implements OnInit {
     if (this.selectedWord && this.id) {
       this.isLoading = true;
       this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe((response: {id: string}) => {
-        this.wsService.emitNavigation(`/game/${this.id}`, `/game/${this.id}/exercise/${response.id}`)
+        this.router.navigate([`/game/${this.id}/exercise/${response.id}`])
       });
     }
   }

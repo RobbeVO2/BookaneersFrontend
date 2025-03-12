@@ -89,41 +89,6 @@
   z-index: 10;
 }
 
-
-.join-game-container {
-  position: absolute;
-  justify-content: center;
-  margin-bottom: 50px;
-  margin-top: -80px;
-  right: 40vw;
-}
-
-.join-game-input {
-  padding: 8px;
-  margin-right: 5px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  display: inline-block;
-  position: relative;
-  z-index: 10;
-}
-
-.join-game-button {
-  padding: 8px 12px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  display: inline-block;
-  position: relative;
-  z-index: 10;
-}
-
-.join-game-button:hover {
-  background-color: #0056b3;
-}
-
 .admin-buttons-container {
   display: flex;
   justify-content: flex-end;

@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Text} from '../../model/Text';
 import {RouterLink} from '@angular/router';
 import {NgIf} from '@angular/common';
+import {Account, UserRole} from '../../model/Account';
 
 @Component({
   selector: 'app-text-select-card',
@@ -12,7 +13,7 @@ import {NgIf} from '@angular/common';
 })
 export class TextSelectCardComponent {
   @Input() text!: Text;
-  @Input() isAdmin: boolean | null = null;
+  @Input() account: Account | null = null;
   @Output() deleteRequested = new EventEmitter<Text>(); // Notify parent
   deletingText = false;
 
@@ -22,4 +23,6 @@ export class TextSelectCardComponent {
       this.deleteRequested.emit(this.text);
     }
   }
+
+  protected readonly UserRole = UserRole;
 }
