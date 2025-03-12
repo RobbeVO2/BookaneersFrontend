@@ -6,5 +6,5 @@ export interface Team {
 
 enum teamRole {
   LEESROVERS = "LEESROVERS",
-  LEERKRACHT = "LEERKRACHT"
+  COMPUTER = "COMPUTER"
 }
