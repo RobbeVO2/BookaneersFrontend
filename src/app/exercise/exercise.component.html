@@ -11,26 +11,26 @@
   <div class="hints">
     <button class="dropdown-button" (click)="toggleDropdown()">Hints</button>
     <div class="dropdown-content" [ngClass]="{'show': isDropdownOpen}">
-      <button id="zin" class="hint-button">ZIN</button>
-      <button id="synoniemen" class="hint-button">SYNONIEM</button>
-      <button (click)="convertText(word)" class="hint-button">SPREEK</button>
+      <button id="zin" class="hint-button">Tip 1</button>
+      <button id="synoniemen" class="hint-button">Tip 2</button>
+      <button (click)="convertText(word)" class="hint-button">Tip 3</button>
     </div>
   </div>
   <label id="sentence" class="hint-label" style="display: none">
     <i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...'))"></i>
-    {{ exercise!.sentence }}
+    {{ exercise!.sentence.toUpperCase() }}
   </label>
-  <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms }}</label>
+  <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms.toUpperCase() }}</label>
 
   <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
        [src]="flowerImg"
        alt=""
        class="flower-img"/>
-  <img src="/flower/soil.png" alt="soil" class="soil"/>
+
 
   <div class="word-container">
     <div class="letter-container" *ngFor="let letter of exercise?.letters">
-      <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character }}</span>
+      <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character.toString().toUpperCase() }}</span>
       <ng-template #underscore>
         <span class="underscore">_</span>
       </ng-template>
@@ -56,8 +56,8 @@
     <p *ngIf="guessedLetters.length > 0">
       {{ guessedLetters.join(' ').toUpperCase() }}
     </p>
-    <p *ngIf="guessedLetters.length === 0">Raad een letter!</p>
-    <p>Nog {{ remainingSteps }} {{ remainingSteps === 1 ? 'poging' : 'pogingen' }}  </p>
+    <p *ngIf="guessedLetters.length === 0">RAAD EEN LETTER!</p>
+    <p>NOG {{ remainingSteps }} {{ remainingSteps === 1 ? 'KEER' : 'KEREN' }}  </p>
   </div>
 
   <div class="avatars-container" *ngIf="playerCount">
@@ -70,10 +70,10 @@
 
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">
-      <h2>{{ isWordGuessed ? 'Bravo!' : 'Helaas!' }}</h2>
-      <p>Het woord was:
-      <p class="popup-word"> <strong>{{ word }}</strong></p>
-      <button (click)="goBackToGame()">Terug naar de tekst</button>
+      <h2>{{ isWordGuessed ? 'BRAVO!' : 'HELAAS!' }}</h2>
+      <p>HET WOORD WAS:
+      <p class="popup-word"> <strong>{{ word.toUpperCase() }}</strong></p>
+      <button (click)="goBackToGame()">TERUG NAAR DE TEKST</button>
     </div>
   </div>
 </ng-template>

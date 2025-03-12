@@ -14,6 +14,7 @@
   cursor: pointer;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
   z-index: 10;
+  white-space: nowrap;
 
   &:hover {
     background-color: #f0f0f0;
@@ -48,7 +49,7 @@
 }
 
 .cloudy {
-  @include background-image("https://img.freepik.com/free-vector/sky-background-video-conferencing_23-2148625271.jpg?semt=ais_hybrid");
+  @include background-image("/flower/wmremove-transformed.jpeg");
 }
 
 .soil {
@@ -66,7 +67,7 @@
 .flower-img {
   position: fixed;
   height: 60%;
-  bottom: 15vh;
+  bottom: 17vh;
   left: 35%;
   background-position: center;
   background-repeat: no-repeat;
