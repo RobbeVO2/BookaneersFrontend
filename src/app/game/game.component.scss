@@ -28,8 +28,8 @@ h1 {
 .text-content {
   cursor: pointer;
   max-width: 90%;
-  min-height: 300px;
-  display: flex;
+  min-height: 200px;
+  display: block;
   justify-content: center;
   align-items: center;
   color: #000000;
@@ -39,8 +39,11 @@ h1 {
   background: rgba(255, 255, 255, 0.6);
   padding: 10px;
   border-radius: 10px;
-  margin-top: -200px;
+  margin-top: -250px;
   margin-left: 30px;
+  max-height: 500px;
+  overflow-y: auto;
+  word-wrap: break-word;
 }
 
 .title {
