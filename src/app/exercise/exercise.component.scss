@@ -6,7 +6,7 @@
   border-radius: 25px;
   margin-left: 20px;
   padding: 10px 20px;
-  font-size: 30px;
+  font-size: 20px;
   font-weight: bold;
   color: black;
   text-transform: uppercase;
@@ -14,6 +14,7 @@
   cursor: pointer;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
   z-index: 10;
+  white-space: nowrap;
 
   &:hover {
     background-color: #f0f0f0;
@@ -26,13 +27,14 @@
 
 .hint-label {
   position: fixed;
-  font-size: 48px;
+  font-size: 36px;
   font-weight: bold;
   text-align: center;
   display: block;
-  color: #3a86ff;
-  background-color: #fbe7c6;
-  padding: 15px 25px;
+  color: black;
+  background-color: white;
+  border: 3px solid black;
+  padding: 15px 40px 15px 25px; /* Increased right padding */
   top: 85%;
   left: 50%;
   transform: translateX(-50%);
@@ -40,14 +42,30 @@
   width: fit-content;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
   z-index: 10;
-  max-width: 100%;
+  max-width: 40%;
   max-height: 100px;
   overflow-y: auto;
   word-wrap: break-word;
 }
 
+/* Custom scrollbar styling */
+.hint-label::-webkit-scrollbar {
+  width: 10px;
+}
+
+.hint-label::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+}
+
+.hint-label::-webkit-scrollbar-track {
+  background: transparent;
+  margin-right: 5px; /* Moves scrollbar slightly inward */
+}
+
+
 .cloudy {
-  @include background-image("https://img.freepik.com/free-vector/sky-background-video-conferencing_23-2148625271.jpg?semt=ais_hybrid");
+  @include background-image("/flower/wmremove-transformed.jpeg");
 }
 
 .soil {
@@ -64,9 +82,9 @@
 
 .flower-img {
   position: fixed;
-  height: 60%;
-  top: 220px;
-  left: 35vw;
+  height: 75%;
+  bottom: 8vh;
+  left: 32.5%;
   background-position: center;
   background-repeat: no-repeat;
   z-index: 2;
@@ -80,7 +98,7 @@
   top: 1%;
   left: 50%;
   transform: translateX(-50%);
-  gap: 60px;
+  gap: 40px;
   z-index: 3;
 
   background: white;
@@ -116,13 +134,12 @@
 }
 
 .letter {
-  font-size: 120px;
+  font-size: 90px;
   font-weight: bold;
-  transform: scaleX(1.5);
 }
 
 .underscore {
-  font-size: 100px;
+  font-size: 80px;
   font-weight: bold;
   transform: scaleX(2);
 }
@@ -165,12 +182,13 @@
   top: 220px;
   right: 20px;
   text-align: center;
-  font-size: 34px;
+  font-size: 54px;
   font-weight: bold;
-  background-color: #fbe7c6;
-  color: #3a86ff;
+  background-color: white;
+  color: black;
   padding: 10px;
   border-radius: 20px;
+  border: 3px solid black;
   width: fit-content;
   max-width: 400px;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
@@ -193,7 +211,6 @@
 .guess-input::placeholder {
   font-size: 1.2rem;
   color: rgba(0, 0, 0, 0.5);
-  font-style: italic;
 }
 
 @keyframes bounce {
