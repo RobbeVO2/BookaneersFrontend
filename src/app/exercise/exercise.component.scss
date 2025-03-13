@@ -82,9 +82,9 @@
 
 .flower-img {
   position: fixed;
-  height: 60%;
-  bottom: 17vh;
-  left: 35%;
+  height: 75%;
+  bottom: 8vh;
+  left: 32.5%;
   background-position: center;
   background-repeat: no-repeat;
   z-index: 2;
@@ -98,7 +98,7 @@
   top: 1%;
   left: 50%;
   transform: translateX(-50%);
-  gap: 60px;
+  gap: 40px;
   z-index: 3;
 
   background: white;
@@ -136,7 +136,6 @@
 .letter {
   font-size: 90px;
   font-weight: bold;
-  transform: scaleX(1.5);
 }
 
 .underscore {
@@ -212,7 +211,6 @@
 .guess-input::placeholder {
   font-size: 1.2rem;
   color: rgba(0, 0, 0, 0.5);
-  font-style: italic;
 }
 
 @keyframes bounce {
