@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { EditTextComponent } from './edit-text.component';
+import {EditTextComponent} from './edit-text.component';
 
 describe('EditTextComponent', () => {
   let component: EditTextComponent;

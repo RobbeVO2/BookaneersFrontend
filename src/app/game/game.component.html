@@ -1,5 +1,4 @@
 <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
-  <!-- Loading Indicator -->
   <div *ngIf="isLoading; else content" class="text-center">
     <div class="spinner-border text-primary" role="status">
       <span class="visually-hidden">Loading...</span>
@@ -16,16 +15,16 @@
     <div *ngIf="gameData?.text">
       <div class="{{theme}}"></div>
       <div class="d-flex">
-        <h1 *ngIf="gameData?.type === GameType.MULTIPLAYER" class="display-3 title">{{ gameData!.code }}</h1>
-        <h1 class="display-3 title">{{ gameData!.text!.title }}</h1>
+        <h1 *ngIf="gameData?.type === GameType.MULTIPLAYER" class="title">{{ gameData!.code }}</h1>
+        <h1 class="title">{{ gameData!.text!.title }}</h1>
       </div>
 
       <div class="random-word">
-        <i (click)="selectDifficultWord()" class="bi bi-dice-6" title="Select difficult word"></i>
+        <i (click)="selectDifficultWord()" class="bi bi-dice-6" title="willekeurig moeilijk woord"></i>
       </div>
 
       <div class="read-text">
-        <i (click)="convertText(gameData!.text!.content)" class="bi bi-volume-up-fill" title="read text"></i>
+        <i (click)="convertText(gameData!.text!.content)" class="bi bi-volume-up-fill" title="lees tekst"></i>
       </div>
 
       <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
@@ -39,19 +38,21 @@
         </div>
       </div>
 
-      <div class="selected-word">
+      <div class="selected-word" *ngIf="gameData && gameData.type === GameType.MULTIPLAYER">
         <p *ngIf="selectedWord" class="text-success text-center">
           <strong>Gekozen woord:</strong> {{ selectedWord }}
         </p>
-        <p *ngIf="!selectedWord" class="text-center">
-          Gelieve 1 woord te selecteren zonder spaties.
+        <p *ngIf="!selectedWord" class="text-center fw-bold">
+          Selecteer 1 woord
         </p>
       </div>
 
-      <button *ngIf="!isLoading" (click)="createExercise()" [disabled]="!selectedWord"
+      <button *ngIf="!isLoading && gameData && gameData.type === GameType.MULTIPLAYER" (click)="createExercise()" [disabled]="!selectedWord"
               class="btn btn-primary w-100 mt-4 create-exercise-btn">
         Maak oefening
       </button>
     </div>
+
+    <div *ngIf="gameData && gameData.type === GameType.SINGLE_PLAYER" class="spacer"></div>
   </ng-template>
 </div>

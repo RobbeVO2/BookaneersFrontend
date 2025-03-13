@@ -7,20 +7,20 @@
 </ng-template>
 
 <ng-template #dataTemplate>
-  <div class="join-game-container">
-    <input type="text" [(ngModel)]="joinGameCode" placeholder="speel mee: geef code" class="join-game-input" />
-    <button (click)="joinGame(joinGameCode)" class="join-game-button">Speel mee</button>
-  </div>
-
-  <div class="add-text-container" *ngIf="account && account.role == UserRole.ADMIN">
+  <div class="admin-buttons-container" *ngIf="account && account.role == UserRole.ADMIN">
+    <button class="btn btn-success admin-panel-button" [routerLink]="'/admin'"><i class="bi bi-eye"></i> admin paneel</button>
     <button class="add-text-button" [routerLink]="'/text/add'"><i class="bi bi-plus-circle-fill"></i> Voeg tekst toe</button>
   </div>
 
-  <div class="row card-container" [class.blur]="deletingText">
+  <div class="row card-container" [class.blur]="deletingText" *ngIf="account">
     <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of paginatedTexts">
-      <app-text-select-card [text]="text" [isAdmin]="account && account.role == UserRole.ADMIN"
-                            (deleteRequested)="openDeleteModal(text)">
-      </app-text-select-card>
+      <app-text-select-card [text]="text" [account]="account" (deleteRequested)="openDeleteModal(text)"/>
+    </div>
+  </div>
+
+  <div class="row card-container" [class.blur]="deletingText" *ngIf="!account">
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of paginatedTexts">
+      <app-text-select-card [text]="text" [account]="account" (deleteRequested)="openDeleteModal(text)"/>
     </div>
   </div>
 

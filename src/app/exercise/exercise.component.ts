@@ -5,9 +5,8 @@ import {NgClass, NgForOf, NgIf, SlicePipe} from '@angular/common';
 import {ApiService} from '../../services/ApiService';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
-import {WebsocketService} from '../../websockets/WebsocketService';
-import {Team} from '../../model/Team';
 import confetti from 'canvas-confetti';
+import {Team} from '../../model/Team';
 import {Game} from '../../model/Game';
 
 @Component({
@@ -37,7 +36,7 @@ export class ExerciseComponent implements OnInit {
   currentTurn: number = 0;
   guessResult: 'correct' | 'incorrect' | 'none' = 'none';
 
-  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private wsService: WebsocketService) {
+  constructor(private scriptLoader: ScriptLoaderService, private apiService: ApiService, private router: Router) {
   }
 
   ngOnInit(): void {
@@ -80,7 +79,7 @@ export class ExerciseComponent implements OnInit {
           return;
         }
 
-        const leesroversTeam = game.teams.find(team => team.role === "LEESROVERS");
+        const leesroversTeam = game.teams.find((team : Team) => team.role === "LEESRÔVERS");
 
         if (leesroversTeam) {
           this.playerCount = leesroversTeam.playerCount;
@@ -133,6 +132,7 @@ export class ExerciseComponent implements OnInit {
 
         if (this.exercise!.letters.every(letter => letter.found)) {
           this.isWordGuessed = true;
+          this.endExercise();
           this.triggerConfetti(3000);
           this.showPopup = true;
           this.updateScore(true);
@@ -145,6 +145,10 @@ export class ExerciseComponent implements OnInit {
     });
   }
 
+
+  endExercise() {
+    this.apiService.endExercise(String(this.id), this.isWordGuessed).subscribe({});
+  }
 
   updateFlowerStage() {
     this.apiService.updateFlowerStage(this.id!).subscribe({
@@ -169,7 +173,7 @@ export class ExerciseComponent implements OnInit {
   }
 
   goBackToGame() {
-    this.wsService.emitNavigation(`/game/${this.gameId}/exercise/${this.id}`, `/game/${this.gameId}`);
+    this.router.navigate([`/game/${this.gameId}`]);
   }
 
   triggerConfetti(duration: number) {

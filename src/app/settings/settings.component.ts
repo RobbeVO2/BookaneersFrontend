@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import { ThemeService } from '../../services/theme.service'
+import {ThemeService} from '../../services/theme.service'
 import {NgForOf} from '@angular/common';
 import {Router} from '@angular/router';
 
@@ -13,7 +13,7 @@ import {Router} from '@angular/router';
   styleUrl: './settings.component.scss'
 })
 export class SettingsComponent implements OnInit {
-  themes = ["boys", "neutral", "girls"];
+  themes = ['boys', 'neutral', 'girls'];
 
   constructor(private themeService: ThemeService, private router: Router) {}
 

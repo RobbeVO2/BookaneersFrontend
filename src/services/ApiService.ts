@@ -1,12 +1,12 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { processData } from './DataProcessorService';
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {processData} from './DataProcessorService';
 import {Exercise} from '../model/Exercise';
 import {Observable} from 'rxjs';
 import {Game} from '../model/Game';
 import {Text, TextData} from '../model/Text';
 import {Account, UserRole} from '../model/Account';
-import {Team} from '../model/Team';
+import {GamePlayerStats} from '../model/GamePlayerStats';
 
 @Injectable({
   providedIn: 'root',
@@ -61,10 +61,6 @@ export class ApiService {
     return this.http.post<{ id: string }>(`${this.baseUrl}/api/games`, requestBody);
   }
 
-  joinGame(code: string): Observable<{ id: string }> {
-    return this.http.put<{ id: string }>(`${this.baseUrl}/api/games/join/${code}`, null);
-  }
-
   updateFlowerStage(exerciseId: string): Observable<Exercise> {
     return this.http.put<Exercise>(`${this.baseUrl}/api/exercises/${exerciseId}/flowerStage`, null);
   }
@@ -111,7 +107,19 @@ export class ApiService {
     });
   }
 
+  getExercisesByWord(word: string) {
+    return processData(this.http.get<Exercise[]>(`${this.baseUrl}/api/exercises/search?word=${word}`));
+  }
+
+  endExercise(id: string, isWordGuessed: boolean) {
+    return this.http.put(`${this.baseUrl}/api/exercises/end/${id}`, isWordGuessed);
+  }
+
   updateGameScore(gameId: string | null, wordGuessed: boolean) {
     return this.http.put(`${this.baseUrl}/api/games/${gameId}/update-score`, wordGuessed);
+  }
+
+  getGameByCode(code: string) {
+    return processData(this.http.get<GamePlayerStats[]>(`${this.baseUrl}/api/games?code=${code}`));
   }
 }
