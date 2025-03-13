@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { TextSelectCardComponent } from './text-select-card.component';
+import {TextSelectCardComponent} from './text-select-card.component';
 
 describe('TextSelectCardComponent', () => {
   let component: TextSelectCardComponent;

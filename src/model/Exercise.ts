@@ -23,3 +23,9 @@ export enum Stage {
   PETAL3 = "PETAL3",
   PETAL4 = "PETAL4"
 }
+
+export interface ExerciseStats {
+  exercise: Exercise;
+  wrongGuesses: number;
+  isWordGuessed: boolean;
+}

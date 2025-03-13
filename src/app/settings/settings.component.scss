@@ -39,7 +39,7 @@
   }
 
   &.girls:before {
-    background: url('/background/pony.jpg') center/cover no-repeat;
+    background: url("/background/pony.png") no-repeat center/cover, deeppink;
   }
 }
 

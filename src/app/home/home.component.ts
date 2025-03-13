@@ -1,7 +1,7 @@
-import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {Router, RouterModule} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
-import {NgIf, NgFor} from '@angular/common';
+import {NgFor, NgIf} from '@angular/common';
 import {Text} from '../../model/Text';
 import {TextSelectCardComponent} from '../text-select-card/text-select-card.component';
 import {FormsModule} from '@angular/forms';
@@ -23,7 +23,6 @@ export class HomeComponent implements OnInit {
   isLoading: boolean = true;
   error: string = "";
   isMenuOpen: boolean = false;
-  joinGameCode: string = "";
   account: Account | null = null;
   deletingText: Text | null = null;
   currentPage: number | null = null;
@@ -142,24 +141,6 @@ export class HomeComponent implements OnInit {
     const result = availableAvatars.slice(0, count);
 
     return result;
-  }
-
-
-  joinGame(code: string) {
-    if (code) {
-      this.apiService.joinGame(code).subscribe({
-        next: (response) => {
-          this.router.navigate([`/game/${response}`])
-            .catch((err : Error) => alert('Navigation Error:' + err.message));
-        },
-        error: (err : Error) => {
-          this.isLoading = false
-          alert('Navigation Error:' + err.message)
-        },
-      })
-    } else {
-      alert('geef een geldige code aub');
-    }
   }
 
   nextPage() {

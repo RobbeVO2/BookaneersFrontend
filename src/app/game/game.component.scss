@@ -28,19 +28,22 @@ h1 {
 .text-content {
   cursor: pointer;
   max-width: 90%;
-  min-height: 300px;
-  display: flex;
+  min-height: 200px;
+  display: block;
   justify-content: center;
   align-items: center;
   color: #000000;
   font-weight: bolder;
   font-family: 'Nunito', sans-serif;
-  font-size: 22px;
+  font-size: 30px;
   background: rgba(255, 255, 255, 0.6);
   padding: 10px;
   border-radius: 10px;
-  margin-top: -200px;
+  margin-top: -250px;
   margin-left: 30px;
+  max-height: 500px;
+  overflow-y: auto;
+  word-wrap: break-word;
 }
 
 .title {
@@ -48,6 +51,7 @@ h1 {
   padding: 5px 15px;
   border-radius: 10px;
   display: inline-block;
+  font-size: 3rem;
 }
 
 .random-word {
@@ -61,6 +65,15 @@ h1 {
   top: 170px;
   left: 20px;
   font-size: 64px;
+  transition: transform 0.3s ease-in-out;
+
+  &:hover {
+    transform: scale(1.3);
+  }
+}
+
+.bi-volume-up-fill {
+  color: #3a86ff;
 }
 
 .selected-word {
@@ -76,9 +89,9 @@ h1 {
   top: 20px;
   left: 20px;
   transition: 0.3s;
+  color: #3a86ff;
 
   &:hover {
-    color: #f39c12;
     transform: scale(1.3);
   }
 }
@@ -140,7 +153,14 @@ p {
 }
 
 .girls {
-  @include background-image("/background/pony.jpg");
+  background: url("/background/pony.png") no-repeat center/cover, deeppink;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  z-index: -1;
 }
 
 .create-exercise-btn {
@@ -165,4 +185,8 @@ p {
 .team-score {
   font-size: 1.2rem;
   margin-top: 5px;
+}
+
+.spacer {
+  margin-bottom: 600px;
 }
