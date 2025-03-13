@@ -27,14 +27,14 @@
 
 .hint-label {
   position: fixed;
-  font-size: 48px;
+  font-size: 36px;
   font-weight: bold;
   text-align: center;
   display: block;
   color: black;
   background-color: white;
   border: 3px solid black;
-  padding: 15px 25px;
+  padding: 15px 40px 15px 25px; /* Increased right padding */
   top: 85%;
   left: 50%;
   transform: translateX(-50%);
@@ -42,11 +42,27 @@
   width: fit-content;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
   z-index: 10;
-  max-width: 100%;
+  max-width: 40%;
   max-height: 100px;
   overflow-y: auto;
   word-wrap: break-word;
 }
+
+/* Custom scrollbar styling */
+.hint-label::-webkit-scrollbar {
+  width: 10px;
+}
+
+.hint-label::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+}
+
+.hint-label::-webkit-scrollbar-track {
+  background: transparent;
+  margin-right: 5px; /* Moves scrollbar slightly inward */
+}
+
 
 .cloudy {
   @include background-image("/flower/wmremove-transformed.jpeg");
