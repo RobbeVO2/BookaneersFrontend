@@ -45,7 +45,7 @@
     <div class="menu-content">
       <h2 *ngIf="!isMultiplayer">Kies een optie</h2>
       <button *ngIf="!isMultiplayer" class="menu-button" (click)="createGame('SINGLE_PLAYER')">Alleen</button>
-      <button *ngIf="!isMultiplayer" class="menu-button" (click)="createGame('MULTIPLAYER')">Samen</button>
+      <button *ngIf="!isMultiplayer && account" class="menu-button" (click)="createGame('MULTIPLAYER')">Samen</button>
 
       <div *ngIf="isMultiplayer">
         <h3>Hoeveel leesrovers?</h3>
