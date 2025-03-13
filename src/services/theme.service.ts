@@ -1,13 +1,12 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable} from 'rxjs';
-import {Account} from '../model/Account';
 import {ApiService} from './ApiService';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ThemeService {
-  private themeSubject = new BehaviorSubject<string>('Neutraal');
+  private themeSubject = new BehaviorSubject<string>('neutral');
   theme$: Observable<string> = this.themeSubject.asObservable();
 
   constructor(private apiService: ApiService) {
@@ -30,7 +29,7 @@ export class ThemeService {
   }
 
   setTheme(theme: string) {
-    localStorage.setItem('theme', JSON.stringify(theme));
+    localStorage.setItem('theme', theme);
     this.themeSubject.next(theme);
   }
 }

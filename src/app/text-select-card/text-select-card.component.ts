@@ -1,8 +1,8 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Text } from '../../model/Text';
-import { RouterLink } from '@angular/router';
-import { NgIf } from '@angular/common';
-import { ApiService } from '../../services/ApiService';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Text} from '../../model/Text';
+import {RouterLink} from '@angular/router';
+import {NgIf} from '@angular/common';
+import {Account, UserRole} from '../../model/Account';
 
 @Component({
   selector: 'app-text-select-card',
@@ -13,7 +13,7 @@ import { ApiService } from '../../services/ApiService';
 })
 export class TextSelectCardComponent {
   @Input() text!: Text;
-  @Input() isAdmin: boolean | null = null;
+  @Input() account: Account | null = null;
   @Output() deleteRequested = new EventEmitter<Text>(); // Notify parent
   deletingText = false;
 
@@ -23,4 +23,6 @@ export class TextSelectCardComponent {
       this.deleteRequested.emit(this.text);
     }
   }
+
+  protected readonly UserRole = UserRole;
 }

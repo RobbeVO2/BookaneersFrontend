@@ -1,8 +1,13 @@
-<div class="select-text-card">
+<div class="select-text-card" *ngIf="!account">
   <h2>{{ text.title }}</h2>
   <p>{{ text.content }}</p>
+</div>
 
-  <div *ngIf="isAdmin" class="button-container">
+
+<div *ngIf="account" class="title-card">
+  <h2>{{ text.title }}</h2>
+
+  <div *ngIf="account && account.role === UserRole.ADMIN" class="button-container">
     <button [routerLink]="['/text', text.id]" class="btn btn-warning">
       <i class="bi bi-pencil-square"></i> Update Tekst
     </button>
