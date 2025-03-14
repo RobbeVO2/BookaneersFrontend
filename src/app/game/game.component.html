@@ -33,17 +33,17 @@
 
       <div class="team-info">
         <div *ngFor="let team of gameData?.teams">
-          <h3 class="team-role">{{ team.role.toString().toLowerCase() }}</h3>
+          <h3 class="team-role">{{ teamLabels[team.role] }}</h3>
           <p class="team-score">Punten: {{ team.score }}</p>
         </div>
       </div>
 
       <div class="selected-word" *ngIf="gameData && gameData.type === GameType.MULTIPLAYER">
-        <p *ngIf="selectedWord" class="text-success text-center">
-          <strong>Gekozen woord:</strong> {{ selectedWord }}
+        <p *ngIf="selectedWord" class="text-success text-center select-word">
+          gekozen woord: {{ selectedWord }}
         </p>
-        <p *ngIf="!selectedWord" class="text-center fw-bold">
-          Selecteer 1 woord
+        <p *ngIf="!selectedWord" class="text-center select-word">
+          selecteer 1 woord
         </p>
       </div>
 

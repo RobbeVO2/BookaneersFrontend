@@ -89,4 +89,10 @@ export class GameComponent implements OnInit {
   }
 
   protected readonly GameType = GameType;
+  protected readonly teamLabels = teamLabels;
 }
+
+const teamLabels: Record<string, string> = {
+  LEESRÔVERS: "lees^rovers",
+  COMPUTER: "computer",
+};
