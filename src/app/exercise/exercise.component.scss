@@ -34,7 +34,7 @@
   color: black;
   background-color: white;
   border: 3px solid black;
-  padding: 15px 25px;
+  padding: 15px 40px 15px 25px;
   top: 85%;
   left: 50%;
   transform: translateX(-50%);
@@ -42,11 +42,26 @@
   width: fit-content;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
   z-index: 10;
-  max-width: 100%;
+  max-width: 40%;
   max-height: 100px;
   overflow-y: auto;
   word-wrap: break-word;
 }
+
+.hint-label::-webkit-scrollbar {
+  width: 10px;
+}
+
+.hint-label::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+}
+
+.hint-label::-webkit-scrollbar-track {
+  background: transparent;
+  margin-right: 5px; /* Moves scrollbar slightly inward */
+}
+
 
 .cloudy {
   @include background-image("/flower/wmremove-transformed.jpeg");
@@ -66,9 +81,9 @@
 
 .flower-img {
   position: fixed;
-  height: 60%;
-  bottom: 17vh;
-  left: 35%;
+  height: 75%;
+  bottom: 8vh;
+  left: 32.5%;
   background-position: center;
   background-repeat: no-repeat;
   z-index: 2;
@@ -120,7 +135,6 @@
 .letter {
   font-size: 58px;
   font-weight: bold;
-  transform: scaleX(1.5);
 }
 
 .underscore {
@@ -214,7 +228,6 @@
 .guess-input::placeholder {
   font-size: 1.2rem;
   color: rgba(0, 0, 0, 0.5);
-  font-style: italic;
 }
 
 @keyframes bounce {
