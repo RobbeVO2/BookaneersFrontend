@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ApiService} from '../../../services/ApiService';
-import {RouterLink} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {NgForOf, NgIf} from '@angular/common';
 import {GamePlayerStats} from '../../../model/GamePlayerStats';
 import {ChartData, ChartOptions} from 'chart.js/auto';
@@ -21,17 +21,22 @@ import {BaseChartDirective} from 'ng2-charts';
   templateUrl: './game-stats.component.html',
   styleUrls: ['./game-stats.component.scss', "../../app.component.scss"]
 })
-export class GameStatsComponent {
-  code: string = "";
+export class GameStatsComponent implements OnInit {
+  id: string = "";
   error: string = "";
   gameStats: GamePlayerStats[] = [];
   isLoading = false;
   chartsData: { playerNr: number; charts: { word: string; data: ChartData<'doughnut'> }[] }[] = [];
 
-  constructor(private apiService: ApiService) {}
+  constructor(private apiService: ApiService, private activeRoute: ActivatedRoute) {}
+
+  ngOnInit() {
+    this.id = String(this.activeRoute.snapshot.params['id']);
+    this.searchExercises();
+  }
 
   searchExercises() {
-    this.apiService.getGameByCode(this.code).subscribe({
+    this.apiService.getGameStats(this.id).subscribe({
       next: (state) => {
         this.isLoading = state.isLoading;
         if (!state.isLoading && state.data) {
