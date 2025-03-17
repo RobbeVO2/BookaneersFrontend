@@ -27,14 +27,14 @@
 
 .hint-label {
   position: fixed;
-  font-size: 36px;
+  font-size: 38px;
   font-weight: bold;
   text-align: center;
   display: block;
   color: black;
   background-color: white;
   border: 3px solid black;
-  padding: 15px 40px 15px 25px; /* Increased right padding */
+  padding: 15px 40px 15px 25px;
   top: 85%;
   left: 50%;
   transform: translateX(-50%);
@@ -48,7 +48,6 @@
   word-wrap: break-word;
 }
 
-/* Custom scrollbar styling */
 .hint-label::-webkit-scrollbar {
   width: 10px;
 }
@@ -98,7 +97,7 @@
   top: 1%;
   left: 50%;
   transform: translateX(-50%);
-  gap: 40px;
+  gap: 35px;
   z-index: 3;
 
   background: white;
@@ -134,12 +133,12 @@
 }
 
 .letter {
-  font-size: 90px;
+  font-size: 58px;
   font-weight: bold;
 }
 
 .underscore {
-  font-size: 80px;
+  font-size: 58px;
   font-weight: bold;
   transform: scaleX(2);
 }
@@ -167,7 +166,7 @@
 }
 
 .guess-input {
-  font-size: 2rem;
+  font-size: 38px;
   text-align: center;
   width: 200px;
   height: 60px;
@@ -175,6 +174,24 @@
   border-radius: 25px;
   outline: none;
   text-transform: uppercase;
+
+  &::placeholder {
+    font-size: 38px;
+    color: gray;
+  }
+}
+
+.remainingSteps {
+  font-size: 38px;
+  font-weight: bold;
+  text-align: center;
+  width: 300px;
+  height: 60px;
+  border: 3px solid black;
+  border-radius: 25px;
+  outline: none;
+  text-transform: uppercase;
+  background-color: white;
 }
 
 .guessed-letters {
@@ -182,7 +199,7 @@
   top: 220px;
   right: 20px;
   text-align: center;
-  font-size: 54px;
+  font-size: 38px;
   font-weight: bold;
   background-color: white;
   color: black;
@@ -226,14 +243,12 @@
 }
 
 .dropdown-button {
-  position: fixed;
   background-color: white;
   border: 3px solid black;
   border-radius: 25px;
+  margin-left: 20px;
   padding: 10px 20px;
-  font-size: 30px;
-  top: 15%;
-  left: 2%;
+  font-size: 20px;
   font-weight: bold;
   color: black;
   text-transform: uppercase;
@@ -241,6 +256,7 @@
   cursor: pointer;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
   z-index: 10;
+  white-space: nowrap;
 
   &:hover {
     background-color: #f0f0f0;
