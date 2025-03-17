@@ -37,7 +37,11 @@
     </div>
   </div>
 
+
   <div class="guess-container">
+    <div class="remainingSteps">
+      <p>NOG {{ remainingSteps }} KEER</p>
+    </div>
     <input
       type="text"
       [(ngModel)]="guessedLetter"
@@ -57,7 +61,6 @@
       {{ guessedLetters.join(' ').toUpperCase() }}
     </p>
     <p *ngIf="guessedLetters.length === 0">RAAD EEN LETTER!</p>
-    <p>NOG {{ remainingSteps }} {{ remainingSteps === 1 ? 'KEER' : 'KEREN' }}  </p>
   </div>
 
   <div class="avatars-container" *ngIf="playerCount">

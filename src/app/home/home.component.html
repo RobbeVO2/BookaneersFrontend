@@ -12,14 +12,18 @@
     <button class="add-text-button" [routerLink]="'/text/add'"><i class="bi bi-plus-circle-fill"></i> Voeg tekst toe</button>
   </div>
 
+  <div class="search-container">
+    <input type="text" [(ngModel)]="searchQuery" (input)="filterTexts()" placeholder="Zoek op titel..." />
+  </div>
+
   <div class="row card-container" [class.blur]="deletingText" *ngIf="account">
-    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of paginatedTexts">
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of filteredTexts">
       <app-text-select-card [text]="text" [account]="account" (deleteRequested)="openDeleteModal(text)"/>
     </div>
   </div>
 
   <div class="row card-container" [class.blur]="deletingText" *ngIf="!account">
-    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of paginatedTexts">
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of filteredTexts">
       <app-text-select-card [text]="text" [account]="account" (deleteRequested)="openDeleteModal(text)"/>
     </div>
   </div>
