@@ -32,11 +32,8 @@ export class HomeComponent implements OnInit {
   playerCount: number | null = null;
   avatars: string[] = [];
   isMultiplayer: boolean = false;
-
-
-
-
-
+  searchQuery: string = "";
+  filteredTexts: Text[] = [];
 
   constructor(private apiService: ApiService, private accountService: AccountService) {}
 
@@ -47,6 +44,7 @@ export class HomeComponent implements OnInit {
     result.subscribe((state) => {
       this.error = state.error;
       this.texts = Array.isArray(state.data) ? state.data : [];
+      this.filteredTexts = [...this.texts];
       this.isLoading = state.isLoading;
 
       if (this.error === "" && !this.isLoading && this.texts.length > 0) {
@@ -183,6 +181,13 @@ export class HomeComponent implements OnInit {
       return 1;
     }
     return Math.ceil(this.texts.length / this.textsPerPage);
+  }
+
+  filterTexts() {
+    this.filteredTexts = this.texts.filter(text =>
+      text.title.toLowerCase().includes(this.searchQuery.toLowerCase())
+    );
+    this.updatePaginatedTexts();
   }
 
 
