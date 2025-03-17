@@ -1,13 +1,13 @@
-<div class="nav-bar">
+<div class="nav-bar" *ngIf="!isExercisePage">
   <div class="nav-button">
     <a [routerLink]="'/'">
       <i class="bi bi-house-door-fill nav-icon"></i>
     </a>
   </div>
   <div class="auth-container" *ngIf="!account; else welcome">
-    <button class="auth-button" [routerLink]="'/login'">Log in <i class="bi bi-person"></i></button>
+    <button class="auth-button nav-buttons" [routerLink]="'/login'">Log in <i class="bi bi-person"></i></button>
   </div>
-  <div class="nav-button">
+  <div class="nav-button nav-buttons">
     <a [routerLink]="'/settings'">
       <i class="bi bi-gear-fill nav-icon"></i>
     </a>
@@ -16,9 +16,10 @@
 
 <ng-template #welcome>
   <div class="auth-container">
-    <button class="auth-button logout" (click)="logout()">Log uit <i class="bi bi-person-x"></i></button>
+    <button class="auth-button logout nav-buttons" (click)="logout()">Log uit <i class="bi bi-person-x"></i></button>
   </div>
   <div *ngIf="account && account.role == UserRole.ADMIN" class="auth-container">
-    <button class="auth-button" [routerLink]="'/register'">Registreer <i class="bi bi-person-plus"></i></button>
+    <button class="auth-button nav-buttons" [routerLink]="'/register'">Registreer <i class="bi bi-person-plus"></i></button>
   </div>
 </ng-template>
+

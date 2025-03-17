@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {AccountService} from '../../services/account.service';
 import {Account, UserRole} from '../../model/Account';
@@ -16,6 +16,7 @@ import {NgIf} from '@angular/common';
 })
 export class NavbarComponent implements OnInit {
   account: Account | null = null;
+  @Input() isExercisePage: boolean = false;
 
   constructor(private accountService: AccountService) {}
 

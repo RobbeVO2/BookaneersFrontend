@@ -14,7 +14,7 @@ import {Account, UserRole} from '../../model/Account';
 export class TextSelectCardComponent {
   @Input() text!: Text;
   @Input() account: Account | null = null;
-  @Output() deleteRequested = new EventEmitter<Text>(); // Notify parent
+  @Output() deleteRequested = new EventEmitter<Text>();
   deletingText = false;
 
   toggleDeleteText() {

@@ -186,7 +186,7 @@
   font-weight: bold;
   text-align: center;
   width: 300px;
-  height: 60px;
+  min-height: 60px;
   border: 3px solid black;
   border-radius: 25px;
   outline: none;
@@ -208,6 +208,7 @@
   border: 3px solid black;
   width: fit-content;
   max-width: 400px;
+  min-height: 50px;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -360,4 +361,149 @@
   transform: scale(1.1);
   transition: transform 0.3s, box-shadow 0.3s;
 }
+
+@media (max-width: 1400px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 18px;
+    padding: 8px 16px;
+  }
+
+  .hint-label {
+    font-size: 32px;
+    padding: 12px 30px;
+  }
+
+  .guess-input,
+  .remainingSteps,
+  .guessed-letters {
+    font-size: 32px;
+    width: 180px;
+    height: 50px;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 50px;
+  }
+
+  .popup h2 {
+    font-size: 40px;
+  }
+
+  .popup-word {
+    font-size: 56px;
+  }
+
+  .popup button {
+    font-size: 24px;
+  }
+
+  .avatar {
+    flex: 1 1 120px;
+    max-width: 120px;
+  }
+
+  .avatar-image {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+
+  .hint-label {
+    font-size: 28px;
+    padding: 10px 25px;
+  }
+
+  .guess-input,
+  .remainingSteps,
+  .guessed-letters {
+    font-size: 28px;
+    width: 160px;
+    height: 45px;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 44px;
+  }
+
+  .popup h2 {
+    font-size: 36px;
+  }
+
+  .popup-word {
+    font-size: 50px;
+  }
+
+  .popup button {
+    font-size: 22px;
+  }
+
+  .avatar {
+    flex: 1 1 100px;
+    max-width: 100px;
+  }
+
+  .avatar-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 1060px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+  .hint-label {
+    font-size: 24px;
+    padding: 8px 20px;
+  }
+
+  .guess-input,
+  .remainingSteps,
+  .guessed-letters {
+    font-size: 24px;
+    width: 140px;
+    height: 40px;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 28px;
+  }
+
+  .popup h2 {
+    font-size: 32px;
+  }
+
+  .popup-word {
+    font-size: 44px;
+  }
+
+  .popup button {
+    font-size: 20px;
+  }
+
+  .avatar {
+    flex: 1 1 80px;
+    max-width: 80px;
+  }
+
+  .avatar-image {
+    width: 80px;
+    height: 80px;
+  }
+}
+
 
