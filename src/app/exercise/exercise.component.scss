@@ -65,14 +65,9 @@
 
 
 
-
-.cloudy {
-  @include background-image("/flower/wmremove-transformed.jpeg");
-}
-
 .soil {
   position: fixed;
-  bottom: 0px;
+  bottom: 0;
   left: 0;
   width: 100vw;
   height: 40vh;

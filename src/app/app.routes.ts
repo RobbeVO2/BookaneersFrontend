@@ -21,7 +21,7 @@ export const routes: Routes = [
   {path: "text/add", component: AddTextComponent},
   {path: "text/:id", component: EditTextComponent},
   {path: "admin", component: AdminPanelComponent},
-  {path: "admin/game", component: GameStatsComponent}
+  {path: "admin/game/:id", component: GameStatsComponent}
 ];
 
 @NgModule({
