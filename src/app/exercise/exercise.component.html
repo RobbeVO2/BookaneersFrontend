@@ -1,5 +1,11 @@
 <div class="exercise-page">
 
+  <div class="nav-button">
+    <a [routerLink]="'/'">
+      <i class="bi bi-house-door-fill nav-icon"></i>
+    </a>
+  </div>
+
 <div *ngIf="isLoading; else content">
   <p>Loading...</p>
 </div>
@@ -18,11 +24,18 @@
       <button (click)="convertText(word)" class="hint-button">Tip 3</button>
     </div>
   </div>
-  <label id="sentence" class="hint-label" style="display: none">
-    <i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...'))"></i>
+
+  <div id="sentence" class="hint-label" style="display: none">
+    <button class="close-hint" (click)="hideHint($event)">X</button>
+    <i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...')); $event.stopPropagation()"></i>
     {{ exercise!.sentence.toUpperCase() }}
-  </label>
-  <label id="synonyms" class="hint-label" style="display: none">{{ exercise!.synonyms.toUpperCase() }}</label>
+  </div>
+
+  <div id="synonyms" class="hint-label" style="display: none">
+    <button class="close-hint" (click)="hideHint($event)">X</button>
+    {{ exercise!.synonyms.toUpperCase() }}
+  </div>
+
 
   <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
        [src]="flowerImg"
