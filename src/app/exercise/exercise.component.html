@@ -64,19 +64,17 @@
       class="guess-input"
       (input)="validateInput()"
       (keyup.enter)="makeGuess()"
-      placeholder="Letter"
+      placeholder="Letter?"
       #letterInput
       [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
       [disabled]="isWordGuessed || exercise?.flowerStage === 'PETAL4'"
     />
   </div>
 
-  <div class="guessed-letters">
+  <div class="guessed-letters" *ngIf="guessedLetters.length > 0">
     <p *ngIf="guessedLetters.length > 0">
       {{ guessedLetters.join(' ').toUpperCase() }}
-    </p>
-    <p *ngIf="guessedLetters.length === 0">RAAD EEN LETTER!</p>
-  </div>
+    </p></div>
 
   <div class="avatars-container" *ngIf="playerCount">
     <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
@@ -88,11 +86,17 @@
 
   <div *ngIf="showPopup" class="popup-overlay">
     <div class="popup">
-      <h2>{{ isWordGuessed ? 'BRAVO!' : 'HELAAS!' }}</h2>
-      <p>HET WOORD WAS:
-      <p class="popup-word"> <strong>{{ word.toUpperCase() }}</strong></p>
+      <h2  class="popup-word" *ngIf="isWordGuessed">BRAVO!</h2>
+      <h2 *ngIf="!isWordGuessed">HELAAS!</h2>
+
+      <p *ngIf="!isWordGuessed">HET WOORD WAS:</p>
+      <p *ngIf="!isWordGuessed" class="popup-word">
+        <strong>{{ word.toUpperCase() }}</strong>
+      </p>
+
       <button (click)="goBackToGame()">TERUG NAAR DE TEKST</button>
     </div>
   </div>
+
 </ng-template>
 </div>
