@@ -1,17 +1,18 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {Router, RouterModule} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
-import {NgFor, NgIf} from '@angular/common';
+import {NgClass, NgFor, NgIf} from '@angular/common';
 import {Text} from '../../model/Text';
 import {TextSelectCardComponent} from '../text-select-card/text-select-card.component';
 import {FormsModule} from '@angular/forms';
 import {Account, UserRole} from '../../model/Account';
 import {AccountService} from '../../services/account.service';
+import {ThemeService} from '../../services/theme.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule, NgIf, NgFor, TextSelectCardComponent, FormsModule],
+  imports: [RouterModule, NgIf, NgFor, TextSelectCardComponent, FormsModule, NgClass],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss', "../app.component.scss"]
 })
@@ -34,11 +35,17 @@ export class HomeComponent implements OnInit {
   isMultiplayer: boolean = false;
   searchQuery: string = "";
   filteredTexts: Text[] = [];
+  theme: string = 'neutral';
 
-  constructor(private apiService: ApiService, private accountService: AccountService) {}
+  constructor(private apiService: ApiService, private accountService: AccountService, private themeService: ThemeService) {}
 
   ngOnInit() {
     this.accountService.init();
+    this.themeService.init();
+    this.themeService.theme$.subscribe(theme => {
+      this.theme = theme;
+    })
+
     const result = this.apiService.getTexts();
 
     result.subscribe((state) => {

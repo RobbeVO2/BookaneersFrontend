@@ -1,14 +1,16 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {ApiService} from '../../services/ApiService';
 import {CommonModule} from '@angular/common';
 import {Game, GameType} from '../../model/Game';
 import {ThemeService} from '../../services/theme.service';
+import {Account, UserRole} from '../../model/Account';
+import {AccountService} from '../../services/account.service';
 
 @Component({
   selector: 'app-game',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './game.component.html',
   styleUrls: ['./game.component.scss', '../app.component.scss']
 })
@@ -21,13 +23,19 @@ export class GameComponent implements OnInit {
   isLoading: boolean = true;
   error: string = '';
   theme: string = 'neutral';
+  account: Account | null = null;
 
-  constructor(private apiService: ApiService, private themeService: ThemeService, private router: Router) {}
+  constructor(private apiService: ApiService, private themeService: ThemeService, private router: Router, private accountService: AccountService) {}
 
   ngOnInit(): void {
     this.themeService.init();
     this.themeService.theme$.subscribe(theme => {
       this.theme = theme;
+    })
+
+    this.accountService.init();
+    this.accountService.account$.subscribe((account: Account | null) => {
+      this.account = account;
     })
 
     this.id = this.route.snapshot.paramMap.get('id');
@@ -90,6 +98,7 @@ export class GameComponent implements OnInit {
 
   protected readonly GameType = GameType;
   protected readonly teamLabels = teamLabels;
+  protected readonly UserRole = UserRole;
 }
 
 const teamLabels: Record<string, string> = {

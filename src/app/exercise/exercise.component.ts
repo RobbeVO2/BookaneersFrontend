@@ -131,6 +131,8 @@ export class ExerciseComponent implements OnInit {
         this.guessedLetter = '';
 
         if (this.exercise!.letters.every(letter => letter.found)) {
+          const audio = new Audio('/sounds/kids_cheering.mp3');
+          audio.play().catch(error => console.error("Playback failed", error));
           this.isWordGuessed = true;
           this.endExercise();
           this.triggerConfetti(3000);

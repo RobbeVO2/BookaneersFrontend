@@ -3,9 +3,8 @@ import {ExerciseStats} from '../../model/Exercise';
 import {ApiService} from '../../services/ApiService';
 import {FormsModule} from '@angular/forms';
 import {NgIf} from '@angular/common';
-import {ChartData} from 'chart.js/auto';
+import {ChartData, ChartOptions} from 'chart.js/auto';
 import {BaseChartDirective} from 'ng2-charts';
-import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-admin-panel',
@@ -14,10 +13,9 @@ import {RouterLink} from '@angular/router';
     FormsModule,
     NgIf,
     BaseChartDirective,
-    RouterLink
   ],
   templateUrl: './admin-panel.component.html',
-  styleUrl: './admin-panel.component.scss'
+  styleUrls: ['./admin-panel.component.scss', "../app.component.scss"]
 })
 export class AdminPanelComponent {
   error: string = "";
@@ -29,6 +27,7 @@ export class AdminPanelComponent {
 
   wrongGuessesChartData: ChartData<'bar'> = { labels: [], datasets: [] };
   wordFoundChartData: ChartData<'doughnut'> = { labels: [], datasets: [] };
+  wordFoundChartOptions: ChartOptions = {}
 
   constructor(private apiService: ApiService) {}
 
@@ -76,8 +75,8 @@ export class AdminPanelComponent {
         {
           label: 'Percentage',
           data: Object.values(this.wrongGuessesPercentage),
-          backgroundColor: 'rgba(54, 162, 235, 0.6)',
-          borderColor: 'rgba(54, 162, 235, 1)',
+          backgroundColor: 'rgba(54, 162, 235)',
+          borderColor: 'rgba(54, 162, 235)',
           borderWidth: 1
         }
       ]
@@ -89,11 +88,20 @@ export class AdminPanelComponent {
         {
           label: 'Percentage',
           data: [this.wordFoundPercentage, 100 - this.wordFoundPercentage],
-          backgroundColor: ['rgba(75, 192, 192, 0.6)', 'rgba(255, 99, 132, 0.6)'],
-          borderColor: ['rgba(75, 192, 192, 1)', 'rgba(255, 99, 132, 1)'],
+          backgroundColor: ['rgba(75, 192, 192)', 'rgba(255, 99, 132)'],
+          borderColor: ['rgba(75, 192, 192)', 'rgba(255, 99, 132)'],
           borderWidth: 1
         }
       ]
+    };
+
+    this.wordFoundChartOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      aspectRatio: 2,
+      layout: {
+        padding: 10
+      }
     };
   }
 

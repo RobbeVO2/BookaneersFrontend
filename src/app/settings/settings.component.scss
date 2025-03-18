@@ -29,16 +29,16 @@
     filter: blur(0);
   }
 
-  &.boys:before {
+  &.boys-choice:before {
     background: url('/background/football.png') center/cover no-repeat;
     transform: scaleY(1.33);
   }
 
-  &.neutral:before {
+  &.neutral-choice:before {
     background: url('/background/cat_background_text.jpg') center/cover no-repeat;
   }
 
-  &.girls:before {
+  &.girls-choice:before {
     background: url("/background/pony.png") no-repeat center/cover, deeppink;
   }
 }
