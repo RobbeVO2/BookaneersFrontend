@@ -1,5 +1,3 @@
-@import "../app.component.scss";
-
 .hint-button {
   background-color: white;
   border: 3px solid black;
@@ -62,14 +60,9 @@
   margin-right: 5px; /* Moves scrollbar slightly inward */
 }
 
-
-.cloudy {
-  @include background-image("/flower/wmremove-transformed.jpeg");
-}
-
 .soil {
   position: fixed;
-  bottom: 0px;
+  bottom: 0;
   left: 0;
   width: 100vw;
   height: 40vh;

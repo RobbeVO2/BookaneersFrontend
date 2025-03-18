@@ -1,6 +1,6 @@
 <div class="theme-container">
   <div *ngFor="let theme of themes"
-       class="theme-card {{theme}}"
+       class="theme-card {{theme + '-choice'}}"
        (click)="setTheme(theme)">
     <div class="theme-overlay">
       <span class="theme-text">{{ themeLabels[theme] }}</span>

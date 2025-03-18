@@ -1,27 +1,38 @@
-<div class="search-container">
-  <input type="text" [(ngModel)]="word" placeholder="Zoek oefeningen van woord" class="search-input">
-  <button (click)="searchExercises()" class="search-button">Zoek</button>
-  <span>of bekijk statiestieken van <a [routerLink]="'/admin/game'">een spel</a></span>
+<div *ngIf="isLoading; else content">
+  <p>Loading...</p>
 </div>
 
-<div *ngIf="exercises.length > 0" class="result">
-  <div *ngIf="Object.keys(wrongGuessesPercentage).length > 0">
-    <h3>Percentage van beëindigde oefeningen met aantal foute gokken:</h3>
-    <div class="d-block">
-      <canvas
-        baseChart
-        [data]="wrongGuessesChartData"
-        [type]="'bar'"
-        [options]="{ responsive: true }">
-      </canvas>
-    </div>
-    <div class="d-block mt-5">
-      <canvas
-        baseChart
-        [data]="wordFoundChartData"
-        [type]="'doughnut'"
-        [options]="{ responsive: true }">
-      </canvas>
+<ng-template #content>
+  <p *ngIf="error; else dataTemplate">Error: {{ error }}</p>
+</ng-template>
+
+<ng-template #dataTemplate>
+  <div class="cloudy"></div>
+
+  <div class="search-container">
+    <input type="text" [(ngModel)]="word" placeholder="Zoek oefeningen van woord" class="search-input">
+    <button (click)="searchExercises()" class="search-button">Zoek</button>
+  </div>
+
+  <div *ngIf="exercises.length > 0" class="result">
+    <div *ngIf="Object.keys(wrongGuessesPercentage).length > 0">
+      <h3>Percentage van beëindigde oefeningen met aantal foute gokken:</h3>
+      <div class="d-block">
+        <canvas
+          baseChart
+          [data]="wrongGuessesChartData"
+          [type]="'bar'"
+          [options]="{ responsive: true }">
+        </canvas>
+      </div>
+      <div class="d-block mt-5">
+        <canvas
+          baseChart
+          [data]="wordFoundChartData"
+          [type]="'doughnut'"
+          [options]="wordFoundChartOptions">
+        </canvas>
+      </div>
     </div>
   </div>
-</div>
+</ng-template>

@@ -119,7 +119,7 @@ export class ApiService {
     return this.http.put(`${this.baseUrl}/api/games/${gameId}/update-score`, wordGuessed);
   }
 
-  getGameByCode(code: string) {
-    return processData(this.http.get<GamePlayerStats[]>(`${this.baseUrl}/api/games?code=${code}`));
+  getGameStats(id: string) {
+    return processData(this.http.get<GamePlayerStats[]>(`${this.baseUrl}/api/games/stats/${id}`));
   }
 }
