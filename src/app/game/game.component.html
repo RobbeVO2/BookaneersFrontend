@@ -15,7 +15,6 @@
     <div *ngIf="gameData?.text">
       <div class="{{theme}}"></div>
       <div class="d-flex">
-        <h1 *ngIf="gameData?.type === GameType.MULTIPLAYER" class="title">{{ gameData!.code }}</h1>
         <h1 class="title">{{ gameData!.text!.title }}</h1>
       </div>
 
@@ -26,6 +25,8 @@
       <div class="read-text">
         <i (click)="convertText(gameData!.text!.content)" class="bi bi-volume-up-fill" title="lees tekst"></i>
       </div>
+
+      <button *ngIf="account && account.role === UserRole.ADMIN" class="stats-button" [routerLink]="'/admin/game/' + id">statistieken</button>
 
       <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
         {{ gameData!.text!.content }}
