@@ -34,8 +34,9 @@ export class HomeComponent implements OnInit {
   avatars: string[] = [];
   isMultiplayer: boolean = false;
   searchQuery: string = "";
-  filteredTexts: Text[] = [];
+  filteredTexts: Text[] | null = null;
   theme: string = 'neutral';
+  displayedTexts: Text[] = [];
 
   constructor(private apiService: ApiService, private accountService: AccountService, private themeService: ThemeService) {}
 
@@ -69,7 +70,6 @@ export class HomeComponent implements OnInit {
     result.subscribe((state) => {
       this.error = state.error;
       this.texts = Array.isArray(state.data) ? state.data : [];
-      this.filteredTexts = [...this.texts];
       this.isLoading = state.isLoading;
 
       if (this.error === "" && !this.isLoading && this.texts.length > 0) {
@@ -180,8 +180,19 @@ export class HomeComponent implements OnInit {
 
     this.totalPages = this.calculateTotalPages();
 
+    let foundTexts: Text[];
+
+    if (this.filteredTexts) {
+      foundTexts = [...this.filteredTexts];
+    } else {
+      foundTexts = [...this.texts];
+    }
+
     const startIndex = (this.currentPage! - 1) * this.textsPerPage!;
-    this.paginatedTexts = this.texts.slice(startIndex, startIndex + this.textsPerPage!);
+    this.paginatedTexts = foundTexts.slice(startIndex, startIndex + this.textsPerPage!);
+
+    if (!this.account) this.displayedTexts = [...this.paginatedTexts];
+    else this.displayedTexts = [...foundTexts];
   }
 
 
@@ -195,7 +206,7 @@ export class HomeComponent implements OnInit {
 
   filterTexts() {
     this.filteredTexts = this.texts.filter(text =>
-      text.title.toLowerCase().includes(this.searchQuery.toLowerCase())
+      text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
     );
     this.updatePaginatedTexts();
   }

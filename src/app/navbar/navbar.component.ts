@@ -28,6 +28,7 @@ export class NavbarComponent implements OnInit {
 
   public logout() {
     this.accountService.logout();
+    window.location.reload();
   }
 
   protected readonly UserRole = UserRole;

@@ -3,6 +3,7 @@ import {ApiService} from '../../../services/ApiService';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {NgIf} from '@angular/common';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-edit-text',
@@ -12,7 +13,7 @@ import {NgIf} from '@angular/common';
     NgIf
   ],
   templateUrl: './edit-text.component.html',
-  styleUrl: './edit-text.component.scss'
+  styleUrls: ['./edit-text.component.scss', '../../app.component.scss']
 })
 export class EditTextComponent implements OnInit {
   id: string = "";
@@ -20,10 +21,16 @@ export class EditTextComponent implements OnInit {
   textContent: string = "";
   isLoading = true;
   error = ""
+  theme = "neutral"
 
-  constructor(private apiService: ApiService, private route: ActivatedRoute, private router: Router) {}
+  constructor(private apiService: ApiService, private route: ActivatedRoute, private router: Router, private themeService: ThemeService) {}
 
   ngOnInit() {
+    this.themeService.init();
+    this.themeService.theme$.subscribe(theme => {
+      this.theme = theme;
+    })
+
     this.id = String(this.route.snapshot.params['id']);
     this.apiService.getText(this.id).subscribe((state) => {
       this.isLoading = state.isLoading;
