@@ -46,19 +46,7 @@ export class HomeComponent implements OnInit {
       this.theme = theme;
     })
 
-    const result = this.apiService.getTexts();
-
-    result.subscribe((state) => {
-      this.error = state.error;
-      this.texts = Array.isArray(state.data) ? state.data : [];
-      this.filteredTexts = [...this.texts];
-      this.isLoading = state.isLoading;
-
-      if (this.error === "" && !this.isLoading && this.texts.length > 0) {
-        this.currentPage = 1;
-        this.updatePaginatedTexts();
-      }
-    });
+    this.updateTexts();
 
     this.accountService.account$.subscribe((account) => {
       this.account = account;
@@ -75,6 +63,22 @@ export class HomeComponent implements OnInit {
     window.addEventListener('resize', () => this.updatePaginatedTexts());
   }
 
+  updateTexts() {
+    const result = this.apiService.getTexts();
+
+    result.subscribe((state) => {
+      this.error = state.error;
+      this.texts = Array.isArray(state.data) ? state.data : [];
+      this.filteredTexts = [...this.texts];
+      this.isLoading = state.isLoading;
+
+      if (this.error === "" && !this.isLoading && this.texts.length > 0) {
+        this.currentPage = 1;
+        this.updatePaginatedTexts();
+      }
+    });
+  }
+
 
   openDeleteModal(text: Text) {
     this.deletingText = text;
@@ -88,9 +92,8 @@ export class HomeComponent implements OnInit {
     if (this.deletingText) {
       this.apiService.deleteText(this.deletingText.id).subscribe({
         next: () => {
-          this.texts = this.texts.filter(t => t.id !== this.deletingText!.id);
+          this.updateTexts()
           this.closeDeleteModal();
-          window.location.reload();
         },
         error: (err: any) => {
           alert('Request Error:' + err.message);
