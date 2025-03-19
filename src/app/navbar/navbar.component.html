@@ -5,7 +5,7 @@
     </a>
   </div>
   <div class="auth-container" *ngIf="!account; else welcome">
-    <button class="auth-button" [routerLink]="'/login'">Log in <i class="bi bi-person"></i></button>
+    <button class="auth-button" (click)="login()">Log in <i class="bi bi-person"></i></button>
   </div>
   <div class="nav-button">
     <a [routerLink]="'/settings'">

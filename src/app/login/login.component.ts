@@ -38,7 +38,8 @@ export class LoginComponent implements OnInit {
 
         if (!this.isLoading && this.error == "" && account) {
           this.accountService.setAccount(account);
-          this.router.navigate(['/']);
+          const lastLocation = localStorage.getItem("lastLocation");
+          if (lastLocation) this.router.navigate([lastLocation]);
         }
       })
     }
