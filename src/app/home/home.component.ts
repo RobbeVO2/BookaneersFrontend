@@ -178,8 +178,6 @@ export class HomeComponent implements OnInit {
       this.textsPerPage = 8;
     }
 
-    this.totalPages = this.calculateTotalPages();
-
     let foundTexts: Text[];
 
     if (this.filteredTexts) {
@@ -193,21 +191,32 @@ export class HomeComponent implements OnInit {
 
     if (!this.account) this.displayedTexts = [...this.paginatedTexts];
     else this.displayedTexts = [...foundTexts];
+
+    this.totalPages = this.calculateTotalPages();
   }
 
 
 
   calculateTotalPages(): number {
-    if (!this.textsPerPage || this.texts.length === 0) {
+    let foundTexts: Text[];
+    if (this.filteredTexts) {
+      foundTexts = [...this.filteredTexts];
+    } else {
+      foundTexts = [...this.texts]
+    }
+    if (!this.textsPerPage || foundTexts.length === 0) {
       return 1;
     }
-    return Math.ceil(this.texts.length / this.textsPerPage);
+    return Math.ceil(foundTexts.length / this.textsPerPage);
   }
 
   filterTexts() {
-    this.filteredTexts = this.texts.filter(text =>
-      text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
-    );
+    if (this.searchQuery === "") this.filteredTexts = null;
+    else {
+      this.filteredTexts = this.texts.filter(text =>
+        text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
+      );
+    }
     this.updatePaginatedTexts();
   }
 
