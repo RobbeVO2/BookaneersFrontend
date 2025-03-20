@@ -15,7 +15,7 @@
     </ng-template>
 
     <ng-template #dataTemplate>
-      <div class="form-group">
+      <div class="form-group" (keyup.enter)="login()">
         <input type="text" placeholder="Naam" [(ngModel)]="name" class="input-field"/>
         <input type="password" placeholder="Wachtwoord" [(ngModel)]="password" class="input-field"/>
         <button (click)="login()" class="login-button">Log in</button>

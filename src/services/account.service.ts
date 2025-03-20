@@ -13,11 +13,6 @@ export class AccountService {
   constructor(private apiService: ApiService) {}
 
   init() {
-    const savedAccount = localStorage.getItem('account');
-    if (savedAccount) {
-      this.accountSubject.next(JSON.parse(savedAccount));
-    }
-
     this.apiService.checkSession().subscribe(sessionID => {
       const storedSession = localStorage.getItem('sessionID');
 
@@ -29,12 +24,10 @@ export class AccountService {
   }
 
   setAccount(account: Account) {
-    localStorage.setItem('account', JSON.stringify(account));
     this.accountSubject.next(account);
   }
 
   logout(): void {
-    localStorage.removeItem('account');
     this.accountSubject.next(null);
   }
 }

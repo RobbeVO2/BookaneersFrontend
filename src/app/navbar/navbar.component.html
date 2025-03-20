@@ -5,9 +5,9 @@
     </a>
   </div>
   <div class="auth-container" *ngIf="!account; else welcome">
-    <button class="auth-button nav-buttons" [routerLink]="'/login'">Log in <i class="bi bi-person"></i></button>
+    <button class="auth-button" (click)="login()">Log in <i class="bi bi-person"></i></button>
   </div>
-  <div class="nav-button nav-buttons">
+  <div class="nav-button">
     <a [routerLink]="'/settings'">
       <i class="bi bi-gear-fill nav-icon"></i>
     </a>
@@ -16,10 +16,9 @@
 
 <ng-template #welcome>
   <div class="auth-container">
-    <button class="auth-button logout nav-buttons" (click)="logout()">Log uit <i class="bi bi-person-x"></i></button>
+    <button class="auth-button logout" (click)="logout()">Log uit <i class="bi bi-person-x"></i></button>
   </div>
   <div *ngIf="account && account.role == UserRole.ADMIN" class="auth-container">
-    <button class="auth-button nav-buttons" [routerLink]="'/register'">Registreer <i class="bi bi-person-plus"></i></button>
+    <button class="auth-button" [routerLink]="'/register'">Registreer <i class="bi bi-person-plus"></i></button>
   </div>
 </ng-template>
-

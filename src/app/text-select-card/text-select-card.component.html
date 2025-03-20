@@ -1,18 +1,4 @@
-<div class="select-text-card" *ngIf="!account">
+<div class="select-text-card">
   <h2>{{ text.title }}</h2>
   <p>{{ text.content }}</p>
-</div>
-
-
-<div *ngIf="account" class="title-card">
-  <h2>{{ text.title }}</h2>
-
-  <div *ngIf="account && account.role === UserRole.ADMIN" class="button-container">
-    <button [routerLink]="['/text', text.id]" class="btn btn-warning">
-      <i class="bi bi-pencil-square"></i> Update Tekst
-    </button>
-    <button (click)="toggleDeleteText()" class="btn btn-danger">
-      <i class="bi bi-trash"></i> Verwijder Tekst
-    </button>
-  </div>
 </div>

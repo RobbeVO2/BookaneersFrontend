@@ -34,8 +34,9 @@ export class HomeComponent implements OnInit {
   avatars: string[] = [];
   isMultiplayer: boolean = false;
   searchQuery: string = "";
-  filteredTexts: Text[] = [];
+  filteredTexts: Text[] | null = null;
   theme: string = 'neutral';
+  displayedTexts: Text[] = [];
 
   constructor(private apiService: ApiService, private accountService: AccountService, private themeService: ThemeService) {}
 
@@ -46,19 +47,7 @@ export class HomeComponent implements OnInit {
       this.theme = theme;
     })
 
-    const result = this.apiService.getTexts();
-
-    result.subscribe((state) => {
-      this.error = state.error;
-      this.texts = Array.isArray(state.data) ? state.data : [];
-      this.filteredTexts = [...this.texts];
-      this.isLoading = state.isLoading;
-
-      if (this.error === "" && !this.isLoading && this.texts.length > 0) {
-        this.currentPage = 1;
-        this.updatePaginatedTexts();
-      }
-    });
+    this.updateTexts();
 
     this.accountService.account$.subscribe((account) => {
       this.account = account;
@@ -75,6 +64,21 @@ export class HomeComponent implements OnInit {
     window.addEventListener('resize', () => this.updatePaginatedTexts());
   }
 
+  updateTexts() {
+    const result = this.apiService.getTexts();
+
+    result.subscribe((state) => {
+      this.error = state.error;
+      this.texts = Array.isArray(state.data) ? state.data : [];
+      this.isLoading = state.isLoading;
+
+      if (this.error === "" && !this.isLoading && this.texts.length > 0) {
+        this.currentPage = 1;
+        this.updatePaginatedTexts();
+      }
+    });
+  }
+
 
   openDeleteModal(text: Text) {
     this.deletingText = text;
@@ -88,9 +92,8 @@ export class HomeComponent implements OnInit {
     if (this.deletingText) {
       this.apiService.deleteText(this.deletingText.id).subscribe({
         next: () => {
-          this.texts = this.texts.filter(t => t.id !== this.deletingText!.id);
+          this.updateTexts()
           this.closeDeleteModal();
-          window.location.reload();
         },
         error: (err: any) => {
           alert('Request Error:' + err.message);
@@ -175,25 +178,45 @@ export class HomeComponent implements OnInit {
       this.textsPerPage = 8;
     }
 
-    this.totalPages = this.calculateTotalPages();
+    let foundTexts: Text[];
+
+    if (this.filteredTexts) {
+      foundTexts = [...this.filteredTexts];
+    } else {
+      foundTexts = [...this.texts];
+    }
 
     const startIndex = (this.currentPage! - 1) * this.textsPerPage!;
-    this.paginatedTexts = this.texts.slice(startIndex, startIndex + this.textsPerPage!);
+    this.paginatedTexts = foundTexts.slice(startIndex, startIndex + this.textsPerPage!);
+
+    if (!this.account) this.displayedTexts = [...this.paginatedTexts];
+    else this.displayedTexts = [...foundTexts];
+
+    this.totalPages = this.calculateTotalPages();
   }
 
 
 
   calculateTotalPages(): number {
-    if (!this.textsPerPage || this.texts.length === 0) {
+    let foundTexts: Text[];
+    if (this.filteredTexts) {
+      foundTexts = [...this.filteredTexts];
+    } else {
+      foundTexts = [...this.texts]
+    }
+    if (!this.textsPerPage || foundTexts.length === 0) {
       return 1;
     }
-    return Math.ceil(this.texts.length / this.textsPerPage);
+    return Math.ceil(foundTexts.length / this.textsPerPage);
   }
 
   filterTexts() {
-    this.filteredTexts = this.texts.filter(text =>
-      text.title.toLowerCase().includes(this.searchQuery.toLowerCase())
-    );
+    if (this.searchQuery === "") this.filteredTexts = null;
+    else {
+      this.filteredTexts = this.texts.filter(text =>
+        text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
+      );
+    }
     this.updatePaginatedTexts();
   }
 

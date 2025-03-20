@@ -18,18 +18,34 @@
   </div>
 
   <div class="row card-container" [class.blur]="deletingText" *ngIf="account">
-    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of filteredTexts">
-      <app-text-select-card [text]="text" [account]="account" (deleteRequested)="openDeleteModal(text)"/>
+    <div class="col-12 text-list-wrapper">
+      <div class="text-item" *ngFor="let text of displayedTexts">
+        <div class="text-item-content">
+          <h2>{{ text.title }}</h2>
+        </div>
+
+        <div class="button-container">
+          <ng-container *ngIf="account && account.role === UserRole.ADMIN">
+            <button [routerLink]="['/text', text.id]" class="btn btn-warning">
+              <i class="bi bi-pencil-square"></i> Update Tekst
+            </button>
+            <button (click)="openDeleteModal(text)" class="btn btn-danger">
+              <i class="bi bi-trash"></i> Verwijder Tekst
+            </button>
+          </ng-container>
+          <button (click)="openMenu(text.id)" class="btn btn-primary"><i class="bi bi-controller"></i> Speel</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="row card-container" [class.blur]="deletingText" *ngIf="!account">
-    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of filteredTexts">
-      <app-text-select-card [text]="text" [account]="account" (deleteRequested)="openDeleteModal(text)"/>
+    <div class="col-lg-3 col-md-4 col-sm-12 card-wrapper" (dblclick)="openMenu(text.id)" *ngFor="let text of displayedTexts">
+      <app-text-select-card [text]="text"/>
     </div>
   </div>
 
-  <div class="pagination-controls">
+  <div class="pagination-controls" *ngIf="!account">
     <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
     <span>Page {{ currentPage }} of {{ totalPages }}</span>
     <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>

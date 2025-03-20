@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {AccountService} from '../../services/account.service';
 import {Account, UserRole} from '../../model/Account';
 import {NgIf} from '@angular/common';
@@ -18,7 +18,7 @@ export class NavbarComponent implements OnInit {
   account: Account | null = null;
   @Input() isExercisePage: boolean = false;
 
-  constructor(private accountService: AccountService) {}
+  constructor(private accountService: AccountService, private router: Router) {}
 
   ngOnInit() {
     this.accountService.init();
@@ -29,7 +29,13 @@ export class NavbarComponent implements OnInit {
 
   public logout() {
     this.accountService.logout();
+    window.location.reload();
   }
 
   protected readonly UserRole = UserRole;
+
+  login() {
+    localStorage.setItem('lastLocation', window.location.href.replace('http://localhost:4200', ''));
+    this.router.navigate(['/login']);
+  }
 }
