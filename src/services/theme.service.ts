@@ -13,9 +13,12 @@ export class ThemeService {
   }
 
   init() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      this.themeSubject.next(savedTheme.replace(/^"|"$/g, ''));
+    const cookies = document.cookie.split('; ');
+    for (const cookie of cookies) {
+      const [key, val] = cookie.split('=');
+      if (key === "savedTheme") {
+        this.setTheme(val.replace(/^"|"$/g, ''));
+      }
     }
 
     this.apiService.checkSession().subscribe(sessionID => {
@@ -29,7 +32,7 @@ export class ThemeService {
   }
 
   setTheme(theme: string) {
-    localStorage.setItem('theme', theme);
+    document.cookie = `savedTheme=${theme}; path=/; SameSite=Lax`;
     this.themeSubject.next(theme);
   }
 }

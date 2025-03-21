@@ -13,6 +13,14 @@ export class AccountService {
   constructor(private apiService: ApiService) {}
 
   init() {
+    const cookies = document.cookie.split('; ');
+    for (const cookie of cookies) {
+      const [key, val] = cookie.split('=');
+      if (key === "savedAccount") {
+        this.setAccount(val);
+      }
+    }
+
     this.apiService.checkSession().subscribe(sessionID => {
       const storedSession = localStorage.getItem('sessionID');
 
@@ -24,6 +32,7 @@ export class AccountService {
   }
 
   setAccount(account: Account) {
+    document.cookie = `savedAccount=${JSON.stringify(account)}; path=/; SameSite=Lax`;
     this.accountSubject.next(account);
   }
 
