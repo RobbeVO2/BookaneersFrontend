@@ -17,7 +17,7 @@ export class AccountService {
     for (const cookie of cookies) {
       const [key, val] = cookie.split('=');
       if (key === "savedAccount") {
-        this.setAccount(val);
+        this.setAccount(JSON.parse(val));
       }
     }
 
@@ -37,6 +37,7 @@ export class AccountService {
   }
 
   logout(): void {
+    document.cookie = `savedAccount=${null}; path=/; SameSite=Lax`
     this.accountSubject.next(null);
   }
 }
