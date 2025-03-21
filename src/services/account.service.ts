@@ -22,12 +22,22 @@ export class AccountService {
     }
 
     this.apiService.checkSession().subscribe(sessionID => {
-      const storedSession = localStorage.getItem('sessionID');
-
-      if (storedSession !== sessionID) {
-        localStorage.clear();
-        localStorage.setItem('sessionID', sessionID);
+      for (const cookie of cookies) {
+        const [key, val] = cookie.split('=');
+        if (key === "sessionID") {
+          if (val !== sessionID) {
+            this.clearAllCookies();
+            document.cookie = `sessionID=${sessionID}; path=/; SameSite=Lax`;
+          }
+        }
       }
+    });
+  }
+
+  clearAllCookies() {
+    document.cookie.split(";").forEach((cookie) => {
+      const [name] = cookie.split("=");
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
     });
   }
 

@@ -31,6 +31,13 @@ export class ThemeService {
     });
   }
 
+  clearAllCookies() {
+    document.cookie.split(";").forEach((cookie) => {
+      const [name] = cookie.split("=");
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+    });
+  }
+
   setTheme(theme: string) {
     document.cookie = `savedTheme=${theme}; path=/; SameSite=Lax`;
     this.themeSubject.next(theme);
