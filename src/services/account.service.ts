@@ -14,12 +14,6 @@ export class AccountService {
 
   init() {
     const cookies = document.cookie.split('; ');
-    for (const cookie of cookies) {
-      const [key, val] = cookie.split('=');
-      if (key === "savedAccount") {
-        this.setAccount(JSON.parse(val));
-      }
-    }
 
     this.apiService.checkSession().subscribe(sessionID => {
       for (const cookie of cookies) {
@@ -32,6 +26,13 @@ export class AccountService {
         }
       }
     });
+
+    for (const cookie of cookies) {
+      const [key, val] = cookie.split('=');
+      if (key === "savedAccount") {
+        this.setAccount(JSON.parse(val));
+      }
+    }
   }
 
   clearAllCookies() {

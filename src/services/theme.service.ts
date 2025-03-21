@@ -14,21 +14,25 @@ export class ThemeService {
 
   init() {
     const cookies = document.cookie.split('; ');
+
+    this.apiService.checkSession().subscribe(sessionID => {
+      for (const cookie of cookies) {
+        const [key, val] = cookie.split('=');
+        if (key === "sessionID") {
+          if (val !== sessionID) {
+            this.clearAllCookies();
+            document.cookie = `sessionID=${sessionID}; path=/; SameSite=Lax`;
+          }
+        }
+      }
+    });
+
     for (const cookie of cookies) {
       const [key, val] = cookie.split('=');
       if (key === "savedTheme") {
         this.setTheme(val.replace(/^"|"$/g, ''));
       }
     }
-
-    this.apiService.checkSession().subscribe(sessionID => {
-      const storedSession = localStorage.getItem('sessionID');
-
-      if (storedSession !== sessionID) {
-        localStorage.clear();
-        localStorage.setItem('sessionID', sessionID);
-      }
-    });
   }
 
   clearAllCookies() {
