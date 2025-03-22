@@ -34,7 +34,7 @@
   color: black;
   background-color: white;
   border: 3px solid black;
-  padding: 15px 40px 15px 25px;
+  padding: 25px 40px 15px 25px;
   top: 55%;
   left: 50%;
   transform: translateX(-50%);
@@ -48,8 +48,8 @@
 
 .close-hint {
   position: absolute;
-  top: 0;
-  left: 92%;
+  top: 5px;
+  left: 5px;
   background: none;
   border: none;
   font-size: 24px;
@@ -360,7 +360,7 @@
 
   .hint-label {
     font-size: 32px;
-    padding: 12px 30px;
+    padding: 18px 30px 12px;
   }
 
   .close-hint {
@@ -422,7 +422,7 @@
 
   .hint-label {
     font-size: 28px;
-    padding: 10px 25px;
+    padding: 15px 25px 10px;
   }
 
   .close-hint {
@@ -480,12 +480,11 @@
 
   .hint-label {
     font-size: 24px;
-    padding: 8px 20px;
+    padding: 12px 20px 8px;
   }
 
   .close-hint {
     font-size: 14px;
-    top: 2px;
   }
 
   .guess-input,
@@ -553,7 +552,7 @@
 
   .hint-label {
     font-size: 24px;
-    padding: 8px 20px;
+    padding: 12px 20px 8px;
   }
 
   .guess-input,
