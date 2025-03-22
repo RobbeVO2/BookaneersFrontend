@@ -15,6 +15,7 @@
 </ng-template>
 
 <ng-template #dataTemplate>
+  <div id="data-template-container">
   <div class="cloudy"></div>
   <div class="hints">
     <button class="dropdown-button" (click)="toggleDropdown()">Hints</button>
@@ -37,20 +38,20 @@
   </div>
 
 
-  <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
-       [src]="flowerImg"
-       alt=""
-       class="flower-img"/>
+    <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
+         [src]="flowerImg"
+         alt=""
+         class="flower-img"/>
 
 
-  <div class="word-container">
-    <div class="letter-container" *ngFor="let letter of exercise?.letters">
-      <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character.toString().toUpperCase() }}</span>
-      <ng-template #underscore>
-        <span class="underscore">_</span>
-      </ng-template>
+    <div class="word-container">
+      <div class="letter-container" *ngFor="let letter of exercise?.letters">
+        <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character.toString().toUpperCase() }}</span>
+        <ng-template #underscore>
+          <span class="underscore">_</span>
+        </ng-template>
+      </div>
     </div>
-  </div>
 
 
   <div class="guess-container">
@@ -58,6 +59,7 @@
       <p>NOG {{ remainingSteps }} KEER</p>
     </div>
     <input
+      id="guess-input"
       type="text"
       [(ngModel)]="guessedLetter"
       maxlength="1"
@@ -65,6 +67,7 @@
       (input)="validateInput()"
       (keyup.enter)="makeGuess()"
       placeholder="Letter?"
+      autocomplete="off"
       #letterInput
       [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
       [disabled]="isWordGuessed || exercise?.flowerStage === 'PETAL4'"
@@ -76,12 +79,12 @@
       {{ guessedLetters.join(' ').toUpperCase() }}
     </p></div>
 
-  <div class="avatars-container" *ngIf="playerCount">
-    <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
-         class="avatar" [ngClass]="getAvatarClass(i)">
-      <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
+    <div class="avatars-container" *ngIf="playerCount">
+      <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
+           class="avatar" [ngClass]="getAvatarClass(i)">
+        <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
+      </div>
     </div>
-  </div>
 
 
   <div *ngIf="showPopup" class="popup-overlay">
