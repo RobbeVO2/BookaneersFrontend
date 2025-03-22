@@ -48,8 +48,8 @@
 
 .close-hint {
   position: absolute;
-  top: 5px;
-  left: 5px;
+  top: 0;
+  left: 92%;
   background: none;
   border: none;
   font-size: 24px;
@@ -363,6 +363,10 @@
     padding: 12px 30px;
   }
 
+  .close-hint {
+    font-size: 18.5px;
+  }
+
   .guess-input,
   .remainingSteps,
    {
@@ -421,6 +425,10 @@
     padding: 10px 25px;
   }
 
+  .close-hint {
+    font-size: 16px;
+  }
+
   .guess-input,
   .remainingSteps{
     font-size: 28px;
@@ -473,6 +481,11 @@
   .hint-label {
     font-size: 24px;
     padding: 8px 20px;
+  }
+
+  .close-hint {
+    font-size: 14px;
+    top: 2px;
   }
 
   .guess-input,
