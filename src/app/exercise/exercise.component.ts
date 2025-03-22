@@ -1,9 +1,9 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {Exercise} from '../../model/Exercise';
 import {ScriptLoaderService} from '../../services/ScriptLoaderService';
 import {NgClass, NgForOf, NgIf, SlicePipe} from '@angular/common';
 import {ApiService} from '../../services/ApiService';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import confetti from 'canvas-confetti';
 import {Team} from '../../model/Team';
@@ -12,7 +12,7 @@ import {Game} from '../../model/Game';
 @Component({
   selector: 'app-exercise',
   standalone: true,
-  imports: [NgForOf, NgIf, FormsModule, NgClass, SlicePipe],
+  imports: [NgForOf, NgIf, FormsModule, NgClass, SlicePipe,RouterLink],
   templateUrl: './exercise.component.html',
   styleUrls: ['./exercise.component.scss', '../app.component.scss'],
 })
@@ -219,4 +219,15 @@ export class ExerciseComponent implements OnInit {
   getAvatarClass(index: number): string {
     return index === this.currentTurn ? 'active-turn' : '';
   }
+
+  hideHint(event: Event) {
+    event.stopPropagation();
+    const sentenceHint = document.getElementById('sentence');
+    const synonymsHint = document.getElementById('synonyms');
+
+    if (sentenceHint) sentenceHint.style.display = 'none';
+    if (synonymsHint) synonymsHint.style.display = 'none';
+  }
 }
+
+

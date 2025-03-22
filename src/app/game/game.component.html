@@ -28,7 +28,7 @@
 
       <button *ngIf="account && account.role === UserRole.ADMIN" class="stats-button" [routerLink]="'/admin/game/' + id">statistieken</button>
 
-      <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
+      <p (mouseup)="selectWord()" class="border rounded p-4 text-content">
         {{ gameData!.text!.content }}
       </p>
 
