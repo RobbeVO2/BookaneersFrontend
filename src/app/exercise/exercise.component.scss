@@ -1,3 +1,5 @@
+@import "../app.component.scss";
+
 .hint-button {
   background-color: white;
   border: 3px solid black;
@@ -32,8 +34,8 @@
   color: black;
   background-color: white;
   border: 3px solid black;
-  padding: 15px 40px 15px 25px;
-  top: 85%;
+  padding: 25px 40px 15px 25px;
+  top: 55%;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 20px;
@@ -41,24 +43,27 @@
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
   z-index: 10;
   max-width: 40%;
-  max-height: 100px;
-  overflow-y: auto;
   word-wrap: break-word;
 }
 
-.hint-label::-webkit-scrollbar {
-  width: 10px;
+.close-hint {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: black;
+  z-index: 20;
 }
 
-.hint-label::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 5px;
+.close-hint:hover {
+  color: red;
 }
 
-.hint-label::-webkit-scrollbar-track {
-  background: transparent;
-  margin-right: 5px; /* Moves scrollbar slightly inward */
-}
+
 
 .flower-img {
   position: fixed;
@@ -157,7 +162,7 @@
   text-transform: uppercase;
 
   &::placeholder {
-    font-size: 38px;
+    font-size: 38px !important;
     color: gray;
   }
 }
@@ -167,7 +172,7 @@
   font-weight: bold;
   text-align: center;
   width: 300px;
-  height: 60px;
+  min-height: 60px;
   border: 3px solid black;
   border-radius: 25px;
   outline: none;
@@ -192,6 +197,7 @@
   border: 3px solid black;
   width: fit-content;
   max-width: 400px;
+  min-height: 50px;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -322,7 +328,7 @@
   left: 1%;
   transform: translateY(-50%);
   z-index: 5;
-  max-width: 40vw;
+  max-width: 30vw;
 }
 
 .avatar {
@@ -343,5 +349,254 @@
   box-shadow: 0 0 20px 10px rgba(0, 102, 204, 0.8);
   transform: scale(1.1);
   transition: transform 0.3s, box-shadow 0.3s;
+}
+
+@media (max-width: 1400px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 18px;
+    padding: 8px 16px;
+  }
+
+  .hint-label {
+    font-size: 32px;
+    padding: 18px 30px 12px;
+  }
+
+  .close-hint {
+    font-size: 18.5px;
+  }
+
+  .guess-input,
+  .remainingSteps,
+   {
+    font-size: 32px;
+    width: 210px;
+    height: 50px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .guessed-letters {
+    font-size: 32px;
+    height: 60px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 50px;
+  }
+
+  .popup h2 {
+    font-size: 40px;
+  }
+
+  .popup-word {
+    font-size: 56px;
+  }
+
+  .popup button {
+    font-size: 24px;
+  }
+
+  .avatar {
+    flex: 1 1 120px;
+    max-width: 120px;
+  }
+
+  .avatar-image {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 1190px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+
+  .hint-label {
+    font-size: 28px;
+    padding: 15px 25px 10px;
+  }
+
+  .close-hint {
+    font-size: 16px;
+  }
+
+  .guess-input,
+  .remainingSteps{
+    font-size: 28px;
+    width: 200px;
+    min-height: 45px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .guessed-letters {
+    font-size: 28px;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 44px;
+  }
+
+  .popup h2 {
+    font-size: 36px;
+  }
+
+  .popup-word {
+    font-size: 50px;
+  }
+
+  .popup button {
+    font-size: 22px;
+  }
+
+  .avatar {
+    flex: 1 1 100px;
+    max-width: 100px;
+  }
+
+  .avatar-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 1090px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+  .hint-label {
+    font-size: 24px;
+    padding: 12px 20px 8px;
+  }
+
+  .close-hint {
+    font-size: 14px;
+  }
+
+  .guess-input,
+  .remainingSteps
+  {
+    font-size: 24px;
+    width: 160px;
+    min-height: 40px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .guessed-letters {
+    font-size: 24px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 28px;
+  }
+
+  .popup h2 {
+    font-size: 32px;
+  }
+
+  .popup-word {
+    font-size: 44px;
+  }
+
+  .popup button {
+    font-size: 20px;
+  }
+
+  .avatar {
+    flex: 1 1 80px;
+    max-width: 80px;
+  }
+
+  .avatar-image {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.nav-button {
+  margin: 10px 20px;
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+  font-size: 50px;
+}
+.nav-icon {
+  font-size: 50px;
+}
+
+@media (max-width: 960px) {
+  .hint-button,
+  .dropdown-button {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+  .hint-label {
+    font-size: 24px;
+    padding: 12px 20px 8px;
+  }
+
+  .guess-input,
+  .remainingSteps
+  {
+    font-size: 20px;
+    width: 140px;
+    min-height: 40px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .guessed-letters {
+    font-size: 20px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .letter,
+  .underscore {
+    font-size: 28px;
+  }
+
+  .popup h2 {
+    font-size: 32px;
+  }
+
+  .popup-word {
+    font-size: 44px;
+  }
+
+  .popup button {
+    font-size: 20px;
+  }
+
+  .avatar {
+    flex: 1 1 80px;
+    max-width: 80px;
+  }
+
+  .avatar-image {
+    width: 80px;
+    height: 80px;
+  }
 }
 
