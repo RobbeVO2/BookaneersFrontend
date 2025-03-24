@@ -45,7 +45,7 @@ export class ExerciseComponent implements OnInit {
 
     this.apiService.getExerciseById(this.id).subscribe((state) => {
       this.isLoading = state.isLoading;
-      this.exercise = state.data;
+      this.exercise = state.content;
       this.error = state.error;
 
       if (this.exercise) {
@@ -67,12 +67,12 @@ export class ExerciseComponent implements OnInit {
 
       result.subscribe((state) => {
 
-        if (!state || !state.data) {
+        if (!state || !state.content) {
           console.error("Game data is undefined");
           return;
         }
 
-        const game: Game = state.data;
+        const game: Game = state.content;
 
         if (!game.teams || !Array.isArray(game.teams)) {
           console.error("Teams are undefined or not an array in game data", game);

@@ -1,13 +1,19 @@
 import {Observable, of} from 'rxjs';
 import {catchError, map, startWith} from 'rxjs/operators';
 
-export function processData(observable: Observable<any>) {
+export function processData<T>(observable: Observable<T>) {
   return observable.pipe(
-    startWith({ isLoading: true, data: null, error: "" }),
-    map((data) => ({ isLoading: false, data, error: "" })),
+    startWith({ isLoading: true, content: null, error: "" } as any),
+    map((data) => {
+      if (data && typeof data === "object" && "isLoading" in data && "content" in data && "error" in data) {
+        return data;
+      }
+      return { isLoading: false, content: data, error: "" };
+    }),
     catchError((error) => {
-      const errorMessage : string = error?.error?.message || error?.message;
-      return of({ isLoading: false, data: null, error: errorMessage });
+      const errorMessage: string = error?.error?.message || error?.message;
+      return of({ isLoading: false, content: null, error: errorMessage });
     })
   );
 }
+

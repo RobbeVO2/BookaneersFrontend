@@ -69,7 +69,7 @@ export class HomeComponent implements OnInit {
 
     result.subscribe((state) => {
       this.error = state.error;
-      this.texts = Array.isArray(state.data) ? state.data : [];
+      this.texts = Array.isArray(state.content) ? state.content : [];
       this.isLoading = state.isLoading;
 
       if (this.error === "" && !this.isLoading && this.texts.length > 0) {
@@ -146,9 +146,7 @@ export class HomeComponent implements OnInit {
   generateAvatars(count: number): string[] {
     const availableAvatars = ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png', 'avatar5.png'];
 
-    const result = availableAvatars.slice(0, count);
-
-    return result;
+    return availableAvatars.slice(0, count);
   }
 
   nextPage() {

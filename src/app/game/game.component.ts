@@ -44,8 +44,8 @@ export class GameComponent implements OnInit {
       this.apiService.getGameById(this.id).subscribe({
         next: (state) => {
           this.isLoading = state.isLoading;
-          if (!state.isLoading && state.data) {
-            this.gameData = state.data;
+          if (!state.isLoading && state.content) {
+            this.gameData = state.content;
           } else if (state.error) {
             this.error = state.error;
           }

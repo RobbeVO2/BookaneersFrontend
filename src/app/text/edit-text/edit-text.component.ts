@@ -37,8 +37,8 @@ export class EditTextComponent implements OnInit {
       this.error = state.error;
 
       if (!this.isLoading && this.error == "" && this.id !== "") {
-        this.title = state.data.title;
-        this.textContent = state.data.content;
+        this.title = state.content.title;
+        this.textContent = state.content.content;
       }
     })
   }

@@ -34,9 +34,12 @@ export class LoginComponent implements OnInit {
       this.apiService.getAccount(this.name, this.password).subscribe((state) => {
         this.error = state.error;
         this.isLoading = state.isLoading;
-        const account : Account = state.data;
+        const account : Account = state.content;
 
-        if (!this.isLoading && this.error == "" && account) {
+        if (this.error != "") {
+          alert(this.error)
+          this.error = ""
+        } else if (!this.isLoading && account) {
           this.accountService.setAccount(account);
           const lastLocation = localStorage.getItem("lastLocation");
           if (lastLocation) this.router.navigate([lastLocation]);
