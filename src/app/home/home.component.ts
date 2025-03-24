@@ -61,7 +61,10 @@ export class HomeComponent implements OnInit {
     ];
 
 
-    window.addEventListener('resize', () => this.updatePaginatedTexts());
+    window.addEventListener('resize', () => {
+      this.currentPage = 1;
+      this.updatePaginatedTexts()
+    });
   }
 
   updateTexts() {
@@ -215,6 +218,7 @@ export class HomeComponent implements OnInit {
         text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
       );
     }
+    this.currentPage = 1;
     this.updatePaginatedTexts();
   }
 
