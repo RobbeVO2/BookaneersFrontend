@@ -2,109 +2,113 @@
 
   <div *ngIf="isLoading; else content" class="text-center">
     <div class="cloudy"></div>
-    <div class="spinner-border text-primary" role="status"></div>
-    <div>
-      <span class="fw-bold">oefening wordt gemaakt. eventjes geduld...</span>
-    </div>
-  </div>
-
-<ng-template #content>
-  <p *ngIf="error; else dataTemplate">Error: {{ error }}</p>
-</ng-template>
-
-<ng-template #dataTemplate>
-  <div class="nav-button">
-    <a [routerLink]="'/'">
-      <i class="bi bi-house-door-fill nav-icon"></i>
-    </a>
-  </div>
-
-  <div id="data-template-container">
-  <div class="cloudy"></div>
-  <div class="hints">
-    <button class="dropdown-button" (click)="toggleDropdown()">Hints</button>
-    <div class="dropdown-content" [ngClass]="{'show': isDropdownOpen}">
-      <button id="zin" class="hint-button">Tip 1</button>
-      <button id="synoniemen" class="hint-button">Tip 2</button>
-      <button (click)="convertText(word)" class="hint-button">Tip 3</button>
-    </div>
-  </div>
-
-  <div id="sentence" class="hint-label" style="display: none">
-    <button class="close-hint" (click)="hideHint($event)">X</button>
-    <i class="bi bi-volume-up" (click)="convertText(exercise!.sentence.replace('_', '...')); $event.stopPropagation()"></i>
-    {{ exercise!.sentence.toUpperCase() }}
-  </div>
-
-  <div id="synonyms" class="hint-label" style="display: none">
-    <button class="close-hint" (click)="hideHint($event)">X</button>
-    {{ exercise!.synonyms.toUpperCase() }}
-  </div>
-
-
-    <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
-         [src]="flowerImg"
-         alt=""
-         class="flower-img"/>
-
-
-    <div class="word-container">
-      <div class="letter-container" *ngFor="let letter of exercise?.letters">
-        <span *ngIf="letter.found; else underscore" class="letter">{{ letter.character.toString().toUpperCase() }}</span>
-        <ng-template #underscore>
-          <span class="underscore">_</span>
-        </ng-template>
+    <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+      <div class="spinner-border text-primary" role="status"></div>
+      <div>
+        <span class="fw-bold">oefening wordt gemaakt. eventjes geduld...</span>
       </div>
     </div>
-
-
-  <div class="guess-container">
-    <div class="remainingSteps">
-      <p>NOG {{ remainingSteps }} KEER</p>
-    </div>
-    <input
-      id="guess-input"
-      type="text"
-      [(ngModel)]="guessedLetter"
-      maxlength="1"
-      class="guess-input"
-      (input)="validateInput()"
-      (keyup.enter)="makeGuess()"
-      placeholder="Letter?"
-      autocomplete="off"
-      #letterInput
-      [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
-      [disabled]="isWordGuessed || exercise?.flowerStage === 'PETAL4'"
-    />
   </div>
 
-  <div class="guessed-letters" *ngIf="guessedLetters.length > 0">
-    <p *ngIf="guessedLetters.length > 0">
-      {{ guessedLetters.join(' ').toUpperCase() }}
-    </p></div>
+  <ng-template #content>
+    <p *ngIf="error; else dataTemplate">Error: {{ error }}</p>
+  </ng-template>
 
-    <div class="avatars-container" *ngIf="playerCount">
-      <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
-           class="avatar" [ngClass]="getAvatarClass(i)">
-        <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image" />
+  <ng-template #dataTemplate>
+    <div class="nav-button">
+      <a [routerLink]="'/'">
+        <i class="bi bi-house-door-fill nav-icon"></i>
+      </a>
+    </div>
+
+    <div id="data-template-container">
+      <div class="cloudy"></div>
+      <div class="hints">
+        <button class="dropdown-button" (click)="toggleDropdown()">Hints</button>
+        <div class="dropdown-content" [ngClass]="{'show': isDropdownOpen}">
+          <button id="zin" class="hint-button">Tip 1</button>
+          <button id="synoniemen" class="hint-button">Tip 2</button>
+          <button (click)="convertText(word)" class="hint-button">Tip 3</button>
+        </div>
+      </div>
+
+      <div id="sentence" class="hint-label" style="display: none">
+        <button class="close-hint" (click)="hideHint($event)">X</button>
+        <i class="bi bi-volume-up"
+           (click)="convertText(exercise!.sentence.replace('_', '...')); $event.stopPropagation()"></i>
+        {{ exercise!.sentence.toUpperCase() }}
+      </div>
+
+      <div id="synonyms" class="hint-label" style="display: none">
+        <button class="close-hint" (click)="hideHint($event)">X</button>
+        {{ exercise!.synonyms.toUpperCase() }}
+      </div>
+
+
+      <img *ngIf="flowerImg && flowerImg !== '/flower/flower_EMTPY.png'"
+           [src]="flowerImg"
+           alt=""
+           class="flower-img"/>
+
+
+      <div class="word-container">
+        <div class="letter-container" *ngFor="let letter of exercise?.letters">
+          <span *ngIf="letter.found; else underscore"
+                class="letter">{{ letter.character.toString().toUpperCase() }}</span>
+          <ng-template #underscore>
+            <span class="underscore">_</span>
+          </ng-template>
+        </div>
+      </div>
+
+
+      <div class="guess-container">
+        <div class="remainingSteps">
+          <p>NOG {{ remainingSteps }} KEER</p>
+        </div>
+        <input
+          id="guess-input"
+          type="text"
+          [(ngModel)]="guessedLetter"
+          maxlength="1"
+          class="guess-input"
+          (input)="validateInput()"
+          (keyup.enter)="makeGuess()"
+          placeholder="Letter?"
+          autocomplete="off"
+          #letterInput
+          [ngClass]="{'correct-guess': guessResult === 'correct', 'incorrect-guess': guessResult === 'incorrect'}"
+          [disabled]="isWordGuessed || exercise?.flowerStage === 'PETAL4'"
+        />
+      </div>
+
+      <div class="guessed-letters" *ngIf="guessedLetters.length > 0">
+        <p *ngIf="guessedLetters.length > 0">
+          {{ guessedLetters.join(' ').toUpperCase() }}
+        </p></div>
+
+      <div class="avatars-container" *ngIf="playerCount">
+        <div *ngFor="let avatar of avatars | slice:0:playerCount; let i = index"
+             class="avatar" [ngClass]="getAvatarClass(i)">
+          <img [src]="'/avatars/' + avatar" alt="avatar" class="avatar-image"/>
+        </div>
+      </div>
+
+
+      <div *ngIf="showPopup" class="popup-overlay">
+        <div class="popup">
+          <h2 class="popup-word" *ngIf="isWordGuessed">BRAVO!</h2>
+          <h2 *ngIf="!isWordGuessed">HELAAS!</h2>
+
+          <p *ngIf="!isWordGuessed">HET WOORD WAS:</p>
+          <p *ngIf="!isWordGuessed" class="popup-word">
+            <strong>{{ word.toUpperCase() }}</strong>
+          </p>
+
+          <button (click)="goBackToGame()">TERUG NAAR DE TEKST</button>
+        </div>
       </div>
     </div>
-
-
-  <div *ngIf="showPopup" class="popup-overlay">
-    <div class="popup">
-      <h2  class="popup-word" *ngIf="isWordGuessed">BRAVO!</h2>
-      <h2 *ngIf="!isWordGuessed">HELAAS!</h2>
-
-      <p *ngIf="!isWordGuessed">HET WOORD WAS:</p>
-      <p *ngIf="!isWordGuessed" class="popup-word">
-        <strong>{{ word.toUpperCase() }}</strong>
-      </p>
-
-      <button (click)="goBackToGame()">TERUG NAAR DE TEKST</button>
-    </div>
-  </div>
-  </div>
-</ng-template>
+  </ng-template>
 
 </div>
