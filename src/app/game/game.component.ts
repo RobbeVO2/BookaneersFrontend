@@ -74,7 +74,7 @@ export class GameComponent implements OnInit {
     if (content) {
       let difficultWords = content.split(/\s+/).filter(word => word.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replaceAll("\"", "").replaceAll("'", "").replaceAll("`", "").length >= 5);
       if (difficultWords.length > 0) {
-        this.selectedWord = difficultWords[75];
+        this.selectedWord = difficultWords[Math.floor(Math.random() * difficultWords.length)];
         this.selectedWord = this.selectedWord.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replaceAll("\"", "").replaceAll("'", "").replaceAll("`", "");
         if (this.gameData?.type === GameType.SINGLE_PLAYER) this.createExercise();
       }

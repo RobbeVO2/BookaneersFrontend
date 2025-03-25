@@ -215,7 +215,7 @@ export class HomeComponent implements OnInit {
     if (this.searchQuery === "") this.filteredTexts = null;
     else {
       this.filteredTexts = this.texts.filter(text =>
-        text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
+        text.title.toLowerCase().split(/\s+/).some(word => word.startsWith(this.searchQuery.toLowerCase()))
       );
     }
     this.currentPage = 1;
