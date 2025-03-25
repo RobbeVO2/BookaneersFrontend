@@ -63,7 +63,7 @@ var ApiService = function () {
             this.getSpeech(text).subscribe(function (state) {
                 if (state.isLoading)
                     return;
-                if (state.error != null || state.error != '')
+                if (state.error != null || state.error !== '')
                     alert(state.error);
                 var audioUrl = URL.createObjectURL(state.data);
                 var audio = new Audio(audioUrl);

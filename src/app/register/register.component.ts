@@ -41,7 +41,7 @@ export class RegisterComponent implements OnInit {
         this.isLoading = state.isLoading;
 
         if (!this.isLoading && this.error == "") {
-          this.accountService.setAccount(state.data);
+          this.accountService.setAccount(state.content);
           this.router.navigate(['/']);
         }
       })

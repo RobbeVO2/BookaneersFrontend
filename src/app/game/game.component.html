@@ -1,7 +1,9 @@
 <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
-  <div *ngIf="isLoading; else content" class="text-center">
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
+  <div *ngIf="loadingMessage !== ''; else content" class="text-center">
+    <div class="{{theme}}"></div>
+    <div class="spinner-border text-primary" role="status"></div>
+    <div>
+      <span class="fw-bold">{{loadingMessage}}</span>
     </div>
   </div>
 
@@ -28,7 +30,7 @@
 
       <button *ngIf="account && account.role === UserRole.ADMIN" class="stats-button" [routerLink]="'/admin/game/' + id">statistieken</button>
 
-      <p (mouseup)="selectWord()" class="border rounded p-4 text-center text-content">
+      <p (mouseup)="selectWord()" class="border rounded p-4 text-content">
         {{ gameData!.text!.content }}
       </p>
 
@@ -48,7 +50,7 @@
         </p>
       </div>
 
-      <button *ngIf="!isLoading && gameData && gameData.type === GameType.MULTIPLAYER" (click)="createExercise()" [disabled]="!selectedWord"
+      <button *ngIf="loadingMessage === '' && gameData && gameData.type === GameType.MULTIPLAYER" (click)="createExercise()" [disabled]="!selectedWord"
               class="w-100 mt-4 create-exercise-btn fw-bold">
         Maak oefening
       </button>

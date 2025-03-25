@@ -61,7 +61,10 @@ export class HomeComponent implements OnInit {
     ];
 
 
-    window.addEventListener('resize', () => this.updatePaginatedTexts());
+    window.addEventListener('resize', () => {
+      this.currentPage = 1;
+      this.updatePaginatedTexts()
+    });
   }
 
   updateTexts() {
@@ -69,7 +72,7 @@ export class HomeComponent implements OnInit {
 
     result.subscribe((state) => {
       this.error = state.error;
-      this.texts = Array.isArray(state.data) ? state.data : [];
+      this.texts = Array.isArray(state.content) ? state.content : [];
       this.isLoading = state.isLoading;
 
       if (this.error === "" && !this.isLoading && this.texts.length > 0) {
@@ -146,9 +149,7 @@ export class HomeComponent implements OnInit {
   generateAvatars(count: number): string[] {
     const availableAvatars = ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png', 'avatar5.png'];
 
-    const result = availableAvatars.slice(0, count);
-
-    return result;
+    return availableAvatars.slice(0, count);
   }
 
   nextPage() {
@@ -214,9 +215,10 @@ export class HomeComponent implements OnInit {
     if (this.searchQuery === "") this.filteredTexts = null;
     else {
       this.filteredTexts = this.texts.filter(text =>
-        text.title.toLowerCase().startsWith(this.searchQuery.toLowerCase())
+        text.title.toLowerCase().split(/\s+/).some(word => word.startsWith(this.searchQuery.toLowerCase()))
       );
     }
+    this.currentPage = 1;
     this.updatePaginatedTexts();
   }
 

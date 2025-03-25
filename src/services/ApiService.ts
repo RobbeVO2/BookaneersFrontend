@@ -29,10 +29,10 @@ export class ApiService {
 
   playSpeech(text: string | null) {
     if (text != null) {
-      this.getSpeech(text)!.subscribe(state => {
+      this.getSpeech(text.replaceAll("\"", "").replaceAll("'", "").replaceAll("`", ""))!.subscribe(state => {
         if (state.isLoading) return;
-        if (state.data == null && (state.error != null || state.error != '')) alert(state.error);
-        const audioUrl = URL.createObjectURL(state.data);
+        if (state.content == null && (state.error != null || state.error != '')) alert(state.error);
+        const audioUrl = URL.createObjectURL(state.content);
         const audio = new Audio(audioUrl);
         audio.play();
       });

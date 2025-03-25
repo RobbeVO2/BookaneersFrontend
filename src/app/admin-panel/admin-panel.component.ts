@@ -38,7 +38,7 @@ export class AdminPanelComponent {
         this.isLoading = state.isLoading;
 
         if (!this.isLoading && this.error === "") {
-          this.exercises = Array.isArray(state.data) ? state.data : [];
+          this.exercises = Array.isArray(state.content) ? state.content : [];
           this.calculateWrongGuessesPercentage();
           this.calculateWordFoundPercentage();
           this.updateChartData();

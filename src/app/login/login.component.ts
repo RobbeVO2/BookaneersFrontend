@@ -31,17 +31,23 @@ export class LoginComponent implements OnInit {
 
   login() {
     if (this.name != "" && this.password != "") {
-      this.apiService.getAccount(this.name, this.password).subscribe((state) => {
-        this.error = state.error;
-        this.isLoading = state.isLoading;
-        const account : Account = state.data;
+      this.apiService.getAccount(this.name, this.password).subscribe({
+        next: (state) => {
+          this.error = state.error;
+          this.isLoading = state.isLoading;
+          const account : Account = state.content;
 
-        if (!this.isLoading && this.error == "" && account) {
-          this.accountService.setAccount(account);
-          const lastLocation = localStorage.getItem("lastLocation");
-          if (lastLocation) this.router.navigate([lastLocation]);
-        }
-      })
+          if (this.error != "") {
+            alert(this.error)
+            this.error = ""
+          } else if (!this.isLoading && account) {
+            this.accountService.setAccount(account);
+            const lastLocation = localStorage.getItem("lastLocation");
+            if (lastLocation) this.router.navigate([lastLocation]);
+          }
+        },
+        error: (err) => console.error('Error fetching game:', err),
+      });
     }
   }
 }

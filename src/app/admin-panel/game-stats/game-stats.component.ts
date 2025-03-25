@@ -39,8 +39,8 @@ export class GameStatsComponent implements OnInit {
     this.apiService.getGameStats(this.id).subscribe({
       next: (state) => {
         this.isLoading = state.isLoading;
-        if (!state.isLoading && state.data) {
-          this.gameStats = Array.isArray(state.data) ? state.data : [];
+        if (!state.isLoading && state.content) {
+          this.gameStats = Array.isArray(state.content) ? state.content : [];
           this.generateChartData();
         } else if (state.error) {
           this.error = state.error;
