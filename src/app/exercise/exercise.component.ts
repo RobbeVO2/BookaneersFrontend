@@ -1,4 +1,4 @@
-import {Component, HostListener, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {Exercise} from '../../model/Exercise';
 import {ScriptLoaderService} from '../../services/ScriptLoaderService';
 import {NgClass, NgForOf, NgIf, SlicePipe} from '@angular/common';
@@ -12,12 +12,13 @@ import {Game} from '../../model/Game';
 @Component({
   selector: 'app-exercise',
   standalone: true,
-  imports: [NgForOf, NgIf, FormsModule, NgClass, SlicePipe,RouterLink],
+  imports: [NgForOf, NgIf, FormsModule, NgClass, SlicePipe, RouterLink],
   templateUrl: './exercise.component.html',
   styleUrls: ['./exercise.component.scss', '../app.component.scss'],
 })
 export class ExerciseComponent implements OnInit {
   isLoading = true;
+  isLoadingData = false;
   error: string | null = null;
   exercise: Exercise | null = null;
   flowerImg: string | null = null;
@@ -31,7 +32,7 @@ export class ExerciseComponent implements OnInit {
   isDropdownOpen: boolean = false;
   showPopup: boolean = false;
   remainingSteps: number = 11;
-  playerCount: number = 0 ;
+  playerCount: number = 0;
   avatars: string[] = ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png', 'avatar5.png'];
   currentTurn: number = 0;
   guessResult: 'correct' | 'incorrect' | 'none' = 'none';
@@ -44,7 +45,7 @@ export class ExerciseComponent implements OnInit {
     this.gameId = this.route.snapshot.paramMap.get('gameId');
 
     this.apiService.getExerciseById(this.id).subscribe((state) => {
-      this.isLoading = state.isLoading;
+      this.isLoadingData = state.isLoading;
       this.exercise = state.content;
       this.error = state.error;
 
@@ -53,7 +54,7 @@ export class ExerciseComponent implements OnInit {
         this.guessedLetters = guessedLettersData ? guessedLettersData.split('') : [];
       }
 
-      if (this.exercise != null && !this.isLoading && this.error == '') {
+      if (this.exercise != null && !this.isLoadingData && this.error == '') {
         this.flowerImg = "/flower/flower_" + this.exercise.flowerStage.toString() + ".png";
         this.word = '';
         this.exercise.letters.forEach(letter => {
@@ -79,7 +80,7 @@ export class ExerciseComponent implements OnInit {
           return;
         }
 
-        const leesroversTeam = game.teams.find((team : Team) => team.role === "LEESRÔVERS");
+        const leesroversTeam = game.teams.find((team: Team) => team.role === "LEESRÔVERS");
 
         if (leesroversTeam) {
           this.playerCount = leesroversTeam.playerCount;
@@ -87,8 +88,9 @@ export class ExerciseComponent implements OnInit {
           console.warn("No LEESROVERS team found", game.teams);
         }
       });
-
     }
+
+    this.isLoading = false;
     this.scriptLoader.loadScript('/scripts/exerciseEvents.js');
   }
 
@@ -216,6 +218,7 @@ export class ExerciseComponent implements OnInit {
       }
     });
   }
+
   getAvatarClass(index: number): string {
     return index === this.currentTurn ? 'active-turn' : '';
   }

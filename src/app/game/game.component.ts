@@ -20,7 +20,7 @@ export class GameComponent implements OnInit {
   id: string | null = null;
   gameData: Game | null = null;
   selectedWord: string | null = null;
-  isLoading: boolean = true;
+  loadingMessage: string = "";
   error: string = '';
   theme: string = 'neutral';
   account: Account | null = null;
@@ -43,7 +43,8 @@ export class GameComponent implements OnInit {
     if (this.id) {
       this.apiService.getGameById(this.id).subscribe({
         next: (state) => {
-          this.isLoading = state.isLoading;
+          if (state.isLoading) this.loadingMessage = "spel laden..."
+          else this.loadingMessage = "";
           if (!state.isLoading && state.content) {
             this.gameData = state.content;
           } else if (state.error) {
@@ -71,10 +72,10 @@ export class GameComponent implements OnInit {
   selectDifficultWord(): void {
     const content = this.gameData?.text.content;
     if (content) {
-      let difficultWords = content.split(/\s+/).filter(word => word.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "").length >= 5);
+      let difficultWords = content.split(/\s+/).filter(word => word.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replaceAll("\"", "").replaceAll("'", "").replaceAll("`", "").length >= 5);
       if (difficultWords.length > 0) {
-        this.selectedWord = difficultWords[Math.floor(Math.random() * difficultWords.length)];
-        this.selectedWord = this.selectedWord.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replace("\"", "");
+        this.selectedWord = difficultWords[75];
+        this.selectedWord = this.selectedWord.replace(".", "").replace("?", "").replace("!", "").replace(";", "").replace(",", "").replace(":", "").replaceAll("\"", "").replaceAll("'", "").replaceAll("`", "");
         if (this.gameData?.type === GameType.SINGLE_PLAYER) this.createExercise();
       }
     }
@@ -83,7 +84,8 @@ export class GameComponent implements OnInit {
 
   createExercise(): void {
     if (this.selectedWord && this.id) {
-      this.isLoading = true;
+      this.theme = "cloudy"
+      this.loadingMessage = "oefening wordt gemaakt. eventjes geduld..."
       this.apiService.createExerciseFromWord(this.selectedWord, this.id).subscribe((response: {id: string}) => {
         this.router.navigate([`/game/${this.id}/exercise/${response.id}`])
       });
@@ -91,7 +93,7 @@ export class GameComponent implements OnInit {
   }
 
   convertText(text: string) {
-    if (this.gameData != null && !this.isLoading && this.error == '' && text.length > 0) {
+    if (this.gameData != null && this.loadingMessage === "" && this.error == '' && text.length > 0) {
       this.apiService.playSpeech(text)
     }
   }

@@ -1,20 +1,24 @@
 <div class="exercise-page">
 
-  <div class="nav-button">
-    <a [routerLink]="'/'">
-      <i class="bi bi-house-door-fill nav-icon"></i>
-    </a>
+  <div *ngIf="isLoading; else content" class="text-center">
+    <div class="cloudy"></div>
+    <div class="spinner-border text-primary" role="status"></div>
+    <div>
+      <span class="fw-bold">oefening wordt gemaakt. eventjes geduld...</span>
+    </div>
   </div>
-
-<div *ngIf="isLoading; else content">
-  <p>Loading...</p>
-</div>
 
 <ng-template #content>
   <p *ngIf="error; else dataTemplate">Error: {{ error }}</p>
 </ng-template>
 
 <ng-template #dataTemplate>
+  <div class="nav-button">
+    <a [routerLink]="'/'">
+      <i class="bi bi-house-door-fill nav-icon"></i>
+    </a>
+  </div>
+
   <div id="data-template-container">
   <div class="cloudy"></div>
   <div class="hints">
