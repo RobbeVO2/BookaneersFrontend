@@ -214,9 +214,16 @@ export class HomeComponent implements OnInit {
   filterTexts() {
     if (this.searchQuery === "") this.filteredTexts = null;
     else {
-      this.filteredTexts = this.texts.filter(text =>
-        text.title.toLowerCase().split(/\s+/).some(word => word.startsWith(this.searchQuery.toLowerCase()))
-      );
+      this.filteredTexts = this.texts.filter(text => {
+        const words = text.title.toLowerCase().split(/\s+/);
+        let queryIsWord = false
+
+        words.forEach((word: string) => {
+          if (word.startsWith(this.searchQuery.toLowerCase().split(/\s+/)[0])) queryIsWord = true;
+        })
+
+        return (text.title.toLowerCase().includes(this.searchQuery) && queryIsWord)
+      });
     }
     this.currentPage = 1;
     this.updatePaginatedTexts();
